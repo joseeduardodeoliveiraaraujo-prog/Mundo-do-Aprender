@@ -7,7 +7,7 @@ Execute sempre **na pasta do projeto**.
 | --- | --- | --- |
 | `serve.py` | Servidor local sem cache (mudanças aparecem ao recarregar) | `python tools/serve.py` → <http://localhost:8123> |
 | `art/` | Arte avulsa em pixel art: `draw_title.py` (tela inicial: `title.png`, `title-logo.png`), `draw_faces.py` (rostos das emoções, `assets/images/emotions/faces/*.png`) e `draw_ui.py` (molduras da interface, `assets/images/world/ui/`) | `python tools/art/draw_ui.py` (rostos: `python tools/art/draw_faces.py [previa.png]`) |
-| `closeup/` | Cenas de perto (pia, quarto, mochila, quadro, ponte quebrada). `pixkit.py` tem a paleta e o contorno automático | `python tools/closeup/draw_bedroom.py . <pasta-da-previa>` |
+| `closeup/` | Cenas de perto (pia, quarto, mochila, quadro, ponte quebrada, cadeado do zoológico). `pixkit.py` tem a paleta e o contorno automático | `python tools/closeup/draw_bedroom.py . <pasta-da-previa>` |
 | `atlas/build_atlas.py` | Atlas do mapa (`atlas.png` + `js/data/world/atlas.js`). Peças próprias desenhadas em código ficam em `atlas/own_art.py` e as casas do bairro, cada uma inteira, em `atlas/buildings.py`, e a natureza (árvores grandes, pedras da rua, canteiros, tufos) em `atlas/nature.py` e os objetos do bairro (barril, caixote, vaso, poste, caixa de correio, feno, canteiro da horta) em `atlas/props.py` e os móveis dos interiores em `atlas/furniture.py` (prévia de cada um: `python tools/atlas/<arquivo>.py previa.png`) | `python tools/atlas/build_atlas.py <pasta-dos-pacotes> tools/atlas/sources/home.png .` |
 | `atlas/compare_atlas.py` | Compara dois atlas peça por peça (faltando, novas, diferentes) | `python tools/atlas/compare_atlas.py <pasta-do-projeto-antes> .` |
 | `maps/` | Mapas (`js/data/world/maps/*.js`), desenhados em `maps_design.py` | `python tools/maps/build_maps.py . <pasta-da-previa> tools/maps/maps_design.py` |
@@ -30,6 +30,7 @@ Precisam do servidor ligado (`python tools/serve.py`) e do Google Chrome. Rode n
 temporária; as fotos e o log ficam em `<saida>/`.
 
 - `cdpquest.mjs <saida> <largura> "<Lugar 1>,<Lugar 2>" [mapa] [progresso-json]`: jogador automático das missões.
+  Último argumento opcional `[salvos-json]`: chaves extras do localStorage (ex.: `'{"gates":["farm","zoo"]}'` abre a fazendinha e o zoológico).
 - `cdpclose.mjs <saida> <largura> "<Lugar>" <mapa> <progresso-json> "<ações>"`: cenas de perto
   (`btn:Rótulo`, `tap:x,y`, `drag:x,y>x,y`, `rub:x,y`, `shot:nome`, `stop:x`). Quadro da rotina: `SCENE_W=384`.
 - `cdpsink.mjs <saida> <largura>`: a pia inteira (erro de propósito, botão, arrastar, esfregar).

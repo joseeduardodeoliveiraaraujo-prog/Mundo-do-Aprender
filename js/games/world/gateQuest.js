@@ -8,6 +8,21 @@ import { gatePuzzles } from '../../data/world/gates.js';
 import { NOA } from './quest/adapters/common.js';
 import { openGate } from './gates.js';
 
+/** O passo do quebra-cabeça: cena de perto ou achar um objeto no mapa e levar até o caminho. */
+function puzzleStep(puzzle, spot, world) {
+  if (puzzle.kind === 'carry') {
+    return {
+      kind: 'carry', speaker: NOA, goal: puzzle.goal, to: spot.id, emptyHint: puzzle.emptyHint,
+      near: world.spotById(puzzle.near)?.cells[0] ?? spot.cells[0],
+      items: puzzle.items, required: puzzle.items.filter((item) => item.ok).map((item) => item.id),
+    };
+  }
+  return {
+    kind: 'closeup', speaker: NOA, def: puzzle.closeup, goal: puzzle.goal, checklist: 'done',
+    tasks: puzzle.tasks, actions: puzzle.actions,
+  };
+}
+
 /**
  * @param {Object} spot   lugar com `gate`
  * @param {Object} world  createWorldScene(...)
@@ -22,13 +37,7 @@ export function buildGateQuest(spot, world) {
   return {
     speaker: NOA,
     success: puzzle.success,
-    steps: [
-      { kind: 'say', speaker: NOA, text: puzzle.intro },
-      {
-        kind: 'closeup', speaker: NOA, def: puzzle.closeup, goal: puzzle.goal, checklist: 'done',
-        tasks: puzzle.tasks, actions: puzzle.actions,
-      },
-    ],
+    steps: [{ kind: 'say', speaker: NOA, text: puzzle.intro }, puzzleStep(puzzle, spot, world)],
     onComplete: () => {
       openGate(spot.gate);
       world.openGate(spot.id);

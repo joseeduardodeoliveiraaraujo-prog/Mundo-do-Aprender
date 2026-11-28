@@ -215,14 +215,20 @@ hood = {
          'prompt': 'Oi, eu sou o Caio. Estou brincando. Vamos aprender a entrar na brincadeira?', 'challenge': {'module': 'communication', 'part': 'play'}},
         {'id': 'hood-friend', 'label': 'Amiga Bia', 'art': 'personBia', 'x': 19, 'y': 24,
          'prompt': 'Oi, eu sou a Bia. Vamos contar o que a gente sente?', 'challenge': {'module': 'communication', 'part': 'feelings'}},
-        {'id': 'hood-farmer', 'label': 'Fazendeiro Zé', 'art': 'personFarmer', 'x': 6, 'y': 15,
+        {'id': 'hood-farmer', 'label': 'Fazendeiro Zé', 'art': 'personFarmer', 'x': 10, 'y': 17,
          'prompt': 'Bem-vindo à fazendinha! Vamos conhecer os animais daqui?', 'challenge': {'module': 'animals', 'part': 'farm'}},
         {'id': 'hood-farm-sign', 'label': 'Placa dos animais', 'art': 'sign', 'x': 10, 'y': 15,
          'prompt': 'A placa mostra onde cada animal vive. Vamos ajudar os animais?', 'challenge': {'module': 'animals', 'part': 'homes'}},
-        {'id': 'hood-zoo', 'label': 'Tratador Rui', 'name': 'Rui', 'art': 'personKeeper', 'x': 25, 'y': 17,
+        {'id': 'hood-zoo', 'label': 'Tratador Rui', 'name': 'Rui', 'art': 'personKeeper', 'x': 25, 'y': 19,
          'prompt': 'Oi, eu sou o Rui, tratador do zoológico. Vamos ver os animais da savana?', 'challenge': {'module': 'animals', 'part': 'savanna'}},
         # Caminho fechado: a ponte quebrada (quebra-cabeça em js/data/world/closeups/bridge.js).
         # Fica por cima da ponte inteira e bloqueia a passagem até ser consertada.
+        # Porteiras trancadas (quebra-cabeças em js/data/world/gates.js): o Zé e o Rui ficam do lado de dentro,
+        # porque as atividades deles levam o Noa até os animais cercados.
+        {'id': 'hood-farm-gate', 'label': 'Porteira da fazendinha', 'art': 'farmGate', 'x': 7, 'y': 16, 'solid': 'all', 'gate': 'farm',
+         'prompt': 'A porteira da fazendinha está trancada com um cadeado.'},
+        {'id': 'hood-zoo-gate', 'label': 'Portão do zoológico', 'art': 'zooGate', 'x': 26, 'y': 18, 'solid': 'all', 'gate': 'zoo',
+         'prompt': 'O portão do zoológico tem um cadeado diferente: tem sombras de animais.'},
         {'id': 'hood-bridge', 'label': 'Ponte quebrada', 'art': 'bridgeBroken', 'x': 33, 'y': 8, 'solid': 'all', 'gate': 'bridge',
          'prompt': 'A ponte quebrou. Faltam tábuas. Não dá para atravessar o rio.'},
         {'id': 'hood-river', 'label': 'Placa do rio', 'art': 'sign', 'x': 36, 'y': 10,

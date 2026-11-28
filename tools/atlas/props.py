@@ -1,5 +1,6 @@
 """Objetos do bairro desenhados em código (paleta do Sprout Lands): barril, caixote, vaso,
-poste de luz, caixa de correio, fardo de feno, canteiro da horta e ponte (inteira e quebrada).
+poste de luz, caixa de correio, fardo de feno, canteiro da horta, ponte (inteira e quebrada), porteiras
+trancadas (fazendinha e zoológico) e chave.
 
 Usado por build_atlas.py. Mesmas regras de tools/closeup/pixkit.py: contorno #6b4b5b por dentro,
 luz em cima/esquerda, sombra embaixo/direita, 3 tons por material. Enfeites parados: nada pisca
@@ -157,9 +158,41 @@ def bridge(broken=False):
     return img
 
 
+GOLD = ((246, 214, 120), (214, 168, 90), (250, 236, 170))
+
+
+def gate(sign=None):
+    """Portão fechado da cerca (2 blocos de largura, a porteira): tábuas, travessa em X e cadeado.
+    `sign`: placa colorida em cima (zoológico)."""
+    img = Image.new('RGBA', (2 * T, T))
+    shape(img, WOOD, rect((1, 3, 30, 14)))
+    d = ImageDraw.Draw(img)
+    for x in range(5, 30, 4):                                            # tábuas
+        d.line([(x, 4), (x, 13)], fill=rgba(WOOD[1]))
+    d.line([(2, 4), (29, 13)], fill=rgba(WOOD[2]))                       # travessa em X
+    d.line([(2, 13), (29, 4)], fill=rgba(WOOD[2]))
+    for x in (0, 28):                                                    # postes
+        shape(img, WOOD, rrect((x, 0, x + 3, 15), 1))
+    shape(img, METAL, rrect((13, 7, 18, 12), 1))                         # cadeado
+    d.arc((13, 4, 18, 9), 180, 360, fill=OUTLINE)
+    d.point((15, 9), fill=OUTLINE)
+    if sign:
+        shape(img, sign, rrect((8, 0, 23, 4), 1))
+    return img
+
+
+def key():
+    """Chave dourada (item que o Noa leva até a porteira)."""
+    img = canvas()
+    shape(img, GOLD, ellipse((2, 4, 8, 10)), rect((7, 6, 14, 8)), rect((11, 8, 12, 11)), rect((13, 8, 14, 10)))
+    ImageDraw.Draw(img).point((5, 7), fill=OUTLINE)                      # furo
+    return img
+
+
 PIECES = {'barrel': barrel, 'crate': crate, 'pot': pot, 'lampPost': lamp_post, 'mailbox': mailbox, 'hayBale': hay_bale,
           'gardenBed': garden_bed, 'bridge': bridge,
-          'bridgeBroken': lambda: bridge(broken=True)}
+          'bridgeBroken': lambda: bridge(broken=True), 'farmGate': gate, 'key': key,
+          'zooGate': lambda: gate(sign=((246, 214, 120), (214, 168, 90), (250, 236, 170)))}
 
 
 def draw_props():

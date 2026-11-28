@@ -1,10 +1,10 @@
-// Uso: node cdpquest.mjs <saida> <largura> <lugar1,lugar2,...> [mapa-inicial]
+// Uso: node cdpquest.mjs <saida> <largura> <lugar1,lugar2,...> [mapa-inicial] [progresso-json] [salvos-json]
 // Joga missões inteiras com um "jogador automático" e registra o que acontece.
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 
-const [outDir, widthArg = '1280', placesArg = '', startMap = 'house', seedArg = ''] = process.argv.slice(2);
+const [outDir, widthArg = '1280', placesArg = '', startMap = 'house', seedArg = '', savedArg = '{}'] = process.argv.slice(2);
 const width = Number(widthArg);
 mkdirSync(outDir, { recursive: true });
 const port = 9300 + Math.floor(Math.random() * 500);
@@ -35,6 +35,10 @@ await wait(1200);
 const STARTS = { neighborhood: { x: 17, y: 11, facing: 'down' }, school: { x: 8, y: 7, facing: 'up' }, neighbor: { x: 6, y: 7, facing: 'up' }, house: { x: 6, y: 5, facing: 'down' } };
 const start = { map: STARTS[startMap] ? startMap : 'house', ...(STARTS[startMap] ?? STARTS.house) };
 await evalJs(`localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify(start))}); true`);
+// salvos-json: chaves extras do localStorage, sem o prefixo (ex.: '{"gates":["farm","zoo"]}').
+for (const [key, value] of Object.entries(JSON.parse(savedArg))) {
+  await evalJs(`localStorage.setItem('mundo-do-aprender:${key}', ${JSON.stringify(JSON.stringify(value))}); true`);
+}
 if (seedArg) {
   const seed = JSON.parse(seedArg);
   const progress = Object.fromEntries(Object.entries(seed).map(([m, ids]) => [m, { completed: ids, lastActivityId: null, updatedAt: new Date().toISOString() }]));

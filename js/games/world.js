@@ -33,7 +33,7 @@ import { animalLine } from './world/quest/adapters/animals.js';
 import { speakerOf, NOA } from './world/quest/adapters/common.js';
 import { createCloseup, createCloseupHost } from './world/closeup/closeup.js';
 import { buildGateQuest } from './world/gateQuest.js';
-import { isGateOpen } from './world/gates.js';
+import { createPlacesList } from './world/placesList.js';
 
 const { texts } = worldData;
 
@@ -50,7 +50,6 @@ export function render(view) {
   const companion = createCompanion({ character: worldData.companion, mood: 'happy' });
   const nearText = el('p', { className: 'world__near', text: texts.nearNothing });
   const startButton = createButton({ label: texts.start, variant: 'module', icon: 'arrowRight', iconPosition: 'end', onClick: () => startChallenge() });
-  const placesList = el('div', { className: 'world__places-list' });
   const board = el('div', { className: 'world__board', attrs: { hidden: true } });
   let near = null;
   let selected = null;
@@ -73,7 +72,7 @@ export function render(view) {
       if (place.textContent && place.textContent !== map.name) companion.show(map.welcome, 'happy');
       place.textContent = map.name;
       stage.surface.setAttribute('aria-label', fillTemplate(texts.stageLabel, { place: map.name }));
-      showPlaces(map);
+      places.show(map);
       saveWorldState(world.getState());
     },
     onNearChange: (spot) => {
@@ -94,6 +93,8 @@ export function render(view) {
     },
   });
 
+  const places = createPlacesList({ texts, world });
+
   // Câmera mais longe em telas largas (worldData.views).
   const camera = worldData.views.filter(({ minWidth }) => window.innerWidth >= minWidth).at(-1);
   const stage = createGameStage({
@@ -106,21 +107,9 @@ export function render(view) {
     createScene: world.createScene,
   });
 
-  /** Botões "Ir até": lugares do mapa (menos caminhos já abertos) e portas. */
-  function showPlaces(map) {
-    placesList.replaceChildren(
-      ...map.spots.filter((spot) => !(spot.gate && isGateOpen(spot.gate))).map((spot) => createButton({
-        label: fillTemplate(texts.goTo, spot), variant: 'secondary', className: 'world__place-button', onClick: () => world.goToSpot(spot.id),
-      })),
-      ...map.doors.map((door, index) => createButton({
-        label: door.label, variant: 'secondary', className: 'world__place-button', icon: 'arrowRight', iconPosition: 'end', onClick: () => world.goToDoor(index),
-      })),
-    );
-  }
-
   const afterChallenge = (message) => {
     selected = null;
-    showPlaces(worldData.maps[world.getState().map]);
+    places.show(worldData.maps[world.getState().map]);
     world.refreshMarkers();
     refreshStars();
     startButton.hidden = !hasTask(near);
@@ -173,7 +162,7 @@ export function render(view) {
     ]),
     companion.element,
     el('div', { className: 'world__actions' }, [nearText, startButton]),
-    el('details', { className: 'world__places' }, [el('summary', { text: texts.places }), placesList]),
+    places.element,
   ]);
 
   const unbindKeys = bindWorldKeys(stage.surface, {

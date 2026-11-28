@@ -39,9 +39,9 @@ export const zooGate = Object.freeze({
     images: ['background', 'slot-lion', 'slot-giraffe', 'slot-elephant', 'token-lion', 'token-giraffe', 'token-elephant', 'token-cow'],
     label: 'O portão do zoológico visto de perto: um cadeado com três sombras de animais. Na grama, medalhas com animais.',
     pieces: [
-      { id: 'slot-lion', image: 'slot-lion', x: SLOTS.lion, y: SLOT_Y, label: 'Primeira sombra' },
-      { id: 'slot-giraffe', image: 'slot-giraffe', x: SLOTS.giraffe, y: SLOT_Y, label: 'Sombra do meio' },
-      { id: 'slot-elephant', image: 'slot-elephant', x: SLOTS.elephant, y: SLOT_Y, label: 'Última sombra' },
+      { id: 'slot-lion', image: 'slot-lion', x: SLOTS.lion, y: SLOT_Y, label: 'Primeira sombra, alta e com juba' },
+      { id: 'slot-giraffe', image: 'slot-giraffe', x: SLOTS.giraffe, y: SLOT_Y, label: 'Sombra do meio, com pescoço comprido' },
+      { id: 'slot-elephant', image: 'slot-elephant', x: SLOTS.elephant, y: SLOT_Y, label: 'Última sombra, com tromba' },
       { id: 'token-elephant', image: 'token-elephant', x: 8, y: 78, label: 'Elefante', draggable: true },
       { id: 'token-cow', image: 'token-cow', x: 54, y: 78, label: 'Vaca', draggable: true },
       { id: 'token-lion', image: 'token-lion', x: 100, y: 78, label: 'Leão', draggable: true },
@@ -49,8 +49,9 @@ export const zooGate = Object.freeze({
     ],
   }),
   tasks: [fit('lion'), fit('giraffe'), fit('elephant'), cow('lion'), cow('giraffe'), cow('elephant')],
-  /** Botões que fazem o mesmo que arrastar (teclado e quem não arrasta). */
-  actions: ['lion', 'giraffe', 'elephant'].map((animal) => ({
-    label: `Pôr ${NAMES[animal]} no cadeado`, do: { drag: `token-${animal}`, to: `slot-${animal}` }, task: `token-${animal}`,
-  })),
+  /** Botões "escolher e pôr" (teclado e quem não arrasta): o animal e a sombra são escolhidos separados. */
+  choose: {
+    pieces: ['token-elephant', 'token-cow', 'token-lion', 'token-giraffe'],
+    targets: ['slot-lion', 'slot-giraffe', 'slot-elephant'],
+  },
 });

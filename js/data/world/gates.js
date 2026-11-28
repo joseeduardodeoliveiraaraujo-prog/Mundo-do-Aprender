@@ -3,7 +3,8 @@
  * no mapa → quebra-cabeça. Lógica: js/games/world/gates.js e gateQuest.js.
  *
  * Dois tipos:
- *   cena de perto  { intro, success, goal, closeup, tasks, actions }  (ex.: ./closeups/bridge.js)
+ *   cena de perto  { intro, success, goal, closeup, tasks, choose }  (ex.: ./closeups/bridge.js); `choose`
+ *                  dá botões "escolher e pôr" que não entregam a resposta (js/games/world/closeup/closeupChoice.js)
  *   achar e levar  { kind: 'carry', intro, success, goal, near (id do lugar perto de onde os
  *                  objetos aparecem), items: [{ id, label, art, ok, reply }], emptyHint }
  *                  a criança acha o objeto certo no mapa e leva até o caminho fechado

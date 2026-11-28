@@ -52,11 +52,10 @@ export const bridgeGate = Object.freeze({
     fit('planks-3', 'hole-3', '3 tábuas', 'buraco grande'),
     cracked('hole-1'), cracked('hole-2'), cracked('hole-3'),
   ],
-  /** Botões que fazem o mesmo que arrastar (teclado e quem não arrasta). */
-  actions: [
-    { label: 'Levar 1 tábua até a ponte', do: { drag: 'planks-1', to: 'hole-1' }, task: 'planks-1' },
-    { label: 'Levar 2 tábuas até a ponte', do: { drag: 'planks-2', to: 'hole-2' }, task: 'planks-2' },
-    { label: 'Levar 3 tábuas até a ponte', do: { drag: 'planks-3', to: 'hole-3' }, task: 'planks-3' },
-  ],
+  /** Botões "escolher e pôr" (teclado e quem não arrasta): a peça e o buraco são escolhidos separados. */
+  choose: {
+    pieces: ['planks-3', 'planks-2', 'planks-1', 'plank-cracked'],
+    targets: ['hole-1', 'hole-2', 'hole-3'],
+  },
 });
 

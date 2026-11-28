@@ -19,7 +19,7 @@ function puzzleStep(puzzle, spot, world) {
   }
   return {
     kind: 'closeup', speaker: NOA, def: puzzle.closeup, goal: puzzle.goal, checklist: 'done',
-    tasks: puzzle.tasks, actions: puzzle.actions,
+    tasks: puzzle.tasks, actions: puzzle.actions, choose: puzzle.choose,
   };
 }
 

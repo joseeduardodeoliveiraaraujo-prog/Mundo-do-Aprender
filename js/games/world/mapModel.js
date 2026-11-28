@@ -4,9 +4,9 @@
  */
 
 import { ATLAS_FRAMES, TILE_SIZE } from '../../data/world/atlas.js';
+import { sameTile } from './grid.js';
 
 const keyOf = ({ x, y }) => `${x},${y}`;
-const sameTile = (a, b) => a.x === b.x && a.y === b.y;
 
 /** Tamanho de uma imagem do atlas em blocos. */
 export function sizeOf(art) {
@@ -128,6 +128,16 @@ export function createMapModel(map, isRemoved) {
         const dy = Math.max(y * TILE_SIZE - point.y, 0, point.y - (y + 1) * TILE_SIZE);
         return Math.hypot(dx, dy);
       }));
+    },
+    /** O lugar mais perto de um ponto, até `reach` pixels (lugares que sumiram não contam). */
+    nearestSpot(point, reach) {
+      let best = null;
+      let bestDistance = Infinity;
+      spots.forEach((spot) => {
+        const distance = isRemoved(spot.id) ? Infinity : this.distanceToSpot(spot, point);
+        if (distance <= reach && distance < bestDistance) { best = spot; bestDistance = distance; }
+      });
+      return best;
     },
   };
 }

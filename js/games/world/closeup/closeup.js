@@ -22,6 +22,8 @@ import { el } from '../../../components/dom.js';
 import { createGameStage } from '../../../components/gameStage.js';
 import { speak } from '../../../speech.js';
 import { createCloseupScene } from './closeupScene.js';
+import { choiceButtons, pieceLabel } from './closeupChoice.js';
+import { fillTemplate } from '../../../components/text.js';
 
 
 const same = (want, action) => (want.tap && (action.tap === want.tap))
@@ -50,7 +52,8 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
       goal: run.goal,
       items: shown.map((t) => ({ label: t.label, done: run.done.includes(t.id) })),
       note: run.note,
-      actions: run.actions.filter((a) => !a.task || !run.done.includes(a.task))
+      actions: run.choose ? choiceButtons(run, texts.quest, choiceHandlers) : run.actions
+        .filter((a) => !a.task || !run.done.includes(a.task))
         .map((a) => ({ label: a.label, onClick: () => act(a.do, a.label) })),
     });
     if (focusLabel) {
@@ -58,6 +61,26 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
       (buttons.find((b) => b.textContent.trim() === focusLabel) ?? buttons[0])?.focus({ preventScroll: true });
     }
   }
+
+  // Botões "escolher e pôr" (closeupChoice.js): a peça escolhida fica em `holding`.
+  const choiceHandlers = {
+    pick(id) {
+      current.holding = id;
+      say(fillTemplate(texts.quest.holdingPiece, { label: pieceLabel(current, id) }));
+      current.scene.point(id);
+      showHud(true);
+    },
+    place(target, label) {
+      const piece = current.holding;
+      current.holding = null;
+      act({ drag: piece, to: target }, label);
+    },
+    back() {
+      Object.assign(current, { holding: null, note: '' });
+      current.scene.point(null);
+      showHud(true);
+    },
+  };
 
   function say(note) {
     current.note = note;
@@ -135,11 +158,12 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
     /**
      * Abre a cena e espera a criança fazer todas as tarefas obrigatórias.
      * @param {{ def: Object, tasks: Object[], ordered?: boolean, goal?: string,
-     *   actions?: Array<{ label, do, task? }>, checklist?: 'all'|'done'|'none' }} closeup
+     *   actions?: Array<{ label, do, task? }>, checklist?: 'all'|'done'|'none',
+     *   choose?: { pieces, targets } }} closeup  `choose`: botões "escolher e pôr" (closeupChoice.js)
      * @returns {Promise<string|true|null>} a última fala (ou true) ao terminar; null se a cena
      *   for fechada antes (desafio parado)
      */
-    open({ def, tasks, ordered = false, goal, actions, checklist = 'all' }) {
+    open({ def, tasks, ordered = false, goal, actions, checklist = 'all', choose }) {
       this.close();
       const scene = createCloseupScene({ def, onAction: (action) => act(action) });
       const stage = createGameStage({
@@ -150,7 +174,7 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
       onOpen();
       return new Promise((finish) => {
         current = {
-          def, tasks, ordered, checklist, goal: goal ?? def.goal, actions: actions ?? def.actions ?? [],
+          def, tasks, ordered, checklist, goal: goal ?? def.goal, actions: actions ?? def.actions ?? [], choose, holding: null,
           done: [], passes: 0, note: '', scene, busy: true, finished: false, finish,
         };
         showHud();

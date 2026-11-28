@@ -1,6 +1,16 @@
 /**
- * Utilitários da grade do mapa (blocos de 16×16): direções e caminho mais curto.
+ * Utilitários da grade do mapa (blocos de 16×16): blocos e pontos, direções e caminho mais curto.
  */
+
+import { TILE_SIZE } from '../../data/world/atlas.js';
+
+export const sameTile = (a, b) => a.x === b.x && a.y === b.y;
+/** Ponto dos pés do Noa (um pouco acima da base do desenho). */
+export const feetPoint = ({ x, y }) => ({ x, y: y - 3 });
+/** Bloco onde fica um ponto (em pixels). */
+export const tileOf = ({ x, y }) => ({ x: Math.floor(x / TILE_SIZE), y: Math.floor(y / TILE_SIZE) });
+/** Ponto onde o Noa fica de pé dentro de um bloco. */
+export const centerOf = ({ x, y }) => ({ x: x * TILE_SIZE + TILE_SIZE / 2, y: y * TILE_SIZE + 12 });
 
 export const DIRECTIONS = Object.freeze({
   up: { x: 0, y: -1 },

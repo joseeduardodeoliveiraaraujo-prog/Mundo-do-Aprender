@@ -38,7 +38,7 @@ export function createDialogBox({ texts, onStop }) {
     name.textContent = speaker.name;
     text.textContent = line;
     picture.hidden = !image;
-    if (image) { picture.src = image.src; picture.alt = image.alt ?? ''; }
+    if (image) { picture.src = image.src; picture.alt = image.alt ?? ''; } else picture.removeAttribute('src');
     strip.hidden = picked.length === 0;
     strip.replaceChildren(...picked.map((card, index) => el('li', { className: 'quest-dialog__picked' }, [
       el('span', { className: 'quest-dialog__number', text: String(index + 1) }),

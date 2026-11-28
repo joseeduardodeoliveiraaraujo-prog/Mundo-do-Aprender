@@ -17,6 +17,8 @@
  *
  * `def.svgs` com `card: true` viram cartões: moldura clara com o pictograma
  * dentro (imagem `card:<id>`), montados uma vez ao abrir a cena.
+ * `def.detail` (ex.: 2): a câmera amplia a cena e SVGs e cartões têm `detail`
+ * pixels por pixel do jogo (peça com escala 1/detail), para ficarem nítidos.
  */
 
 import { makeCard } from './closeupCard.js';
@@ -26,6 +28,10 @@ const COMMON = 'assets/images/world/closeup/common';
 
 export function createCloseupScene({ def, onAction }) {
   const key = (image) => `closeup:${image}`;
+  const detail = def.detail ?? 1;
+  const isPixel = (src) => src.endsWith('.png'); // cartões em pixel art: carregados no tamanho real
+  const sharp = new Set([...(def.svgs ?? []).filter((svg) => !isPixel(svg.src)).map((svg) => svg.id), ...(def.svgs ?? []).filter((svg) => svg.card).map((svg) => `card:${svg.id}`)]);
+  const baseScale = (image) => (sharp.has(image) ? 1 / detail : 1);
   const sprites = new Map();
   let scene = null;
   let busy = false;
@@ -46,7 +52,7 @@ export function createCloseupScene({ def, onAction }) {
     scene.tweens.add({ targets, ...props, duration, ease: 'Sine.easeInOut', onComplete: resolve });
   });
   const wait = (ms) => new Promise((resolve) => (reduce() ? resolve() : scene.time.delayedCall(ms, resolve)));
-  const center = (sprite) => ({ x: sprite.x + sprite.width / 2, y: sprite.y + sprite.height / 2 });
+  const center = (sprite) => ({ x: sprite.x + sprite.displayWidth / 2, y: sprite.y + sprite.displayHeight / 2 });
   const pieceAt = (x, y, except) => [...sprites.values()].reverse()
     .find((s) => s !== except && s.visible && s.getData('piece').label && s.getBounds().contains(x, y));
 
@@ -60,13 +66,13 @@ export function createCloseupScene({ def, onAction }) {
     frame: ({ frame, image }) => sprites.get(frame).setTexture(key(image)),
     show: async ({ show, grow, fade }) => {
       const sprite = sprites.get(show).setVisible(true);
-      if (grow) { sprite.scaleY = 0; await tween(sprite, { scaleY: 1 }, 300); }
+      if (grow) { sprite.scaleY = 0; await tween(sprite, { scaleY: sprite.getData('scale') }, 300); }
       if (fade) { sprite.alpha = 0; await tween(sprite, { alpha: 1 }, 500); }
     },
     hide: async ({ hide, fade }) => {
       const sprite = sprites.get(hide);
       await tween(sprite, fade ? { alpha: 0 } : { scaleY: 0 }, fade ? 400 : 200);
-      sprite.setVisible(false).setScale(1).setAlpha(1);
+      sprite.setVisible(false).setScale(sprite.getData('scale')).setAlpha(1);
     },
     moveTo: ({ moveTo, x, y }) => tween(sprites.get(moveTo).setDepth(25), { x, y }, 250),
     lock: ({ lock }) => sprites.get(lock).disableInteractive().setData('locked', true),
@@ -100,7 +106,7 @@ export function createCloseupScene({ def, onAction }) {
       const sprite = sprites.get(on);
       const shown = [];
       for (let i = 0; i < count; i++) {
-        shown.push(await spawn('sparkle', sprite.x + 10 + ((i * 37) % (sprite.width - 20)), sprite.y + 6 + ((i * 13) % 18)));
+        shown.push(await spawn('sparkle', sprite.x + 10 + ((i * 37) % (sprite.displayWidth - 20)), sprite.y + 6 + ((i * 13) % 18)));
       }
       await wait(500);
       await Promise.all(shown.map((s) => tween(s, { alpha: 0 }, 300).then(() => s.destroy())));
@@ -168,15 +174,18 @@ export function createCloseupScene({ def, onAction }) {
         def.images.forEach((image) => this.load.image(key(image), `${def.folder}/${image}.png`));
         this.load.image(key('pointer'), `${COMMON}/pointer.png`);
         // Cartões com pictogramas (SVG) desenhados no tamanho certo.
-        def.svgs?.forEach(({ id, src, width, height }) => this.load.svg(key(id), src, { width, height }));
+        def.svgs?.forEach(({ id, src, width, height }) => (isPixel(src)
+          ? this.load.image(key(id), src)
+          : this.load.svg(key(id), src, { width: width * detail, height: height * detail })));
       },
       create() {
         scene = this;
-        def.svgs?.filter((svg) => svg.card).forEach((svg) => makeCard(this, key, svg));
+        if (detail > 1) this.cameras.main.setZoom(detail).centerOn((def.width ?? 192) / 2, (def.height ?? 128) / 2);
+        def.svgs?.filter((svg) => svg.card).forEach((svg) => makeCard(this, key, svg, detail));
         this.add.image(0, 0, key(def.background ?? 'background')).setOrigin(0);
         def.pieces.forEach((piece, index) => {
           const sprite = this.add.image(piece.x, piece.y, key(piece.image)).setOrigin(0).setDepth(index + 1);
-          sprite.setData('piece', piece).setVisible(!piece.hidden);
+          sprite.setData('piece', piece).setData('scale', baseScale(piece.image)).setScale(baseScale(piece.image)).setVisible(!piece.hidden);
           // `exact`: só responde onde há desenho (o toque nas partes transparentes passa para a peça de trás).
           if (piece.label) sprite.setInteractive({ useHandCursor: true, draggable: Boolean(piece.draggable), pixelPerfect: Boolean(piece.exact) });
           sprites.set(piece.id, sprite);
@@ -202,7 +211,7 @@ export function createCloseupScene({ def, onAction }) {
     moveTo(id, targetId) {
       const sprite = sprites.get(id).setDepth(30);
       const target = center(sprites.get(targetId));
-      return tween(sprite, { x: target.x - sprite.width / 2, y: target.y - sprite.height / 2 }, 400);
+      return tween(sprite, { x: target.x - sprite.displayWidth / 2, y: target.y - sprite.displayHeight / 2 }, 400);
     },
     /** Devolve uma peça arrastável ao lugar dela. */
     async home(id) {

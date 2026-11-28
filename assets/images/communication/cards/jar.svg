@@ -1,3 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-  <circle cx="40" cy="40" r="38" fill="#efe8fa"/><rect x="22" y="28" width="36" height="38" rx="8" fill="#ffffff" stroke="#6542a1" stroke-width="3"/><rect x="18" y="14" width="44" height="14" rx="4" fill="#b08a5f"/><circle cx="34" cy="48" r="6" fill="#b5685a"/><circle cx="47" cy="54" r="5" fill="#d48a7a"/>
+  <circle cx="40" cy="40" r="38" fill="#efe8fa"/>
+  <path d="M14.0 72v-12q0 -6 6 -6h8q6 0 6 6v12z" fill="#8cc9da" stroke="#1d6479" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24" cy="42" r="10" fill="#e8b67a" stroke="#b9824a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.5 41.09090909090909a10.5 10.5 0 0 1 21 0c-3 -1 -5 -3 -6 -6c-3 3 -9 5 -15 6z" fill="#4a3728"/><circle cx="19.636363636363637" cy="45.09090909090909" r="1.6363636363636362" fill="#f2a89a"/><circle cx="28.363636363636363" cy="45.09090909090909" r="1.6363636363636362" fill="#f2a89a"/><circle cx="20.727272727272727" cy="42.54545454545455" r="1.3636363636363635" fill="#24263a"/><circle cx="27.272727272727273" cy="42.54545454545455" r="1.3636363636363635" fill="#24263a"/><path d="M21.272727272727273 46.54545454545455q2.727272727272727 2.727272727272727 5.454545454545454 0" fill="none" stroke="#24263a" stroke-width="1.2727272727272727" stroke-linecap="round"/>
+  <path d="M31 58L46 60" stroke="#e8b67a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="40" y="18" width="26" height="8" rx="2" fill="#c48a55" stroke="#7d5f3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 26h22v28q0 5 -5 5h-12q-5 0 -5 -5z" fill="#f4fbfd" stroke="#6542a1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44 34h18v20q0 3 -3 3h-12q-3 0 -3 -3z" fill="#d0605a"/>
+  <rect x="46" y="40" width="14" height="9" rx="2" fill="#fffaf0" stroke="#8f3a36" stroke-width="1.2"/>
+  <circle cx="53" cy="44.5" r="2.4" fill="#d0605a"/>
+  <path d="M45 30v10" stroke="#fffaf0" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="47" cy="60" r="4" fill="#e8b67a" stroke="#b9824a" stroke-width="1.5"/>
 </svg>

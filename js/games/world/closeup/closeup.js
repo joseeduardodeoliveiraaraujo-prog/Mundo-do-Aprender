@@ -167,7 +167,7 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
       this.close();
       const scene = createCloseupScene({ def, onAction: (action) => act(action) });
       const stage = createGameStage({
-        width: def.width ?? 192, height: def.height ?? 128, label: def.label, texts, pixelArt: true, createScene: scene.createScene,
+        width: (def.width ?? 192) * (def.detail ?? 1), height: (def.height ?? 128) * (def.detail ?? 1), label: def.label, texts, pixelArt: true, createScene: scene.createScene,
       });
       host.replaceChildren(stage.element);
       host.hidden = false;

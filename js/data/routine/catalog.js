@@ -3,8 +3,11 @@
  * poses da Noa e momentos do dia. Caminhos relativos ao index.html.
  */
 
+import { cardImage } from '../cards.js';
+
 const IMG = 'assets/images/routine';
-export const image = (name) => `${IMG}/${name}.svg`;
+/** Cartões em pixel art (js/data/cards.js, assets/images/cards/). */
+export const image = cardImage;
 export const scene = (name) => `${IMG}/scenes/${name}.svg`;
 
 /** Noa acompanha a criança: cada pose mostra como Noa está se sentindo. */

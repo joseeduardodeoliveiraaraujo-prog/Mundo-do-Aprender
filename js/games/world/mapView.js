@@ -10,6 +10,7 @@
 import { TILE_SIZE, ATLAS_FRAMES } from '../../data/world/atlas.js';
 import { terrainPiece, roomPiece, fencePiece, variantOf } from './autotile.js';
 import { sizeOf, fenceCells } from './mapModel.js';
+import { createSelection } from './selection.js';
 
 export const ATLAS_KEY = 'world-atlas';
 const TERRAINS = ['grass', 'dirt'];
@@ -36,13 +37,8 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
   const image = (name, px, py, depth) => scene.add.image(px, py, ATLAS_KEY, name).setOrigin(0).setDepth(depth);
   const spotImages = new Map();
   const markers = new Map();
-  const highlight = scene.add.graphics().setDepth(DEPTH.highlight);
+  const selection = createSelection(scene, { pictureOf: (id) => spotImages.get(id)?.[0], depth: DEPTH.highlight });
   const { cols, rows } = model;
-
-  // Cor do destaque vem do token do módulo (respeita alto contraste).
-  let highlightColor = 0x1d6479;
-  const token = getComputedStyle(scene.game.canvas).getPropertyValue('--module-strong').trim();
-  if (/^#[0-9a-f]{6}$/i.test(token)) highlightColor = Number.parseInt(token.slice(1), 16);
 
   /**
    * Imagem com a base alinhada embaixo dos seus blocos; devolve [imagem, profundidade, tamanho].
@@ -167,18 +163,9 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
       spotImages.get(id)?.forEach((item) => item.destroy());
       spotImages.delete(id);
     },
-    /** Contorno fixo (sem piscar) em volta do lugar; null apaga. */
+    /** Destaque do lugar (selection.js: contorno no desenho e um pulinho); null apaga. */
     drawHighlight(spot) {
-      highlight.clear();
-      if (!spot || removed.has(spot.id)) return;
-      const xs = spot.cells.map(({ x }) => x);
-      const ys = spot.cells.map(({ y }) => y);
-      const left = Math.min(...xs) * TILE_SIZE;
-      const top = Math.min(...ys) * TILE_SIZE;
-      const width = (Math.max(...xs) + 1) * TILE_SIZE - left;
-      const height = (Math.max(...ys) + 1) * TILE_SIZE - top;
-      highlight.lineStyle(1, highlightColor, 1);
-      highlight.strokeRect(left + 0.5, top + 0.5, width - 1, height - 1);
+      selection.show(spot && !removed.has(spot.id) ? spot : null);
     },
     /**
      * Uma pessoa vira para um lado (uma vez, sem animação): usa a pose

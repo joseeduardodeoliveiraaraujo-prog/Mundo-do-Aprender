@@ -5,9 +5,12 @@
  * Reaproveita imagens de outros módulos (rostos, pictogramas e poses de Noa).
  */
 
+import { cardImage } from '../cards.js';
+
 const IMG = 'assets/images/communication';
-const pic = (name) => `${IMG}/cards/${name}.svg`;
-const routinePic = (name) => `assets/images/routine/${name}.svg`;
+const pic = cardImage; // cartões em pixel art (js/data/cards.js)
+const routinePic = cardImage;
+const noaPose = (name) => `assets/images/routine/noa/${name}.svg`; // ilustrações do Noa (não são cartões)
 const face = (name) => `assets/images/emotions/faces/${name}.png`; // rostos em pixel art (tools/art/draw_faces.py)
 const person = (id) => ({ neutral: `${IMG}/people/${id}-neutral.svg`, happy: `${IMG}/people/${id}-happy.svg` });
 /** Pessoas que só existem no jogo: o rosto em pixel art (assets/images/world/faces/). */
@@ -24,9 +27,9 @@ export const people = Object.freeze({
   noa: {
     name: 'Noa',
     poses: {
-      neutral: routinePic('noa/neutral'),
-      happy: routinePic('noa/happy'),
-      thinking: routinePic('noa/thinking'),
+      neutral: noaPose('neutral'),
+      happy: noaPose('happy'),
+      thinking: noaPose('thinking'),
       worried: `${IMG}/people/noa-worried.svg`,
     },
   },

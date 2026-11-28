@@ -4,8 +4,9 @@
  * quadro; ele vai para a próxima casa livre e fica preso. Serve para as
  * atividades de ordenar o dia (tipo `sequence`), com 4 a 6 cartões.
  *
- * Esta cena tem o dobro da resolução (384×256) para os pictogramas ficarem
- * nítidos. Formato geral descrito em ./sink.js.
+ * Esta cena tem o dobro da resolução (384×256) e ainda é desenhada com
+ * `detail: 2` (a câmera amplia 2×; os cartões têm o dobro de pixels), para os
+ * pictogramas ficarem nítidos. Formato geral descrito em ./sink.js.
  */
 
 export const boardCloseup = Object.freeze({
@@ -16,8 +17,10 @@ export const boardCloseup = Object.freeze({
   height: 256,
   label: 'O quadro da rotina na parede, com casas numeradas, e os cartões do dia numa prateleira.',
   pieces: [{ id: 'board', image: 'board', x: 12, y: 12, label: 'Quadro da rotina' }],
-  /** Pictograma dentro do cartão (px). */
-  pictureSize: 40,
+  /** A tela desenha 2 pixels por pixel do jogo: os pictogramas dos cartões ficam nítidos. */
+  detail: 2,
+  /** Pictograma dentro do cartão (px do jogo): cartão em pixel art de 32 px, 1 pixel da arte = 2 px na tela. */
+  pictureSize: 32,
   /** Casas do quadro (canto de cima), pelo número de cartões. */
   slots: {
     4: [52, 128, 204, 280].map((x) => ({ x, y: 50 })),

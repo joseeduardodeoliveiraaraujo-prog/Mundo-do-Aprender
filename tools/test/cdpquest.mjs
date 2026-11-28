@@ -55,7 +55,9 @@ const STEP = `(() => {
   const dialog = document.querySelector('.quest-dialog');
   const hud = document.querySelector('.quest-hud');
   if (dialog && !dialog.hidden) {
-    const line = dialog.querySelector('.quest-dialog__text').textContent;
+    const picture = dialog.querySelector('.quest-dialog__picture');
+    const shown = picture && getComputedStyle(picture).display !== 'none' ? ' [img: ' + picture.getAttribute('src')?.split('/').pop() + ']' : '';
+    const line = dialog.querySelector('.quest-dialog__text').textContent + shown;
     const options = [...dialog.querySelectorAll('.quest-option')];
     if (options.length) {
       const key = line + '|' + options.map((o) => o.textContent).join(',');

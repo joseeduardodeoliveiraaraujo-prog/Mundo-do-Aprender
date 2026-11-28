@@ -25,24 +25,28 @@ function frameColor(col, row) {
 }
 
 /**
- * @param {Object} scene  cena Phaser (o SVG `id` já carregado)
+ * @param {Object} scene  cena Phaser (o SVG `id` já carregado com `width × detail` px)
  * @param {(name: string) => string} key  nome da imagem na cena
  * @param {{ id: string, width: number }} svg
+ * @param {number} [detail=1]  pixels da imagem por pixel do jogo (a peça usa escala 1/detail)
  */
-export function makeCard(scene, key, { id, width }) {
-  const texture = scene.textures.createCanvas(key(`card:${id}`), COLS * CELL, ROWS * CELL);
+export function makeCard(scene, key, { id, width }, detail = 1) {
+  const cell = CELL * detail;
+  const size = width * detail;
+  const texture = scene.textures.createCanvas(key(`card:${id}`), COLS * cell, ROWS * cell);
   const context = texture.getContext();
   for (let row = 0; row < ROWS; row++) {
     for (let col = 0; col < COLS; col++) {
       const color = frameColor(col, row);
       if (!color) continue;
       context.fillStyle = color;
-      context.fillRect(col * CELL, row * CELL, CELL, CELL);
+      context.fillRect(col * cell, row * cell, cell, cell);
     }
   }
   const picture = scene.textures.get(key(id)).getSourceImage();
-  const x = (COLS * CELL - width) / 2;
-  const y = ((ROWS - 1) * CELL - width) / 2; // centrado acima da faixa de sombra
-  context.drawImage(picture, x, y, width, width);
+  const x = (COLS * cell - size) / 2;
+  const y = ((ROWS - 1) * cell - size) / 2; // centrado acima da faixa de sombra
+  context.imageSmoothingEnabled = false; // pixel art ampliada sem borrar
+  context.drawImage(picture, x, y, size, size);
   texture.refresh();
 }

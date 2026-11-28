@@ -36,6 +36,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
   let walker = null;
   let view = null;
   let near = null;
+  let focus = null;   // lugar escolhido (toque, botão ou Enter): vale como "perto" enquanto Noa está parado
   let hovered = null;
   let lastTile = null;
   let lastTime = 0;
@@ -62,6 +63,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
       walker.face(directionBetween(here, cell));
       view?.face(spot, directionBetween(cell, here)); // a pessoa olha para o Noa
     }
+    focus = spot;
     onArrive(spot);
   }
 
@@ -91,7 +93,9 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
   }
 
   function updateNear() {
-    const next = walker.isMoving ? null : model.nearestSpot(feetPoint(walker.position), REACH);
+    // Lugares vizinhos (cama e despertador): vale o que a criança escolheu, não o mais próximo dos pés.
+    if (walker.isMoving || (focus && removed.has(focus.id))) focus = null;
+    const next = walker.isMoving ? null : focus ?? model.nearestSpot(feetPoint(walker.position), REACH);
     if (next !== near) { near = next; onNearChange(near); }
   }
 
@@ -112,6 +116,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
         registerAtlasFrames(this);
         changingMap = false;
         near = null;
+        focus = null;
         hovered = null;
         questObjects.reset();
         // Caminhos já abertos (gates.js) somem do mapa.

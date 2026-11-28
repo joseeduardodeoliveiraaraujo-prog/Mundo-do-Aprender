@@ -541,3 +541,8 @@
 .game-stage--pixel canvas {
   image-rendering: pixelated;
 }
+
+/* Cartões em pixel art (assets/images/cards/, 32 px): ampliar sem borrar, em qualquer componente. */
+img[src*="images/cards/"] {
+  image-rendering: pixelated;
+}

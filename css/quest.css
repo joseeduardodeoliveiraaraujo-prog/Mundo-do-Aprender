@@ -18,6 +18,7 @@
 
 .quest-dialog[hidden],
 .quest-hud[hidden],
+.quest-dialog__picture[hidden],
 .world__board[hidden] {
   display: none;
 }
@@ -132,6 +133,17 @@
   width: 56px;
   height: 56px;
   image-rendering: pixelated;
+}
+
+/* Cartões em pixel art (32 px, assets/images/cards/): 2× nas opções, 4× na fala. */
+.quest-option__image[src*="images/cards/"] {
+  width: 64px;
+  height: 64px;
+}
+
+.quest-dialog__picture[src*="images/cards/"] {
+  width: 128px;
+  height: 128px;
 }
 
 .quest-option__label {

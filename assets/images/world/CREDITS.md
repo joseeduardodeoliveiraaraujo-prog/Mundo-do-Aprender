@@ -24,7 +24,7 @@ Página: <https://pixel-boy.itch.io/ninja-adventure-asset-pack>. Licença **CC0 
 Peças usadas, com as cores suavizadas para combinar com o Sprout Lands:
 - **Noa:** personagem "Boy", com cabelo castanho e camiseta azul-clara. Tem 4 direções e 4 passos.
 - **Pessoas:** Woman, Villager, Villager2 a Villager5, OldMan, Hunter e Child.
-- **Animais:** gato, cachorro, cavalo, peixe e macaco.
+- **Animais:** gato, cachorro e cavalo (e a segunda pose de cada um, usada nos gestos).
 - **Sombra** dos personagens.
 
 ## Kenney: Tiny Town
@@ -37,7 +37,7 @@ Desenhadas para o Mundo do Aprender e suavizadas na paleta do Sprout Lands: pia,
 
 ## Peças redesenhadas em código
 
-Pato, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. Os animais do zoológico (leão, elefante e girafa), maiores e vistos de lado, são desenhados em `tools/atlas/zoo_animals.py` (o leão antes vinha do Ninja Adventure). O portal do zoológico, as plaquinhas dos recintos, a acácia e o capim seco (`zooArch`, `plaqueLion`, `plaqueElephant`, `plaqueGiraffe`, `acacia`, `savannaGrass`) estão em `tools/atlas/zoo_props.py`. A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
+Macaco (sentado, do tamanho dos animais pequenos, com a cauda enrolada), peixe (dourado, debaixo da água), pato, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. Os animais do zoológico (leão, elefante e girafa), maiores e vistos de lado, são desenhados em `tools/atlas/zoo_animals.py` (o leão antes vinha do Ninja Adventure). O portal do zoológico, as plaquinhas dos recintos, a acácia e o capim seco (`zooArch`, `plaqueLion`, `plaqueElephant`, `plaqueGiraffe`, `acacia`, `savannaGrass`) estão em `tools/atlas/zoo_props.py`. A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
 
 ## Pisos e molduras próprios
 

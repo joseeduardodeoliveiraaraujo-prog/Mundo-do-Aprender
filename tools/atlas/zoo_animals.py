@@ -26,15 +26,20 @@ NOSE = (110, 70, 66, 255)
 EYE = OUTLINE
 
 
-def lion():
+def lion(gesture=False):
     """Leão de lado (32×24): juba grande cobrindo a cabeça e o peito, cauda comprida com tufo."""
     img = Image.new('RGBA', (32, 24))
     back = (LION[1], (176, 124, 66), LION[0])
     shape(img, back, rect((19, 14, 22, 23)), rect((25, 13, 28, 23)))         # pernas de trás (na sombra)
     d = ImageDraw.Draw(img)
-    d.line([(29, 11), (30, 13), (30, 19)], fill=rgba(LION[1]))               # cauda
-    d.line([(31, 12), (31, 19)], fill=OUTLINE)
-    shape(img, MANE, ellipse((28, 18, 31, 22)))                              # tufo da cauda
+    if gesture:                                                              # cauda levantada (abanando)
+        d.line([(29, 11), (30, 9), (30, 5)], fill=rgba(LION[1]))
+        d.line([(31, 9), (31, 5)], fill=OUTLINE)
+        shape(img, MANE, ellipse((28, 1, 31, 5)))
+    else:
+        d.line([(29, 11), (30, 13), (30, 19)], fill=rgba(LION[1]))           # cauda
+        d.line([(31, 12), (31, 19)], fill=OUTLINE)
+        shape(img, MANE, ellipse((28, 18, 31, 22)))                          # tufo da cauda
     shape(img, LION, ellipse((10, 7, 30, 18)), rect((11, 14, 14, 23)), rect((16, 15, 19, 23)))  # corpo e patas da frente
     shape(img, MANE, ellipse((0, 0, 17, 20)), ellipse((6, 10, 15, 21)))      # juba (desce até o peito)
     for x, y in ((3, 3), (14, 4), (2, 13), (15, 13), (5, 17), (12, 18), (9, 19)):
@@ -52,7 +57,7 @@ def lion():
     return img
 
 
-def elephant():
+def elephant(gesture=False):
     """Elefante de três quartos (32×26): uma silhueta só (corpo, patas, cabeça e tromba),
     orelhas grandes dos dois lados da cabeça, patas de trás mais escuras só pela sombra."""
     img = Image.new('RGBA', (32, 26))
@@ -63,7 +68,8 @@ def elephant():
     for x0, x1, y0, y1 in ((23, 24, 18, 23), (28, 29, 17, 22)):               # sombra das patas de trás
         d.rectangle((x0, y0, x1, y1), fill=rgba(GRAY_BACK[1]))
     d.line([(31, 9), (31, 13)], fill=OUTLINE)                                 # rabinho
-    shape(img, GRAY, ellipse((0, 1, 9, 16)), ellipse((15, 0, 25, 15)))       # orelhas
+    e = 1 if gesture else 0                                                   # orelhas abertas (abanando)
+    shape(img, GRAY, ellipse((0, 1 - e, 9, 16 + e)), ellipse((15, 0 - e, 25 + e, 15 + e)))  # orelhas
     shape(img, EAR_INNER, ellipse((2, 4, 7, 13)), ellipse((17, 3, 23, 12)), outline=False)
     shape(img, GRAY, ellipse((5, 2, 19, 15)), rrect((10, 11, 14, 25), 2))    # cabeça e tromba
     d.line([(11, 18), (13, 18)], fill=rgba(GRAY[1]))
@@ -78,38 +84,44 @@ def elephant():
     return img
 
 
-def giraffe():
-    """Girafa de lado (24×32): uma silhueta só (corpo alto, pescoço comprido e pernas longas),
-    manchas em mosaico, chifrinhos e orelha, cascos escuros e cauda com tufo."""
-    img = Image.new('RGBA', (24, 32))
+def giraffe(gesture=False):
+    """Girafa de lado (24×40): uma silhueta só (corpo alto, pescoço bem comprido e pernas longas),
+    manchas em mosaico também no pescoço, chifrinhos e orelha, cascos escuros e cauda com tufo.
+    `gesture`: cabeça abaixada 1 pixel ('giraffeIdle')."""
+    img = Image.new('RGBA', (24, 40))
+    b = 8                                                                      # quanto o corpo fica abaixo da cabeça
     d = ImageDraw.Draw(img)
-    d.line([(22, 14), (23, 16), (23, 22)], fill=OUTLINE)                       # cauda
-    shape(img, MANE, ellipse((21, 21, 23, 25)))                                # tufo da cauda
-    shape(img, GIRAFFE, rrect((7, 12, 22, 20), 3),                             # corpo
-          lambda dd: dd.polygon([(7, 17), (14, 13), (12, 5), (5, 5)], fill=1), # pescoço
-          rect((8, 18, 10, 31)), rect((12, 18, 14, 31)),                       # pernas da frente
-          rect((16, 18, 18, 31)), rect((20, 18, 22, 31)))                      # pernas de trás
+    d.line([(22, 14 + b), (23, 16 + b), (23, 22 + b)], fill=OUTLINE)           # cauda
+    shape(img, MANE, ellipse((21, 21 + b, 23, 25 + b)))                        # tufo da cauda
+    shape(img, GIRAFFE, rrect((7, 12 + b, 22, 20 + b), 3),                     # corpo
+          lambda dd: dd.polygon([(7, 17 + b), (14, 13 + b), (12, 5), (5, 5)], fill=1),  # pescoço comprido
+          rect((8, 18 + b, 10, 31 + b)), rect((12, 18 + b, 14, 31 + b)),       # pernas da frente
+          rect((16, 18 + b, 18, 31 + b)), rect((20, 18 + b, 22, 31 + b)))      # pernas de trás
     for x0 in (17, 21):                                                        # sombra das pernas de trás
-        d.line([(x0, 21), (x0, 29)], fill=rgba(GIRAFFE[1]))
-    shape(img, HORN, rect((5, 0, 6, 3)), rect((8, 0, 9, 3)))                   # chifrinhos
-    shape(img, GIRAFFE, rrect((0, 3, 11, 9), 2), ellipse((10, 2, 13, 5)))      # cabeça e orelha
-    shape(img, MUZZLE, rrect((0, 6, 4, 9), 1), outline=False)                  # focinho
-    d.point((6, 5), fill=EYE)
-    d.point((1, 7), fill=NOSE)
-    d.line([(1, 9), (3, 9)], fill=OUTLINE)                                     # boca
-    spots = [(8, 10), (9, 13), (7, 16)] + [(x, y) for y, xs in ((14, (11, 15, 19)), (17, (9, 13, 17))) for x in xs]
-    for x0, y0 in spots:                                                       # manchas 2×2 em mosaico
+        d.line([(x0, 21 + b), (x0, 29 + b)], fill=rgba(GIRAFFE[1]))
+    hy = 1 if gesture else 0                                                   # cabeça abaixada (gesto)
+    shape(img, HORN, rect((5, 0 + hy, 6, 3 + hy)), rect((8, 0 + hy, 9, 3 + hy)))  # chifrinhos
+    shape(img, GIRAFFE, rrect((0, 3 + hy, 11, 9 + hy), 2), ellipse((10, 2 + hy, 13, 5 + hy)))  # cabeça e orelha
+    shape(img, MUZZLE, rrect((0, 6 + hy, 4, 9 + hy), 1), outline=False)        # focinho
+    d.point((6, 5 + hy), fill=EYE)
+    d.point((1, 7 + hy), fill=NOSE)
+    d.line([(1, 9 + hy), (3, 9 + hy)], fill=OUTLINE)                           # boca
+    neck = [(8, 11), (10, 14), (7, 17), (10, 20), (8, 23)]                    # manchas do pescoço
+    body = [(x, y + b) for y, xs in ((14, (11, 15, 19)), (17, (9, 13, 17))) for x in xs]
+    for x0, y0 in neck + body:                                                 # manchas 2×2 em mosaico
         d.rectangle((x0, y0, x0 + 1, y0 + 1), fill=SPOT)
-    for x0, y0 in ((21, 15), (20, 18)):
+    for x0, y0 in ((21, 15 + b), (20, 18 + b)):
         d.point((x0, y0), fill=SPOT)
-    for i in range(6):                                                         # crina
-        d.point((12 - i // 3, 6 + i * 1.5), fill=rgba(HORN[0]))
+    for i in range(10):                                                        # crina ao longo do pescoço
+        d.point((12 - i // 4, 6 + i * 1.6), fill=rgba(HORN[0]))
     for x in (8, 12, 16, 20):                                                  # cascos
-        d.line([(x + 1, 30), (x + 1, 30)], fill=NOSE)
+        d.point((x + 1, 30 + b), fill=NOSE)
     return img
 
 
-PIECES = {'lion': lion, 'elephant': elephant, 'giraffe': giraffe}
+PIECES = {'lion': lion, 'elephant': elephant, 'giraffe': giraffe,
+          # gestos (quadros '<animal>Idle', mostrados de vez em quando por js/games/world/ambient.js)
+          'lionIdle': lambda: lion(True), 'elephantIdle': lambda: elephant(True), 'giraffeIdle': lambda: giraffe(True)}
 
 
 def draw_zoo_animals():

@@ -131,13 +131,16 @@ tile('bridgeH', 'bridge', 2, 0, 3, 1)
 # ---------- Animais ----------
 pieces['cow'] = sheets['cow'].crop((0, 0, 32, 32))
 pieces['chicken'] = sheets['chicken'].crop((0, 0, 16, 16))
+# gestos ('<animal>Idle'): a segunda pose parada de cada folha, mostrada de vez em quando (ambient.js)
+pieces['cowIdle'] = sheets['cow'].crop((32, 0, 64, 32))
+pieces['chickenIdle'] = sheets['chicken'].crop((16, 0, 32, 16))
 def ninja_animal(name, path, w=16, h=16):
-    pieces[name] = soften(load(f'{NJ}/Actor/Animal/{path}').crop((0, 0, w, h)))
+    sheet = load(f'{NJ}/Actor/Animal/{path}')
+    pieces[name] = soften(sheet.crop((0, 0, w, h)))
+    pieces[f'{name}Idle'] = soften(sheet.crop((w, 0, 2 * w, h)))
 ninja_animal('cat', 'Cat/SpriteSheet.png')
 ninja_animal('dog', 'Dog/SpriteSheet.png')
 ninja_animal('horse', 'Horse/SpriteSheetBrown.png')
-ninja_animal('fish', 'Fish/SpriteSheetYellow.png')
-ninja_animal('monkey', 'Monkey/SpriteSheetBrown.png')
 pieces['shadow'] = soften(load(f'{NJ}/Actor/Character/Shadow.png'), outline=False)
 # Sombra translúcida na cor das sombras do Sprout Lands (a da vaca é roxa e quase transparente),
 # e não um bloco escuro: um pouco mais forte que a da vaca para aparecer também no piso de madeira.
@@ -173,6 +176,10 @@ for x0, y0, x1, y1 in [(2, 3, 4, 1), (8, 2, 8, 0), (14, 3, 12, 1)]:
     d.line([(x0, y0), (x1, y1)], fill=(0xe3, 0x86, 0x28, 255))
 pieces['alarmRinging'] = ring
 pieces['alarmQuiet'] = pieces.pop('alarmClock')
+# vento: um quadro com a copa deslocada 1 pixel para cada árvore e arbusto (tools/atlas/wind.py)
+from wind import WINDY, wind_frame
+for name in WINDY:
+    pieces[f'{name}Wind'] = wind_frame(pieces[name])
 
 # ---------- Kenney Tiny Town (CC0), suavizado ----------
 town = load(HOME.replace('home.png', 'town.png'))

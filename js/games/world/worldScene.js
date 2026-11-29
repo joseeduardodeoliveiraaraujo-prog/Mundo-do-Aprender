@@ -152,6 +152,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
         questObjects.update();
         updateNear();
         view.drawHighlight(hovered ?? near);
+        view.animate(now, isReduced(), near?.id);
       },
     };
   }

@@ -265,7 +265,7 @@ hood = {
         {'id': 'hood-animal-duck', 'label': 'Pato', 'art': 'duck', 'x': 10, 'y': 23, 'animal': 'duck'},
         {'id': 'hood-animal-lion', 'label': 'Leão', 'art': 'lion', 'x': 22, 'y': 20, 'animal': 'lion'},
         {'id': 'hood-animal-elephant', 'label': 'Elefante', 'art': 'elephant', 'x': 28, 'y': 19, 'animal': 'elephant'},
-        {'id': 'hood-animal-giraffe', 'label': 'Girafa', 'art': 'giraffe', 'x': 23, 'y': 23, 'animal': 'giraffe'},
+        {'id': 'hood-animal-giraffe', 'label': 'Girafa', 'art': 'giraffe', 'x': 23, 'y': 22, 'animal': 'giraffe'},
         {'id': 'hood-animal-fish', 'label': 'Peixe', 'art': 'fish', 'x': 34, 'y': 5, 'animal': 'fish'},
         {'id': 'hood-animal-turtle', 'label': 'Tartaruga', 'art': 'turtle', 'x': 36, 'y': 12, 'animal': 'turtle'},
         {'id': 'hood-animal-monkey', 'label': 'Macaco', 'art': 'monkey', 'x': 37, 'y': 5, 'animal': 'monkey'},

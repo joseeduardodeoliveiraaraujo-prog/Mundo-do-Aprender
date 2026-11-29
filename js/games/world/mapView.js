@@ -11,6 +11,7 @@ import { TILE_SIZE, ATLAS_FRAMES } from '../../data/world/atlas.js';
 import { terrainPiece, roomPiece, fencePiece, variantOf } from './autotile.js';
 import { sizeOf, fenceCells } from './mapModel.js';
 import { createSelection } from './selection.js';
+import { createAmbient } from './ambient.js';
 
 export const ATLAS_KEY = 'world-atlas';
 const TERRAINS = ['grass', 'dirt'];
@@ -21,8 +22,8 @@ const CENTER_VARIANTS = Object.freeze({
 const DEPTH = Object.freeze({ base: 0, terrain: 1, flat: 3, marker: 100000, highlight: 100001 });
 const MARKER_OFFSET = 11;
 
-/** Pessoas e animais ganham sombra no chão. */
-const hasShadow = (spot) => spot.art?.startsWith('person') || Boolean(spot.animal);
+/** Pessoas e animais ganham sombra no chão (menos o peixe, que está debaixo da água). */
+const hasShadow = (spot) => spot.art?.startsWith('person') || (Boolean(spot.animal) && spot.animal !== 'fish');
 
 /**
  * @param {Object} scene  cena Phaser (com o atlas carregado)
@@ -37,6 +38,7 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
   const image = (name, px, py, depth) => scene.add.image(px, py, ATLAS_KEY, name).setOrigin(0).setDepth(depth);
   const spotImages = new Map();
   const markers = new Map();
+  const ambient = createAmbient(); // vento nas copas, pessoas e animais (ambient.js)
   const selection = createSelection(scene, { pictureOf: (id) => spotImages.get(id)?.[0], depth: DEPTH.highlight });
   const { cols, rows } = model;
 
@@ -111,7 +113,10 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
   });
 
   // ---------- Objetos ----------
-  (map.objects ?? []).forEach((item) => placeArt(item.art, item.x, item.y, { flat: item.solid === 'none', lift: item.lift }));
+  (map.objects ?? []).forEach((item) => {
+    const [picture] = placeArt(item.art, item.x, item.y, { flat: item.solid === 'none', lift: item.lift });
+    ambient.add(picture, item.art);
+  });
 
   // ---------- Lugares (pessoas, animais, móveis que Noa usa) ----------
   /** Desenha um lugar. Itens de missão podem usar uma figura carregada (imageKey) em vez do atlas. */
@@ -134,6 +139,8 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
       shown.push(image('shadow', spot.x * TILE_SIZE + (size.cols * TILE_SIZE - 12) / 2, depth - 5, depth - 0.5));
     }
     spotImages.set(spot.id, shown);
+    if (spot.art?.startsWith('person')) ambient.addPerson(spot.id, picture, spot.art);
+    if (spot.animal) ambient.addAnimal(spot.id, picture, spot.art);
     if (spot.challenge) {
       markers.set(spot.id, image('markTodo', spot.x * TILE_SIZE + (size.cols * TILE_SIZE - TILE_SIZE) / 2,
         picture.y - MARKER_OFFSET, DEPTH.marker));
@@ -158,6 +165,8 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
   return {
     refreshMarkers,
     drawSpot,
+    /** Movimento de ambiente (vento nas copas, pessoas olhando em volta); a cada quadro, pela cena. */
+    animate: (time, reduced, quietId) => ambient.update(time, reduced, quietId),
     /** Apaga um lugar temporário da tela. */
     eraseSpot(id) {
       spotImages.get(id)?.forEach((item) => item.destroy());

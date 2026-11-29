@@ -195,6 +195,8 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
     spotsWhere: (test) => model?.spots.filter(test) ?? [],
     freeCellsNear: (origin, count) => model?.freeCellsNear(origin, count) ?? [],
     refreshMarkers() { view?.refreshMarkers(); },
+    /** Ganhou estrela neste lugar: a estrela sobe do marcador (mapView.celebrate). */
+    celebrate(id) { view?.celebrate(id); },
     pause() { walker?.hold(0, 0); scene?.scene.pause(); },
     resume() { scene?.scene.resume(); },
     /** Onde Noa está (para salvar e voltar depois). */

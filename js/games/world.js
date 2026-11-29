@@ -21,7 +21,7 @@ import { worldData } from '../data/world/world.js';
 import { closeups } from '../data/world/closeups/index.js';
 import { TILE_SIZE } from '../data/world/atlas.js';
 import { createWorldScene } from './world/worldScene.js';
-import { totalStars } from './world/stars.js';
+import { createStarCounter } from './world/starCounter.js';
 import { openChallenge, challengeProgress, nextActivity } from './world/challengePanel.js';
 import { bindWorldKeys } from './world/keyboard.js';
 import { loadWorldState, saveWorldState } from './world/worldState.js';
@@ -45,7 +45,7 @@ function promptOf(spot, firstUse) {
 
 export function render(view) {
   const place = el('h1', { className: 'world__place' });
-  const stars = el('p', { className: 'world__stars' });
+  const stars = createStarCounter(texts.stars);
   const soundToggle = createSoundToggle();
   const companion = createCompanion({ character: worldData.companion, mood: 'happy' });
   const nearText = el('p', { className: 'world__near', text: texts.nearNothing });
@@ -53,8 +53,8 @@ export function render(view) {
   const board = el('div', { className: 'world__board', attrs: { hidden: true } });
   let near = null;
   let selected = null;
+  let playing = null; // lugar do desafio aberto (para a estrela subir dele)
 
-  const refreshStars = () => { stars.textContent = fillTemplate(texts.stars, totalStars()); };
   /** Lugar com algo para fazer: desafio de um módulo ou caminho fechado (quebra-cabeça). */
   const hasTask = (spot) => Boolean(spot?.challenge || spot?.gate);
   const statusOf = (spot) => {
@@ -111,7 +111,7 @@ export function render(view) {
     selected = null;
     places.show(worldData.maps[world.getState().map]);
     world.refreshMarkers();
-    refreshStars();
+    if (stars.refresh() && playing) world.celebrate(playing.id); // ganhou estrela: ela sobe do lugar
     startButton.hidden = !hasTask(near);
     companion.show(message, 'happy');
     stage.surface.focus({ preventScroll: true });
@@ -130,6 +130,7 @@ export function render(view) {
   /** Começa o desafio do lugar: missão no mapa ou, se não houver tradução, a mesa sobre o mapa. */
   async function startChallenge() {
     const spot = hasTask(near) ? near : selected;
+    playing = spot;
     if (!hasTask(spot) || runner.isActive || !board.hidden) return;
     saveWorldState(world.getState());
     startButton.hidden = true;
@@ -178,14 +179,14 @@ export function render(view) {
 
   view.append(el('section', { className: 'world', dataset: { module: 'routine' } }, [
     el('div', { className: 'world__top' }, [
-      place, stars, soundToggle.element,
+      place, stars.element, soundToggle.element,
       createLinkButton({ href: '#/', label: texts.menu, variant: 'ghost', icon: 'arrowLeft', className: 'world__menu' }),
     ]),
     explore,
   ]));
   startButton.hidden = true;
   place.textContent = worldData.maps[loadWorldState(worldData).map].name;
-  refreshStars();
+  stars.refresh();
   companion.show(texts.greeting, 'happy');
 
   return () => {

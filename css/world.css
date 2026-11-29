@@ -32,9 +32,28 @@
 
 .world__stars {
   margin: 0;
+  margin-inline-start: calc(-1 * var(--space-2)); /* o texto fica no mesmo lugar; o espaço é do fundo dourado */
   margin-inline-end: auto;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
   color: var(--color-text-muted);
   font-weight: 700;
+  transform-origin: left center;
+}
+
+/* Ganhou estrela: o contador cresce um pouco e fica dourado, uma vez (sem piscar). */
+.world__stars--gained {
+  animation: world-star-gained 900ms ease-out 1;
+}
+
+@keyframes world-star-gained {
+  0% { transform: scale(1); }
+  35% {
+    transform: scale(1.12);
+    color: var(--color-encourage);
+    background-color: var(--color-encourage-soft);
+  }
+  100% { transform: scale(1); }
 }
 
 .world__explore {

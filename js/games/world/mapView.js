@@ -12,6 +12,7 @@ import { terrainPiece, roomPiece, fencePiece, variantOf } from './autotile.js';
 import { sizeOf, fenceCells } from './mapModel.js';
 import { createSelection } from './selection.js';
 import { createAmbient } from './ambient.js';
+import { celebrateStar } from './celebration.js';
 
 export const ATLAS_KEY = 'world-atlas';
 const TERRAINS = ['grass', 'dirt'];
@@ -165,6 +166,8 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
   return {
     refreshMarkers,
     drawSpot,
+    /** Estrela ganha neste lugar: sobe do marcador (celebration.js). */
+    celebrate(id) { if (markers.has(id)) celebrateStar(scene, markers.get(id)); },
     /** Movimento de ambiente (vento nas copas, pessoas olhando em volta); a cada quadro, pela cena. */
     animate: (time, reduced, quietId) => ambient.update(time, reduced, quietId),
     /** Apaga um lugar temporário da tela. */

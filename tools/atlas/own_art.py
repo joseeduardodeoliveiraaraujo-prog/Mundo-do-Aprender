@@ -12,9 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'closeup'))
 from pixkit import Image, ImageDraw, shape, rect, rrect, ellipse, rgba, OUTLINE, WHITE  # noqa: E402
 
 T = 16
-GRAY = ((178, 186, 202), (140, 148, 172), (208, 214, 226))
-YELLOW = ((240, 204, 120), (214, 168, 90), (250, 226, 164))
-SPOT = (190, 128, 84, 255)
 SHELL = ((150, 188, 112), (112, 150, 92), (190, 218, 150))
 SKIN_GREEN = ((200, 214, 150), (166, 184, 120), (222, 232, 180))
 DUCK = ((243, 237, 242), (213, 205, 222), (255, 255, 255))
@@ -28,37 +25,6 @@ EYE = OUTLINE
 
 def canvas():
     return Image.new('RGBA', (T, T))
-
-
-def elephant():
-    img = canvas()
-    shape(img, GRAY, rect((5, 13, 7, 15)), rect((11, 13, 13, 15)))       # pernas de trás (mais escuras)
-    shape(img, GRAY, ellipse((4, 4, 15, 13)))                              # corpo
-    shape(img, GRAY, rect((6, 12, 8, 15)), rect((12, 12, 14, 15)))         # pernas da frente
-    shape(img, GRAY, ellipse((0, 3, 8, 11)), rect((0, 8, 2, 14)))          # cabeça e tromba
-    shape(img, ((160, 168, 190), GRAY[1], GRAY[0]), ellipse((5, 4, 9, 9)))           # orelha
-    d = ImageDraw.Draw(img)
-    d.point((2, 6), fill=EYE)
-    d.point((3, 10), fill=WHITE)                                           # presa
-    d.point((15, 8), fill=OUTLINE)                                         # rabinho
-    return img
-
-
-def giraffe():
-    img = canvas()
-    d = ImageDraw.Draw(img)
-    for x in (7, 9, 12, 14):  # pernas finas (1 px), com casquinho escuro
-        d.line([(x, 11), (x, 14)], fill=rgba(YELLOW[1]))
-        d.point((x, 15), fill=OUTLINE)
-    # corpo, pescoço e cabeça numa forma só (um contorno contínuo)
-    shape(img, YELLOW, ellipse((6, 7, 15, 12)),
-          lambda dd: dd.polygon([(2, 3), (7, 2), (11, 8), (6, 10)], fill=1),
-          rrect((0, 0, 7, 5), 1))
-    for x, y in ((10, 9), (13, 9), (12, 10), (6, 6), (8, 8)):
-        d.point((x, y), fill=SPOT)
-    d.point((2, 2), fill=EYE)
-    d.point((4, 0), fill=SPOT)                                             # chifrinho
-    return img
 
 
 def turtle():
@@ -134,7 +100,7 @@ def mark_done_hc():
     return img
 
 
-PIECES = {'elephant': elephant, 'giraffe': giraffe, 'turtle': turtle, 'duck': duck, 'tv': tv, 'sofa': sofa,
+PIECES = {'turtle': turtle, 'duck': duck, 'tv': tv, 'sofa': sofa,
           'markTodoHc': mark_todo_hc, 'markDoneHc': mark_done_hc}
 
 

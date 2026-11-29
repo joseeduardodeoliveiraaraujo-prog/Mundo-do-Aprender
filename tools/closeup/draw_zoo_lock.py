@@ -5,7 +5,10 @@ Desenha em 96×64 e salva cada peça ampliada 2× (cena final 192×128):
   assets/images/world/closeup/zoo-lock/*.png
 O portão de madeira tem uma placa de metal com três sombras (leão, girafa, elefante). Embaixo,
 na grama, ficam medalhas de madeira com os animais: os três da savana e a vaca (não serve).
-Os animais vêm do atlas do mapa (os mesmos que a criança vê no zoológico).
+Os animais vêm do atlas do mapa. Atenção: desde que o leão, o elefante e a girafa do mapa ficaram
+maiores (tools/atlas/zoo_animals.py, até 32 px), eles não cabem nos buracos de 22×24: as peças
+salvas usam os desenhos antigos. Para gerar de novo, aumente SLOT_W/SLOT_H e a cena (W, H e
+zooLock.js).
 As posições das peças na cena ficam em js/data/world/closeups/zooLock.js (em px da cena).
 """
 import re

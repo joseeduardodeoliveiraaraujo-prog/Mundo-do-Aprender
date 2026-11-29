@@ -24,7 +24,7 @@ Página: <https://pixel-boy.itch.io/ninja-adventure-asset-pack>. Licença **CC0 
 Peças usadas, com as cores suavizadas para combinar com o Sprout Lands:
 - **Noa:** personagem "Boy", com cabelo castanho e camiseta azul-clara. Tem 4 direções e 4 passos.
 - **Pessoas:** Woman, Villager, Villager2 a Villager5, OldMan, Hunter e Child.
-- **Animais:** gato, cachorro, cavalo, peixe, macaco e leão.
+- **Animais:** gato, cachorro, cavalo, peixe e macaco.
 - **Sombra** dos personagens.
 
 ## Kenney: Tiny Town
@@ -37,7 +37,7 @@ Desenhadas para o Mundo do Aprender e suavizadas na paleta do Sprout Lands: pia,
 
 ## Peças redesenhadas em código
 
-Pato, elefante, girafa, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
+Pato, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. Os animais do zoológico (leão, elefante e girafa), maiores e vistos de lado, são desenhados em `tools/atlas/zoo_animals.py` (o leão antes vinha do Ninja Adventure). A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
 
 ## Pisos e molduras próprios
 

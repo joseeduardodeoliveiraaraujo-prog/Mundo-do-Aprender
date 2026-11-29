@@ -138,7 +138,6 @@ ninja_animal('dog', 'Dog/SpriteSheet.png')
 ninja_animal('horse', 'Horse/SpriteSheetBrown.png')
 ninja_animal('fish', 'Fish/SpriteSheetYellow.png')
 ninja_animal('monkey', 'Monkey/SpriteSheetBrown.png')
-ninja_animal('lion', 'Lion/SpriteSheetYellow.png', 16, 23)
 pieces['shadow'] = soften(load(f'{NJ}/Actor/Character/Shadow.png'), outline=False)
 # Sombra translúcida na cor das sombras do Sprout Lands (a da vaca é roxa e quase transparente),
 # e não um bloco escuro: um pouco mais forte que a da vaca para aparecer também no piso de madeira.
@@ -149,14 +148,16 @@ pieces['shadow'] = Image.merge('RGBA', (*Image.new('RGB', pieces['shadow'].size,
 def own(name, index):
     pieces[name] = soften(sheets['home'].crop((index * T, 0, (index + 1) * T, T)))
 for name, index in [('markTodo', 12), ('markDone', 13), ('sink', 14), ('fridge', 15), ('sofa', 16), ('tv', 18),
-                    ('bench', 20), ('bathFloor', 21), ('duck', 26), ('elephant', 28), ('giraffe', 29), ('turtle', 30),
+                    ('bench', 20), ('bathFloor', 21), ('duck', 26), ('turtle', 30),
                     ('boardLeft', 34), ('boardMiddle', 35), ('boardRight', 36), ('toys', 10)]:
     own(name, index)
 # Peças redesenhadas em código no estilo do Sprout Lands (substituem as de home.png).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from own_art import draw_all
 from buildings import draw_buildings
+from zoo_animals import draw_zoo_animals
 pieces.update(draw_all())
+pieces.update(draw_zoo_animals())  # leão, elefante e girafa vistos de lado (tools/atlas/zoo_animals.py)
 pieces.update(draw_buildings())  # casas do bairro, cada uma inteira (tools/atlas/buildings.py)
 from nature import draw_nature
 pieces.update(draw_nature())  # árvores grandes, pedras do caminho, canteiros (tools/atlas/nature.py)

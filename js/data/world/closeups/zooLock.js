@@ -11,9 +11,9 @@
  * o dobro das outras, para caberem os animais do zoológico (até 32 px de arte).
  */
 
-const SLOT_Y = 24;
+const SLOT_Y = 20;
 const SLOTS = Object.freeze({ lion: 60, giraffe: 154, elephant: 248 });
-const TOKEN_Y = 160;
+const TOKEN_Y = 152;
 const NAMES = Object.freeze({ lion: 'o leão', giraffe: 'a girafa', elephant: 'o elefante' });
 const PLACES = Object.freeze({ lion: 'primeira sombra', giraffe: 'sombra do meio', elephant: 'última sombra' });
 const how = 'Compare o formato do animal com o formato da sombra.';

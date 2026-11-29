@@ -6,7 +6,7 @@ Desenha em 192×128 e salva cada peça ampliada 2× (cena final 384×256):
 O portão de madeira tem uma placa de metal com três sombras (leão, girafa, elefante). Embaixo,
 na grama, ficam medalhas de madeira com os animais: os três da savana e a vaca (não serve).
 Os animais vêm do atlas do mapa (os mesmos que a criança vê no zoológico, até 32 px:
-tools/atlas/zoo_animals.py); por isso os buracos e as medalhas têm 38×40.
+tools/atlas/zoo_animals.py; a girafa tem 40 px de altura); por isso os buracos e as medalhas têm 38×46.
 As posições das peças na cena ficam em js/data/world/closeups/zooLock.js (em px da cena).
 """
 import re
@@ -21,11 +21,11 @@ OUT = ROOT / 'assets/images/world/closeup/zoo-lock'
 OUT.mkdir(parents=True, exist_ok=True)
 SCALE = 2
 W, H = 192, 128
-SLOT_W, SLOT_H = 38, 40
+SLOT_W, SLOT_H = 38, 46
 SLOTS = {'lion': 30, 'giraffe': 77, 'elephant': 124}        # x de cada sombra (y = SLOT_Y)
-SLOT_Y = 12
+SLOT_Y = 10
 TOKENS = {'elephant': 14, 'cow': 60, 'lion': 106, 'giraffe': 152}   # x de cada medalha (y = TOKEN_Y)
-TOKEN_Y = 80
+TOKEN_Y = 76
 GRASS = ((192, 212, 112), (164, 190, 96), (212, 228, 150))
 SHADOW = (110, 104, 132, 255)
 atlas = Image.open(ROOT / 'assets/images/world/atlas.png').convert('RGBA')
@@ -56,8 +56,8 @@ def background():
     shape(img, WOOD, rect((0, -1, W - 1, 68)))                                     # portão
     for x in range(12, W, 12):                                                    # tábuas
         d.line([(x, 0), (x, 67)], fill=rgba(WOOD[1]))
-    shape(img, METAL, rrect((22, 6, 169, 58), 3))                                 # placa do cadeado
-    for x, y in ((25, 9), (166, 9), (25, 55), (166, 55)):                         # parafusos
+    shape(img, METAL, rrect((22, 4, 169, 62), 3))                                 # placa do cadeado
+    for x, y in ((25, 7), (166, 7), (25, 59), (166, 59)):                         # parafusos
         d.point((x, y), fill=OUTLINE)
     for x, y in ((8, 78), (50, 124), (98, 122), (146, 124), (186, 80), (6, 120), (184, 122)):  # tufos
         d.line([(x, y), (x - 1, y - 3)], fill=rgba(GRASS[1]))

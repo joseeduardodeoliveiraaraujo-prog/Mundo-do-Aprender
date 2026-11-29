@@ -37,7 +37,7 @@ Desenhadas para o Mundo do Aprender e suavizadas na paleta do Sprout Lands: pia,
 
 ## Peças redesenhadas em código
 
-Pato, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. Os animais do zoológico (leão, elefante e girafa), maiores e vistos de lado, são desenhados em `tools/atlas/zoo_animals.py` (o leão antes vinha do Ninja Adventure). A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
+Pato, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. Os animais do zoológico (leão, elefante e girafa), maiores e vistos de lado, são desenhados em `tools/atlas/zoo_animals.py` (o leão antes vinha do Ninja Adventure). O portal do zoológico, as plaquinhas dos recintos, a acácia e o capim seco (`zooArch`, `plaqueLion`, `plaqueElephant`, `plaqueGiraffe`, `acacia`, `savannaGrass`) estão em `tools/atlas/zoo_props.py`. A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
 
 ## Pisos e molduras próprios
 

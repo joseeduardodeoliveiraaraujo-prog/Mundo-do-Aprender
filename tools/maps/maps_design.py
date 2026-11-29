@@ -177,20 +177,31 @@ farm_objects = [
     {'art': 'cropSprout', 'x': 9, 'y': 20}, {'art': 'cropWheat', 'x': 10, 'y': 20}, {'art': 'cropCorn', 'x': 11, 'y': 20},
     {'art': 'sunflower', 'x': 11, 'y': 22},
 ]
-# Zoológico (cercado de x 22 a 32, y 18 a 25): corredor de pedra do portão até o fundo e um recinto por animal.
+# Zoológico (cercado de x 20 a 32, y 18 a 25): portal na entrada, corredor de pedra até o fundo
+# e um recinto por animal, cada um com a plaquinha do animal virada para o corredor.
 # Feito depois do sorteio dos tufos, para não mudar a grama do resto do mapa.
+ZOO = (20, 18, 32, 25)
+inside_zoo = lambda o: ZOO[0] <= o['x'] <= ZOO[2] and ZOO[1] <= o['y'] <= ZOO[3]
+trees[:] = [o for o in trees if not (o['x'], o['y']) == (19, 20)] + [{'art': 'treeTall', 'x': 19, 'y': 20}]
+decor[:] = [o for o in decor if not inside_zoo(o)]
+fill(21, 19, 31, 24, 'g')            # chão do cercado
 fill(26, 19, 27, 24, 's')            # corredor do zoológico
-fill(23, 20, 25, 22, 'p')            # recinto do leão: terra e pedra
+fill(21, 19, 25, 21, 'p')            # recinto do leão: terra, pedra e capim seco
 fill(28, 19, 31, 21, 'p')            # recinto do elefante: terra, feno e laguinho
 fill(30, 22, 31, 23, '~')            # laguinho do elefante
 ground = [''.join(r) for r in g]
-decor[:] = [o for o in decor if g[o['y']][o['x']] == 'g' or not (22 <= o['x'] <= 32 and 18 <= o['y'] <= 25)]
+for (x, y) in [(21, 19), (24, 19), (21, 21), (22, 24), (21, 24)]:
+    d('savannaGrass', x, y)
+d('lily', 31, 23)
 zoo_objects = [
-    {'art': 'rockLarge', 'x': 25, 'y': 21},                       # pedra do leão
-    {'art': 'treeTall', 'x': 23, 'y': 23},                        # árvore alta da girafa
+    {'art': 'zooArch', 'x': 25, 'y': 15, 'solid': 'pass'},       # portal sobre o portão (não bloqueia; o Noa passa por trás)
+    {'art': 'rockLarge', 'x': 24, 'y': 20},                       # pedra do leão
+    {'art': 'acacia', 'x': 21, 'y': 22},                          # árvore da savana, da girafa
     {'art': 'hayBale', 'x': 30, 'y': 19},                         # feno do elefante
-    {'art': 'lily', 'x': 31, 'y': 23, 'solid': 'none'},           # folha no laguinho
     {'art': 'bush', 'x': 29, 'y': 24},
+    {'art': 'plaqueLion', 'x': 25, 'y': 21},                      # plaquinhas viradas para o corredor
+    {'art': 'plaqueGiraffe', 'x': 25, 'y': 24},
+    {'art': 'plaqueElephant', 'x': 28, 'y': 21},
 ]
 
 hood = {
@@ -212,7 +223,7 @@ hood = {
     ],
     'fences': [
         {'x': 2, 'y': 16, 'w': 11, 'h': 10, 'gaps': [[7, 16], [8, 16]]},
-        {'x': 22, 'y': 18, 'w': 11, 'h': 8, 'gaps': [[26, 18], [27, 18]]},
+        {'x': 20, 'y': 18, 'w': 13, 'h': 8, 'gaps': [[26, 18], [27, 18]]},
     ],
     'objects': trees + decor + props + farm_objects + zoo_objects,
     'doors': [
@@ -252,9 +263,9 @@ hood = {
         {'id': 'hood-animal-horse', 'label': 'Cavalo', 'art': 'horse', 'x': 7, 'y': 19, 'animal': 'horse'},
         {'id': 'hood-animal-chicken', 'label': 'Galinha', 'art': 'chicken', 'x': 7, 'y': 23, 'animal': 'chicken'},
         {'id': 'hood-animal-duck', 'label': 'Pato', 'art': 'duck', 'x': 10, 'y': 23, 'animal': 'duck'},
-        {'id': 'hood-animal-lion', 'label': 'Leão', 'art': 'lion', 'x': 23, 'y': 20, 'animal': 'lion'},
+        {'id': 'hood-animal-lion', 'label': 'Leão', 'art': 'lion', 'x': 22, 'y': 20, 'animal': 'lion'},
         {'id': 'hood-animal-elephant', 'label': 'Elefante', 'art': 'elephant', 'x': 28, 'y': 19, 'animal': 'elephant'},
-        {'id': 'hood-animal-giraffe', 'label': 'Girafa', 'art': 'giraffe', 'x': 24, 'y': 23, 'animal': 'giraffe'},
+        {'id': 'hood-animal-giraffe', 'label': 'Girafa', 'art': 'giraffe', 'x': 23, 'y': 23, 'animal': 'giraffe'},
         {'id': 'hood-animal-fish', 'label': 'Peixe', 'art': 'fish', 'x': 34, 'y': 5, 'animal': 'fish'},
         {'id': 'hood-animal-turtle', 'label': 'Tartaruga', 'art': 'turtle', 'x': 36, 'y': 12, 'animal': 'turtle'},
         {'id': 'hood-animal-monkey', 'label': 'Macaco', 'art': 'monkey', 'x': 37, 'y': 5, 'animal': 'monkey'},

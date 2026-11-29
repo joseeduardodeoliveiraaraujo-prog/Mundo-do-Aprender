@@ -16,10 +16,11 @@ export function sizeOf(art) {
 
 /**
  * Blocos ocupados por um objeto colocado com (x, y) no canto superior esquerdo.
- * solid: 'base' (só a última linha: árvores, pessoas), 'all' (cama) ou 'none' (tapete, flor).
+ * solid: 'base' (só a última linha: árvores, pessoas), 'all' (cama), 'none' (tapete, flor: no chão)
+ * ou 'pass' (portal: não bloqueia; como as árvores, quem anda atrás dele fica escondido).
  */
 export function footprintOf({ art, x, y, solid = 'base' }) {
-  if (solid === 'none') return [];
+  if (solid === 'none' || solid === 'pass') return [];
   const { cols, rows } = sizeOf(art);
   const cells = [];
   for (let row = solid === 'all' ? 0 : rows - 1; row < rows; row += 1) {

@@ -156,8 +156,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from own_art import draw_all
 from buildings import draw_buildings
 from zoo_animals import draw_zoo_animals
+from zoo_props import draw_zoo_props
 pieces.update(draw_all())
 pieces.update(draw_zoo_animals())  # leão, elefante e girafa vistos de lado (tools/atlas/zoo_animals.py)
+pieces.update(draw_zoo_props())    # portal, plaquinhas, acácia e capim do zoológico (tools/atlas/zoo_props.py)
 pieces.update(draw_buildings())  # casas do bairro, cada uma inteira (tools/atlas/buildings.py)
 from nature import draw_nature
 pieces.update(draw_nature())  # árvores grandes, pedras do caminho, canteiros (tools/atlas/nature.py)

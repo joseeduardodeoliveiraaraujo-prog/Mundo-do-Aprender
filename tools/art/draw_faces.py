@@ -82,14 +82,18 @@ def cheeks(d, y=19):
     d.rectangle((19, y, 20, y), fill=CHEEK)
 
 
-def happiness():  # Ana: boca aberta curvada para cima, bochechas rosadas
+def happiness():  # Ana: olhos sorrindo (^ ^), sorriso largo em "U" com dentes, bochechas rosadas
     img, d = base('light', 'brown', 'bob')
-    eyes_dots(d)
-    d.line([(9, 13), (11, 12)], fill=OUTLINE)
-    d.line([(16, 12), (18, 13)], fill=OUTLINE)
-    d.polygon([(10, 19), (17, 19), (16, 22), (11, 22)], fill=MOUTH)
-    d.line([(12, 21), (15, 21)], fill=TONGUE)
-    cheeks(d)
+    for x in (9, 15):                                                    # olhos sorrindo: arco para cima
+        d.line([(x, 16), (x + 1, 15), (x + 2, 15), (x + 3, 16)], fill=OUTLINE)
+    d.line([(9, 12), (10, 11), (11, 11)], fill=OUTLINE)                  # sobrancelhas altas e relaxadas
+    d.line([(16, 11), (17, 11), (18, 12)], fill=OUTLINE)
+    d.polygon([(9, 19), (18, 19), (17, 21), (15, 23), (12, 23), (10, 21)], fill=OUTLINE)  # sorriso em "U"
+    d.polygon([(10, 20), (17, 20), (16, 21), (14, 22), (13, 22), (11, 21)], fill=MOUTH)
+    d.line([(10, 20), (17, 20)], fill=WHITE)                             # dentes
+    d.line([(13, 22), (14, 22)], fill=TONGUE)                            # língua
+    for x in (6, 19):                                                    # bochechas rosadas
+        d.rectangle((x, 18, x + 2, 19), fill=CHEEK)
     return img
 
 

@@ -98,7 +98,7 @@ const activities = Object.freeze([
     instruction: 'Olhe o rosto de Malu. Que emoção ele pode estar mostrando?',
     image: {
       src: `${FACES}/happiness.png`,
-      alt: 'Rosto de Malu. A boca está aberta e curvada para cima. As bochechas estão rosadas.',
+      alt: 'Rosto de Malu. Os olhos estão fechados, sorrindo. A boca está aberta num sorriso largo, curvada para cima. As bochechas estão rosadas.',
     },
     options: ['sadness', 'happiness', 'anger'],
     answer: 'happiness',
@@ -117,60 +117,6 @@ const activities = Object.freeze([
     options: ['surprise', 'calm', 'sadness'],
     answer: 'sadness',
     hint: 'Veja a boca curvada para baixo e a lágrima perto do olho. Você pode escolher de novo.',
-  },
-  {
-    id: 'emotions-build-surprise',
-    type: 'buildFace',
-    part: 'recognize',
-    title: 'Monte o rosto de Júlia',
-    instruction: 'Júlia ganhou um presente que não esperava. Monte um rosto que mostre surpresa.',
-    base: 'julia',
-    emotion: 'surprise',
-    slots: {
-      brows: {
-        options: ['relaxed', 'raised', 'lowered'],
-        accepts: ['raised'],
-        hint: 'Na surpresa, as sobrancelhas costumam subir bem alto.',
-      },
-      eyes: {
-        options: ['closed', 'wide', 'open'],
-        accepts: ['wide', 'open'],
-        hint: 'Na surpresa, os olhos costumam ficar abertos, às vezes bem abertos.',
-      },
-      mouth: {
-        options: ['frown', 'open', 'soft'],
-        accepts: ['open'],
-        hint: 'Na surpresa, a boca costuma abrir, em forma de O.',
-      },
-    },
-    success: 'Sobrancelhas levantadas, olhos abertos e boca em O são pistas de surpresa.',
-  },
-  {
-    id: 'emotions-build-anger',
-    type: 'buildFace',
-    part: 'recognize',
-    title: 'Monte o rosto de Rafa',
-    instruction: 'Rafa está com raiva porque o jogo dele quebrou. Monte um rosto que mostre raiva.',
-    base: 'rafa',
-    emotion: 'anger',
-    slots: {
-      brows: {
-        options: ['lowered', 'raised', 'relaxed'],
-        accepts: ['lowered'],
-        hint: 'Na raiva, as sobrancelhas costumam descer e apontar para o meio do rosto.',
-      },
-      eyes: {
-        options: ['open', 'closed', 'wide'],
-        accepts: ['open', 'wide'],
-        hint: 'Na raiva, os olhos costumam ficar abertos.',
-      },
-      mouth: {
-        options: ['smile', 'straight', 'frown'],
-        accepts: ['straight', 'frown'],
-        hint: 'Na raiva, a boca costuma ficar reta ou curvada para baixo.',
-      },
-    },
-    success: 'Sobrancelhas baixas e boca sem sorriso são pistas de raiva.',
   },
 
   // ---------- Parte 2: Detetive das emoções ----------

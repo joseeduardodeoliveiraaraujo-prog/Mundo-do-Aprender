@@ -13,7 +13,6 @@ import { createPlacementBoard } from '../../components/placementBoard.js';
 import { occupantOf } from '../../components/companion.js';
 import { fillTemplate } from '../../components/text.js';
 import { createHistory } from '../../undoHistory.js';
-import { speak } from '../../speech.js';
 import { communicationData } from '../../data/communication.js';
 import { createNoa, createTalkScene, heardTitle, pieceOf } from './talkKit.js';
 
@@ -77,7 +76,6 @@ export function renderSentence(activity, navigation, complete) {
     const sentence = sentenceFrom(placement);
     scene.setDone(true);
     noa.show(sentence, 'happy');
-    speak(`${sentence} ${reply}`);
     showResult(frame, { completes: true, tone: 'success', title: heardTitle(activity.listener), message: `${reply} ${activity.success}` }, complete);
   }
 

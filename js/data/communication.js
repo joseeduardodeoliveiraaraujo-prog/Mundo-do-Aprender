@@ -15,7 +15,6 @@ const messages = Object.freeze({
     title: 'Vamos nos comunicar',
     text: 'Noa precisa da sua ajuda para conversar em quatro lugares. Escolha um lugar ou comece pelo primeiro.',
     note: 'Existem muitos jeitos de se comunicar: fala, cartões, gestos e imagens. Todos valem.',
-    soundHint: 'Para ouvir as frases em voz alta, ligue os sons em Configurações.',
     start: 'Começar',
     resume: 'Continuar de onde parei',
     restart: 'Começar do início',

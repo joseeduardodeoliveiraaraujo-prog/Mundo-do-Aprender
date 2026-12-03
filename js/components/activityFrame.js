@@ -8,13 +8,11 @@
  *   feedback (feedbackSlot — região role="status", anunciada ao mudar)
  *   Anterior | Próxima
  *
- * "Repetir instrução" destaca o texto, anuncia para leitores de tela e,
- * se os sons estiverem ligados, lê em voz alta (js/speech.js).
+ * "Repetir instrução" destaca o texto e o anuncia de novo para leitores de tela.
  */
 
 import { el } from './dom.js';
 import { createButton } from './button.js';
-import { speak } from '../speech.js';
 import { createFeedback } from './feedback.js';
 
 const HIGHLIGHT_DURATION_MS = 2000;
@@ -58,7 +56,6 @@ export function createActivityFrame({ title, instruction, media }) {
     // Esvazia e preenche de novo para o leitor de tela repetir o anúncio.
     announcer.textContent = '';
     window.requestAnimationFrame(() => { announcer.textContent = instruction; });
-    speak(instruction);
   };
 
   const choicesSlot = el('div', { className: 'activity__choices' });
@@ -73,7 +70,7 @@ export function createActivityFrame({ title, instruction, media }) {
         createButton({
           label: 'Repetir instrução',
           variant: 'secondary',
-          icon: 'speaker',
+          icon: 'info',
           className: 'activity__repeat',
           onClick: repeatInstruction,
         }),

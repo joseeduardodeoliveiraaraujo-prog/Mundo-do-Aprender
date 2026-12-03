@@ -29,7 +29,6 @@ import { createActivityControls } from '../../components/activityControls.js';
 import { createPlacementBoard } from '../../components/placementBoard.js';
 import { fillTemplate } from '../../components/text.js';
 import { createHistory } from '../../undoHistory.js';
-import { speak } from '../../speech.js';
 import { emotionsData } from '../../data/emotions.js';
 import { createClueZoom } from './clueZoom.js';
 
@@ -81,14 +80,10 @@ export function renderMatchEmotions(activity, navigation, complete) {
       history.push(placement);
       if (targetId) attempts.delete(targetId);
       refresh(placement);
-      const card = cardById.get(targetId);
-      if (card) speak(`${card.name}: ${replyOf(card, faceOn(placement, card.id))}`);
     },
     onReject: (faceId, cardId) => {
-      const card = cardById.get(cardId);
       attempts.set(cardId, faceId);
       refresh(history.current);
-      speak(`${card.name}: ${card.otherwise}`);
     },
   });
 
@@ -142,7 +137,6 @@ export function renderMatchEmotions(activity, navigation, complete) {
       cards.forEach(({ element }) => element.classList.toggle('is-hinted', element === next?.element));
       const message = next ? next.card.hint : texts.hintDone;
       showResult(frame, { completes: false, tone: 'info', title: texts.hintButton, message }, complete);
-      speak(message);
     },
   });
 

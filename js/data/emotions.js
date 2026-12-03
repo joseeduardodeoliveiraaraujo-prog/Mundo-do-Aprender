@@ -324,7 +324,6 @@ const messages = Object.freeze({
     title: 'Vamos conhecer as emoções',
     text: 'Você vai olhar e montar rostos, procurar pistas em cenas e pensar em formas de mostrar o que sente. Também vai cumprir missões, levando peças para o lugar certo. São três partes, com uma atividade de cada vez.',
     note: 'Cada pessoa sente do seu jeito. Você pode voltar, avançar e tentar de novo quando quiser.',
-    soundHint: 'Para ouvir as instruções em voz alta, ligue os sons em Configurações.',
     start: 'Começar',
     resume: 'Continuar de onde parei',
     restart: 'Começar do início',

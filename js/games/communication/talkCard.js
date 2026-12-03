@@ -10,7 +10,6 @@ import { createActivityControls } from '../../components/activityControls.js';
 import { createPlacementBoard } from '../../components/placementBoard.js';
 import { occupantOf } from '../../components/companion.js';
 import { createHistory } from '../../undoHistory.js';
-import { speak } from '../../speech.js';
 import { communicationData } from '../../data/communication.js';
 import { createNoa, createTalkScene, heardTitle, pieceOf } from './talkKit.js';
 
@@ -31,8 +30,7 @@ export function renderTalkCard(activity, navigation, complete) {
     onReject: (card) => noa.say(optionByCard.get(card).message, 'thinking'),
     onPlace: (placement) => {
       history.push(placement);
-      const given = refresh(placement);
-      if (given) speak(`${given.reply} ${activity.success}`);
+      refresh(placement);
     },
   });
   const balloon = board.slots.get(BALLOON);

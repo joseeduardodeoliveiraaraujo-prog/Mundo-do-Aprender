@@ -11,7 +11,7 @@
  *   closeup cena de perto: a criança faz a atividade com as mãos { def, tasks, ordered?, goal?, actions?, checklist? } (ver closeup/closeup.js)
  *
  * Efeitos (soundEffects.js): pegar, entregar e achar. Resposta que não serve não tem efeito.
- * Falas podem trazer `sound` (som gravado, ex.: animal), que toca antes da leitura.
+ * Falas podem trazer `sound` (som gravado, ex.: animal), que toca junto com a fala.
  *
  * Nada depende de tempo; resposta que não serve recebe uma pista e a criança
  * tenta de novo. "Parar o desafio" interrompe a qualquer momento.

@@ -29,7 +29,7 @@ ws.addEventListener('message', ({ data }) => {
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const evalJs = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
 await send('Runtime.enable'); await send('Page.enable');
-// LOG_SOUND=1: registra no log cada som tocado (efeitos e animais), pelo nome do arquivo.
+// LOG_SOUND=1: registra no log cada som tocado (efeitos e animais), pelo nome do arquivo, e qualquer voz sintética.
 if (process.env.LOG_SOUND) {
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
     const names = new WeakMap();
@@ -44,6 +44,8 @@ if (process.env.LOG_SOUND) {
     AudioContext.prototype.decodeAudioData = async function (data) { const name = names.get(data); const buffer = await decode.call(this, data); buffer.soundName = name; return buffer; };
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) { console.log('som: ' + this.buffer?.soundName); return start.apply(this, args); };
+    const speakReal = speechSynthesis.speak.bind(speechSynthesis);
+    speechSynthesis.speak = (utterance) => { console.log('voz: ' + utterance.text); return speakReal(utterance); };
   })();` });
 }
 await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });

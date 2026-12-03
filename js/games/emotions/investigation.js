@@ -5,7 +5,7 @@
  *      e as pessoas/objetos investigáveis ganham borda tracejada.
  *   2. Ela toca nesses elementos (na própria cena). Cada um vira uma pista:
  *      aparece logo abaixo, aumentada pela lupa, com uma frase curta
- *      (anunciada para leitores de tela e lida em voz alta se os sons estiverem ligados).
+ *      (anunciada para leitores de tela).
  *   3. Elementos encontrados ficam com borda contínua e ✓; o caderno guarda as
  *      pistas e permite vê-las de novo.
  *   4. "Preciso de uma dica" mostra onde está a próxima pista ("Olhe aqui").
@@ -19,7 +19,6 @@ import { createIcon } from '../../components/icons.js';
 import { createButton } from '../../components/button.js';
 import { createActivityFrame, showResult } from '../../components/activityFrame.js';
 import { fillTemplate } from '../../components/text.js';
-import { speak } from '../../speech.js';
 import { emotionsData } from '../../data/emotions.js';
 import { createClueZoom } from './clueZoom.js';
 import { createDetectiveChallenge } from './detectiveChallenge.js';
@@ -45,19 +44,15 @@ export function renderInvestigate(activity, navigation, complete) {
 
   // ---------- Mensagens curtas (visíveis e anunciadas) ----------
   const status = el('p', { className: 'investigation__status', attrs: { 'aria-live': 'polite' }, text: texts.toolStart });
-  // Leitor de tela e voz recebem a pista inteira; na tela, a frase curta
+  // O leitor de tela recebe a pista inteira; na tela, a frase curta
   // (o texto completo já está no painel logo abaixo da cena).
   const announcer = el('p', { className: 'visually-hidden', attrs: { 'aria-live': 'polite' } });
-  const say = (text, { read = false } = {}) => {
-    status.textContent = text;
-    if (read) speak(text);
-  };
+  const say = (text) => { status.textContent = text; };
   const tellClue = (clue) => {
     status.textContent = fillTemplate(texts.discoveredShort, clue);
     const full = fillTemplate(texts.discovered, clue);
     announcer.textContent = '';
     window.requestAnimationFrame(() => { announcer.textContent = full; });
-    speak(full);
   };
   const counter = el('p', { className: 'investigation__count' });
   const updateCounter = () => { counter.textContent = fillTemplate(texts.count, { found: found.size, total }); };
@@ -178,7 +173,7 @@ export function renderInvestigate(activity, navigation, complete) {
       if (!toolOn) setTool(true); // a dica já liga a lupa: um passo a menos para quem tem dificuldade
       hinted = next;
       spots.forEach((spot, index) => spot.classList.toggle('is-hinted', index === next));
-      say(clues[next].hint, { read: true });
+      say(clues[next].hint);
     },
   });
 

@@ -4,7 +4,7 @@ Este arquivo orienta qualquer pessoa ou agente de IA que trabalhe no projeto. **
 
 ## 1. Público e propósito
 
-- Crianças de **8 a 12 anos com TEA**, com diferentes necessidades de suporte (incluindo crianças que leem pouco ou não leem).
+- Crianças de **8 a 12 anos com TEA** que **já sabem ler**, com diferentes necessidades de suporte.
 - Também podem ser usuários: famílias, terapeutas e professores que acompanham a criança.
 - Objetivo: aprendizagem com segurança, previsibilidade e autonomia. Nunca pressão ou competição.
 
@@ -31,9 +31,8 @@ Este arquivo orienta qualquer pessoa ou agente de IA que trabalhe no projeto. **
 | `js/settings.js` | Estado das preferências e aplicação no `<html>`. |
 | `js/storage.js` | **Único** ponto de acesso ao `localStorage`. |
 | `js/progress.js` | Progresso das atividades (`markActivityCompleted`, `getModuleProgress`, `getCompletedActivityIds`, `getLastActivityId`, `saveLastActivity`). |
-| `js/speech.js` | Leitura em voz alta (`speak`, `stopSpeaking`). Respeita `soundEnabled`; chame só após ação da criança. |
-| `js/audio.js` | Sons curtos (`playSound({ file, text })`, `stopSound`). Volume 60%, um som por vez; sem arquivo, imita pela voz. |
-| `js/soundEffects.js` | Efeitos do jogo e sons gravados dos animais (Web Audio): `playEffect(nome)` (select, pick, place, found, star, unlock, door; arquivos de `tools/audio/make_effects.py`) e `playClip(arquivo)` (um por vez; quem chama espera acabar para ler a fala). Só com "Sons ligados"; os efeitos também respeitam "Efeitos do jogo". Não interrompem a voz. Nunca som de erro. |
+| `js/audio.js` | Sons curtos (`playSound({ file })`, `stopSound`). Volume 60%, um som por vez; sem arquivo, nada toca (a forma escrita fica na tela). |
+| `js/soundEffects.js` | Efeitos do jogo e sons gravados dos animais (Web Audio): `playEffect(nome)` (select, pick, place, found, star, unlock, door; arquivos de `tools/audio/make_effects.py`) e `playClip(arquivo)` (um por vez, toca junto com a fala escrita). Só com "Sons ligados"; os efeitos também respeitam "Efeitos do jogo". Nunca som de erro. |
 | `js/undoHistory.js` | `createHistory(inicial)` para Desfazer/Recomeçar. |
 | `js/modules.js` | Catálogo dos módulos (fonte única de id, rota, título, ícone, carregamento). |
 | `js/components/` | Peças de interface reutilizáveis, sem conteúdo de atividade (ver seção 5.1). |
@@ -117,7 +116,7 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 | Som opcional | `createSoundPlayer({ sound })` — `components/soundPlayer.js` ("Ouvir o som"/"Ouvir de novo" + "Ver o som escrito") |
 | Abrir as atividades de uma parte de um módulo | Lugar no mapa com `challenge: { module, part }` — `games/world/challengePanel.js` (o módulo só exporta `renderChallengeActivity`) |
 | Ligar/desligar sons dentro da atividade | `createSoundToggle` — `components/soundToggle.js` (chame `destroy()` na limpeza) |
-| Personagem com balão de fala | `createCompanion` — `components/companion.js` (recebe `character: { name, poses }`; `say` lê em voz alta, `show` não) |
+| Personagem com balão de fala | `createCompanion` — `components/companion.js` (recebe `character: { name, poses }`; `say` responde a uma ação e pode tocar um som gravado, `show` não toca nada) |
 | Cena em camadas que muda com a ação | `createSceneLayers` — `components/sceneLayers.js` |
 | Cena de jogo 2D (Phaser) | `createGameStage({ width, height, label, texts, createScene })` — `components/gameStage.js` (carrega o Phaser sob demanda, ajusta à largura, `scene.registry.get('reduceMotion')`, sem som e sem teclado do Phaser; destrói o jogo sozinho quando sai da tela) |
 | Diálogo | `<dialog>` no index.html + botão com `data-dialog-open="id"` — `components/dialog.js` |
@@ -151,7 +150,8 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 
 **Compreensão**
 - Uma instrução por vez, com frases curtas, concretas e literais (evitar metáforas, ironia e expressões figuradas).
-- Texto sempre acompanhado de imagem ou ícone. Pensar em crianças que não leem (apoio visual e, futuramente, narração).
+- Texto sempre acompanhado de imagem ou ícone (apoio visual).
+- **Sem voz sintética:** o jogo não lê os textos em voz alta (o público já lê). Só tocam os efeitos do jogo e as gravações (ex.: sons dos animais).
 - Poucas opções por tela (referência: 2 a 4), com espaço entre elas.
 
 **Feedback e motivação**
@@ -194,7 +194,7 @@ Campos base sugeridos para cada atividade (ajustar e documentar na etapa de cada
 | `instruction` | `string` | Uma instrução curta e literal. |
 | `supportLevel` | `1 \| 2 \| 3` | Nível de apoio para o qual a atividade foi pensada. |
 | `image` | `{ src, alt }` | Caminho relativo ao `index.html` e texto alternativo. |
-| `audio` | `string?` | Narração opcional em `assets/sounds/`. |
+| `audio` | `string?` | Som gravado opcional em `assets/sounds/`. |
 
 - Nunca mudar o `id` de uma atividade já publicada (o progresso salvo depende dele).
 - Ao mudar a estrutura dos dados, incrementar `version`.

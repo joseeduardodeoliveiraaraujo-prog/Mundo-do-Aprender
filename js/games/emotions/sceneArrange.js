@@ -14,7 +14,6 @@ import { createActivityFrame, showResult } from '../../components/activityFrame.
 import { createActivityControls } from '../../components/activityControls.js';
 import { createPlacementBoard } from '../../components/placementBoard.js';
 import { createHistory } from '../../undoHistory.js';
-import { speak } from '../../speech.js';
 import { emotionsData } from '../../data/emotions.js';
 
 const texts = emotionsData.messages.missions;
@@ -44,7 +43,6 @@ export function renderArrangeScene(activity, navigation, complete) {
       if (targetId) {
         const item = itemById.get(pieceId);
         showReaction(item);
-        speak(item.reaction);
       } else {
         reaction.hidden = true;
       }
@@ -97,7 +95,6 @@ export function renderArrangeScene(activity, navigation, complete) {
       activity.spots.forEach(({ id }) => board.slots.get(id).classList.toggle('is-hinted', id === spot?.id));
       const message = noisy ? activity.hints.noisy : (empty ? activity.hints.empty : texts.hintDone);
       showResult(frame, { completes: false, tone: 'info', title: texts.hintButton, message }, complete);
-      speak(message);
     },
   });
 

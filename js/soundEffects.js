@@ -5,8 +5,8 @@
  * - Só toca com "Sons ligados"; os efeitos também respeitam "Efeitos do jogo".
  * - Sempre em resposta a uma ação da criança (pegar, pôr, achar, ganhar estrela, passar pela porta).
  * - Volume moderado; nada de som de erro (resposta que não serve não tem efeito).
- * - Os efeitos não interrompem a voz das falas (speech.js) e podem se sobrepor entre si.
- *   Som de animal é um por vez; quem chama pode esperar ele acabar para ler a fala.
+ * - Os efeitos podem se sobrepor entre si; som de animal é um por vez.
+ * - O jogo não tem voz lendo os textos: as falas são escritas (o público já lê).
  * - Sem Web Audio, sem arquivo ou com som desligado: nada acontece, sem erro.
  *
  * Efeitos: assets/sounds/effects/<nome>.wav (tools/audio/make_effects.py).

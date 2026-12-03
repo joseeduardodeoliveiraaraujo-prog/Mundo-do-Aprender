@@ -88,7 +88,7 @@ export function render(view) {
       selected = spot;
       const firstUse = !world.isUsed(spot.id);
       world.markUsed(spot.id);
-      // Pessoas falam com a própria voz: o balão mostra o rosto e o nome delas.
+      // Quem fala é a pessoa do lugar: o balão mostra o rosto e o nome dela.
       const who = speakerOf(spot);
       const sound = spot.animal && !spot.challenge ? animalSound(spot.animal) : null;
       companion.say(promptOf(spot, firstUse), 'happy', who === NOA ? null : { name: who.name, image: who.face }, sound);

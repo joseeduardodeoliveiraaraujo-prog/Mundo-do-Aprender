@@ -8,7 +8,6 @@
 
 import { el } from '../../components/dom.js';
 import { createIcon } from '../../components/icons.js';
-import { speak } from '../../speech.js';
 import { animalsData } from '../../data/animals.js';
 
 const { animals, articles, regions } = animalsData;
@@ -32,10 +31,10 @@ export function createGuide({ status } = {}) {
   };
   return {
     element: el('div', { className: 'explorer-guide' }, [createIcon('search'), speech]),
-    /** Mensagem sem voz (inicial, ou depois de Desfazer/Recomeçar). */
+    /** Mensagem inicial, ou depois de Desfazer/Recomeçar. */
     show: write,
-    /** Resposta a uma ação da criança (também lê em voz alta, se os sons estiverem ligados). */
-    say(text) { write(text); speak(text); },
+    /** Resposta a uma ação da criança. */
+    say: write,
   };
 }
 

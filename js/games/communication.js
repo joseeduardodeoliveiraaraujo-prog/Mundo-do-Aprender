@@ -9,7 +9,7 @@
  *   dialogue  conversar em turnos, escolhendo cartões dialogue.js
  *   match     levar cada cartão até a situação        matchCards.js
  *
- * Tudo funciona sem som; a voz só toca depois de uma ação da criança.
+ * Tudo funciona sem som: as falas aparecem escritas.
  */
 
 import { renderTalkCard } from './communication/talkCard.js';

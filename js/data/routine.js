@@ -15,7 +15,6 @@ const messages = Object.freeze({
     title: 'Vamos organizar o dia',
     text: 'Noa precisa de ajuda em seis momentos do dia. Escolha um momento ou comece pelo primeiro.',
     note: 'Cada pessoa e cada família organiza a rotina do seu jeito. Os exemplos daqui são só ideias.',
-    soundHint: 'Para ouvir as instruções em voz alta, ligue os sons em Configurações.',
     start: 'Começar',
     resume: 'Continuar de onde parei',
     restart: 'Começar do início',

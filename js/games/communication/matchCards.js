@@ -11,7 +11,6 @@ import { createActivityControls } from '../../components/activityControls.js';
 import { createPlacementBoard } from '../../components/placementBoard.js';
 import { fillTemplate } from '../../components/text.js';
 import { createHistory } from '../../undoHistory.js';
-import { speak } from '../../speech.js';
 import { communicationData } from '../../data/communication.js';
 import { createNoa, pieceOf } from './talkKit.js';
 
@@ -33,7 +32,7 @@ export function renderMatch(activity, navigation, complete) {
     onReject: (card) => noa.say(itemByCard.get(card).hint, 'thinking'),
     onPlace: (placement) => {
       history.push(placement);
-      if (refresh(placement)) speak(activity.success);
+      refresh(placement);
     },
   });
   const noa = createNoa({ status: board.status });

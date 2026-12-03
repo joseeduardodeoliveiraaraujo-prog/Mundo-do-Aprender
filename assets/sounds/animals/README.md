@@ -1,10 +1,9 @@
 # assets/sounds/animals — sons dos animais
 
 **Situação atual:** há gravações de cachorro, gato, vaca, cavalo, galinha e pato (ver `CREDITS.md`).
-No mapa e nas missões, o som toca antes da fala do animal. Leão, elefante e macaco ainda não têm
-gravação com licença livre: para eles, o botão **"Ouvir o som"** usa a voz do aparelho para *imitar*
-o som (ex.: "Roarr!") e a tela avisa que é uma imitação. A atividade
-também pode ser feita sem áudio pelo botão **"Ver o som escrito"**.
+No mapa e nas missões, o som toca junto com a fala do animal. Leão, elefante e macaco ainda não têm
+gravação com licença livre: para eles, aparece só o som escrito (ex.: "Roarr!"). O jogo não usa voz
+sintética. Com gravação, a atividade também pode ser feita sem áudio pelo botão **"Ver o som escrito"**.
 
 ## Arquivos esperados
 

@@ -11,7 +11,6 @@ import { createActivityFrame, showResult } from '../../components/activityFrame.
 import { createSoundPlayer } from '../../components/soundPlayer.js';
 import { fillTemplate } from '../../components/text.js';
 import { stopSound } from '../../audio.js';
-import { speak } from '../../speech.js';
 import { animalsData } from '../../data/animals.js';
 import { createAnimalScene, createGuide } from './explorerKit.js';
 
@@ -61,7 +60,6 @@ export function renderExplore(activity, navigation, complete) {
     cardSlot.replaceChildren(card.element);
     cardSlot.scrollIntoView({ block: 'nearest' });
     card.heading.focus({ preventScroll: true });
-    speak(`${animals[id].name}. ${animals[id].fact}`);
 
     const total = scene.ids.length;
     guide.show(known.size === total ? texts.done : fillTemplate(texts.count, { done: known.size, total }));

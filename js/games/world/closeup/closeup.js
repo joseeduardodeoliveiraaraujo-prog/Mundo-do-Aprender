@@ -20,7 +20,6 @@
 
 import { el } from '../../../components/dom.js';
 import { createGameStage } from '../../../components/gameStage.js';
-import { speak } from '../../../speech.js';
 import { playEffect } from '../../../soundEffects.js';
 import { createCloseupScene } from './closeupScene.js';
 import { choiceButtons, pieceLabel } from './closeupChoice.js';
@@ -86,7 +85,6 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
 
   function say(note) {
     current.note = note;
-    speak(note);
   }
 
   /** Decide o que acontece com uma ação: { accept } ou { note, point }. */

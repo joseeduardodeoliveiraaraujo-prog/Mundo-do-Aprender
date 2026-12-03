@@ -1,11 +1,11 @@
 /**
  * soundPlayer.js — painel de som opcional de uma atividade.
  *
- * - "Ouvir o som" (vira "Ouvir de novo" depois da primeira vez). Nunca toca sozinho.
- * - "Ver o som escrito" mostra/esconde a forma escrita (ex.: "Muuu!"), para
- *   que a atividade possa ser feita totalmente sem áudio.
- * - Uma mensagem curta explica quando o som está desligado, quando é uma
- *   imitação feita pela voz do aparelho ou quando não pôde tocar.
+ * - Com gravação: "Ouvir o som" (vira "Ouvir de novo" depois da primeira vez; nunca toca
+ *   sozinho) e "Ver o som escrito", que mostra/esconde a forma escrita (ex.: "Muuu!"),
+ *   para que a atividade possa ser feita totalmente sem áudio.
+ * - Sem gravação: só a forma escrita, já à vista (o jogo não usa voz sintética).
+ * - Uma mensagem curta explica quando o som está desligado ou quando não pôde tocar.
  */
 
 import { el } from './dom.js';
@@ -16,7 +16,6 @@ let playerCount = 0;
 
 const STATUS_TEXT = Object.freeze({
   file: '',
-  voice: 'Este som é uma imitação feita pela voz do aparelho.',
   muted: 'Os sons estão desligados. Você pode ligá-los em Configurações ou ver o som escrito.',
   unavailable: 'Não foi possível tocar o som neste aparelho. Você pode ver o som escrito.',
 });
@@ -27,8 +26,10 @@ const STATUS_TEXT = Object.freeze({
  * @returns {HTMLElement}
  */
 export function createSoundPlayer({ sound }) {
-  const status = el('p', { className: 'sound-player__status', attrs: { 'aria-live': 'polite' } });
   const written = el('p', { className: 'sound-player__written', text: sound.text, attrs: { id: `som-escrito-${++playerCount}` } });
+  if (!sound.file) return el('div', { className: 'sound-player' }, [written]);
+
+  const status = el('p', { className: 'sound-player__status', attrs: { 'aria-live': 'polite' } });
   written.hidden = true;
 
   const play = createButton({

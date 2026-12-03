@@ -87,8 +87,7 @@ Mundo do Aprender/
 │   ├── settings.js         # Preferências de acessibilidade
 │   ├── storage.js          # Acesso centralizado ao localStorage
 │   ├── progress.js         # Progresso real e última atividade aberta
-│   ├── speech.js           # Leitura em voz alta (só com sons ligados)
-│   ├── audio.js            # Sons curtos (arquivo local ou imitação pela voz)
+│   ├── audio.js            # Sons curtos de arquivo local (painel "Ouvir o som")
 │   ├── soundEffects.js     # Efeitos do jogo e sons gravados dos animais (Web Audio)
 │   ├── undoHistory.js      # Histórico para Desfazer/Recomeçar
 │   ├── modules.js          # Catálogo dos quatro módulos
@@ -158,7 +157,7 @@ Três partes, com ilustração, alternativas e "Repetir instrução":
 
 - Uma atividade conta como feita quando recebe uma resposta válida.
 - O desafio começa pela primeira atividade que ainda falta.
-- Instruções em voz alta usam a voz do navegador e só tocam com **Sons ligados** e ao tocar em "Repetir instrução".
+- O jogo não tem voz lendo os textos: as falas e instruções são escritas. Com **Sons ligados**, tocam só os efeitos do jogo e os sons gravados dos animais.
 
 ## Minha Rotina
 
@@ -196,8 +195,8 @@ A criança visita cinco lugares e descobre 12 animais. Pode ir a qualquer lugar,
 - **Som:** botão "Sons" em cada atividade (a mesma opção de Configurações). Nada toca sozinho e tudo funciona sem som.
 - **Para criar outra atividade ou região:** edite `js/data/animals/activities.js` e `js/data/animals/catalog.js`.
 
-**Sons:** nenhum arquivo de som foi incluído (não havia gravações com licença verificada).
-Enquanto não houver arquivo, "Ouvir o som" usa a voz do aparelho para imitar o som e avisa isso na tela.
+**Sons:** gravações de cachorro, gato, vaca, cavalo, galinha e pato (CC0, ver `assets/sounds/animals/CREDITS.md`).
+Animal sem gravação mostra só o som escrito (ex.: "Roarr!").
 Para incluir gravações reais, siga `assets/sounds/animals/README.md` (nomes, volume, duração, licença).
 Nada toca sozinho, e todas as atividades funcionam sem áudio.
 
@@ -216,7 +215,7 @@ A criança ajuda **Noa** a se comunicar em quatro lugares. Pode ir a qualquer um
 - **Sem resposta certa nas escolhas pessoais.** Só volta o cartão que não combina com a situação, e Noa explica com calma.
 - **A cena responde:** a água aparece, o pote abre, o barulho para; cada resposta muda o que a outra pessoa diz.
 - **Recompensas:** cada atividade feita soma uma estrela no jogo; quando a parte inteira está feita, o balão do lugar vira estrela.
-- **Som:** botão "Sons" em cada atividade (a mesma opção de Configurações). A voz só toca depois de uma ação da criança.
+- **Som:** botão "Sons" em cada atividade (a mesma opção de Configurações). Tudo funciona sem som; nada toca sozinho.
 - **Formas de jogar:** arrastar com mouse ou dedo, tocar no cartão e depois no lugar, ou teclado (Enter). Todas têm **Desfazer** e **Recomeçar**.
 - **Para criar outra atividade:** siga os tipos descritos em `js/data/communication/activities.js`.
 

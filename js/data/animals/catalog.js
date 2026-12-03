@@ -3,10 +3,9 @@
  * cenários e regiões da exploração. Caminhos relativos ao index.html.
  *
  * SONS: gravações de cachorro, gato, vaca, cavalo, galinha e pato (assets/sounds/animals/, ver README.md).
- * Onde `sound.file` for null (leão, elefante, macaco…), o botão "Ouvir o som" usa a voz do aparelho
- * para imitar o som (`sound.text`), e "Ver o som escrito" mostra o texto.
+ * Onde `sound.file` for null (leão, elefante, macaco…), aparece só a forma escrita (`sound.text`).
  * Para usar uma gravação, prepare-a com tools/audio/prepare_animals.py e preencha `file`
- * (o caminho já está em `expectedFile`). No mapa e nas missões, ela toca antes da fala do animal.
+ * (o caminho já está em `expectedFile`). No mapa e nas missões, ela toca junto com a fala do animal.
  *
  * Ilustrações: originais do projeto (ver assets/images/animals/CREDITS.md).
  */

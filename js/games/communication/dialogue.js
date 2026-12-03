@@ -11,7 +11,6 @@ import { createActivityFrame, showResult } from '../../components/activityFrame.
 import { createActivityControls } from '../../components/activityControls.js';
 import { createChoiceButton, createChoiceGroup } from '../../components/choiceButton.js';
 import { createHistory } from '../../undoHistory.js';
-import { speak } from '../../speech.js';
 import { communicationData } from '../../data/communication.js';
 import { createNoa, createTalkScene } from './talkKit.js';
 
@@ -85,7 +84,6 @@ export function renderDialogue(activity, navigation, complete) {
 
     const finished = refresh();
     if (!finished) noa.show(texts.keepGoing, 'happy');
-    speak(`${card.label}. ${option.reply} ${nextTurn?.say ?? activity.success}`);
     // O botão tocado saiu da tela: leva o foco para a próxima escolha (ou ao título, no fim).
     const nextFocus = options.querySelector('button') ?? frame.heading;
     if (nextFocus === frame.heading) frame.heading.tabIndex = -1;

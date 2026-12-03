@@ -1,8 +1,9 @@
-# assets/sounds/animals — sons dos animais (espaço preparado)
+# assets/sounds/animals — sons dos animais
 
-**Situação atual:** nenhum arquivo de som foi incluído (o jogo já toca o arquivo no mapa e nas missões quando ele existir). Não havia gravações com licença verificada,
-e o projeto não usa links externos. Enquanto não houver arquivo, o botão **"Ouvir o som"** usa a voz
-do aparelho para *imitar* o som (ex.: "Muuu!") e a tela avisa que é uma imitação. A atividade
+**Situação atual:** há gravações de cachorro, gato, vaca, cavalo, galinha e pato (ver `CREDITS.md`).
+No mapa e nas missões, o som toca antes da fala do animal. Leão, elefante e macaco ainda não têm
+gravação com licença livre: para eles, o botão **"Ouvir o som"** usa a voz do aparelho para *imitar*
+o som (ex.: "Roarr!") e a tela avisa que é uma imitação. A atividade
 também pode ser feita sem áudio pelo botão **"Ver o som escrito"**.
 
 ## Arquivos esperados

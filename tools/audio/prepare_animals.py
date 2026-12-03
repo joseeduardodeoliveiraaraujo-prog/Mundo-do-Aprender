@@ -28,7 +28,11 @@ ANIMALS = ['cow', 'dog', 'cat', 'horse', 'chicken', 'duck', 'lion', 'elephant', 
 OUT = Path(__file__).resolve().parents[2] / 'assets' / 'sounds' / 'animals'
 
 # Trecho escolhido à mão (início e duração em segundos), quando o automático não ficar bom.
-CUTS = {}
+CUTS = {
+    'cow': (11.2, 1.9),   # o último mugido, inteiro
+    'cat': (3.3, 1.2),    # um miado inteiro (o segundo da gravação)
+    'horse': (2.7, 2.1),  # um relincho inteiro (o segundo da gravação)
+}
 
 
 def read(path):
@@ -74,7 +78,7 @@ def prepare(path, name):
     begin = int(start * RATE) if start is not None else loudest(signal, length)
     piece = signal[begin:begin + int(length * RATE)].copy()
     piece -= piece.mean()
-    fade_in, fade_out = int(FADE_IN * RATE), int(FADE_OUT * RATE)
+    fade_in, fade_out = int(FADE_IN * RATE), int(min(FADE_OUT, len(piece) / RATE / 4) * RATE)
     piece[:fade_in] *= np.linspace(0, 1, fade_in)
     piece[-fade_out:] *= np.linspace(1, 0, fade_out)
     rms = np.sqrt(np.mean(piece ** 2)) or 1

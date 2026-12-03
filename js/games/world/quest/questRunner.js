@@ -87,7 +87,7 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
       else if (target) {
         found.add(target.spotId);
         target.onFound?.();
-        playEffect('found');
+        if (!target.sound) playEffect('found'); // com som próprio (animal), só ele toca
         await say(target.speaker ?? step.speaker, target.reply, target.image, target.sound);
       } else {
         await say(step.speaker, step.others?.(spot) ?? texts.notThis);

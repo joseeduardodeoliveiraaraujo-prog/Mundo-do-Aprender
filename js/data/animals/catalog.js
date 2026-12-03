@@ -2,8 +2,8 @@
  * Catálogo de "Explorando os Animais" (somente dados): animais, habitats,
  * cenários e regiões da exploração. Caminhos relativos ao index.html.
  *
- * SONS: nenhum arquivo de som está incluído ainda (ver assets/sounds/animals/README.md).
- * Enquanto `sound.file` for null, o botão "Ouvir o som" usa a voz do aparelho
+ * SONS: gravações de cachorro, gato, vaca, cavalo, galinha e pato (assets/sounds/animals/, ver README.md).
+ * Onde `sound.file` for null (leão, elefante, macaco…), o botão "Ouvir o som" usa a voz do aparelho
  * para imitar o som (`sound.text`), e "Ver o som escrito" mostra o texto.
  * Para usar uma gravação, prepare-a com tools/audio/prepare_animals.py e preencha `file`
  * (o caminho já está em `expectedFile`). No mapa e nas missões, ela toca antes da fala do animal.
@@ -30,42 +30,42 @@ export const animals = Object.freeze({
     fact: 'O cachorro tem um olfato muito bom: sente cheiros de longe.',
     home: { text: 'Em casa, com as pessoas', image: habitatImage('house') },
     food: { text: 'Ração', image: foodImage('pet-food') },
-    sound: { text: 'Au au!', file: null, expectedFile: `${SND}/dog.wav` },
+    sound: { text: 'Au au!', file: `${SND}/dog.wav`, expectedFile: `${SND}/dog.wav` },
   },
   cat: {
     name: 'Gato', image: animalImage('cat'),
     fact: 'O gato usa os bigodes para sentir o que está perto dele.',
     home: { text: 'Em casa, com as pessoas', image: habitatImage('house') },
     food: { text: 'Ração', image: foodImage('pet-food') },
-    sound: { text: 'Miau!', file: null, expectedFile: `${SND}/cat.wav` },
+    sound: { text: 'Miau!', file: `${SND}/cat.wav`, expectedFile: `${SND}/cat.wav` },
   },
   cow: {
     name: 'Vaca', image: animalImage('cow'),
     fact: 'A vaca vive na fazenda e passa boa parte do dia comendo capim.',
     home: { text: 'Na fazenda', image: habitatImage('farm') },
     food: { text: 'Capim', image: foodImage('grass') },
-    sound: { text: 'Muuu!', file: null, expectedFile: `${SND}/cow.wav` },
+    sound: { text: 'Muuu!', file: `${SND}/cow.wav`, expectedFile: `${SND}/cow.wav` },
   },
   horse: {
     name: 'Cavalo', image: animalImage('horse'),
     fact: 'O cavalo é forte e corre muito rápido.',
     home: { text: 'Na fazenda', image: habitatImage('farm') },
     food: { text: 'Capim e feno', image: foodImage('grass') },
-    sound: { text: 'Iiirrí!', file: null, expectedFile: `${SND}/horse.wav` },
+    sound: { text: 'Iiirrí!', file: `${SND}/horse.wav`, expectedFile: `${SND}/horse.wav` },
   },
   chicken: {
     name: 'Galinha', image: animalImage('chicken'),
     fact: 'A galinha bota ovos.',
     home: { text: 'Na fazenda', image: habitatImage('farm') },
     food: { text: 'Milho e sementes', image: foodImage('corn') },
-    sound: { text: 'Có, có, có!', file: null, expectedFile: `${SND}/chicken.wav` },
+    sound: { text: 'Có, có, có!', file: `${SND}/chicken.wav`, expectedFile: `${SND}/chicken.wav` },
   },
   duck: {
     name: 'Pato', image: animalImage('duck'),
     fact: 'O pato tem penas que não deixam a água entrar. Ele nada muito bem.',
     home: { text: 'Na água e perto dela', image: habitatImage('water') },
     food: { text: 'Plantas e sementes', image: foodImage('water-plants') },
-    sound: { text: 'Quá, quá!', file: null, expectedFile: `${SND}/duck.wav` },
+    sound: { text: 'Quá, quá!', file: `${SND}/duck.wav`, expectedFile: `${SND}/duck.wav` },
   },
   lion: {
     name: 'Leão', image: animalImage('lion'),

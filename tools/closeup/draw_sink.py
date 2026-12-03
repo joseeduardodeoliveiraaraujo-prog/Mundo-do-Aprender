@@ -2,7 +2,7 @@
 
 Uso, na pasta do projeto: python tools/closeup/draw_sink.py . <pasta-para-a-previa>
 Desenha em 96×64 e salva cada peça ampliada 2× (cena final 192×128):
-  assets/images/world/closeup/sink/*.png  e  assets/images/world/closeup/common/pointer.png
+  assets/images/world/closeup/sink/*.png  e  assets/images/world/closeup/common/ (pointer.png e sparkle.png)
 As posições das peças na cena ficam em js/data/world/closeups/sink.js (em px da cena, 192×128).
 """
 import sys
@@ -175,7 +175,7 @@ def sparkle():
     d.line([(2, 0), (2, 4)], fill=gold)
     d.line([(0, 2), (4, 2)], fill=gold)
     d.point((2, 2), fill=WHITE)
-    return save(img, 'sparkle')
+    return save(img, 'sparkle', COMMON)
 
 
 def pointer():

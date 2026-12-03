@@ -32,6 +32,7 @@ export function createCloseupScene({ def, onAction }) {
   const isPixel = (src) => src.endsWith('.png'); // cartões em pixel art: carregados no tamanho real
   const sharp = new Set([...(def.svgs ?? []).filter((svg) => !isPixel(svg.src)).map((svg) => svg.id), ...(def.svgs ?? []).filter((svg) => svg.card).map((svg) => `card:${svg.id}`)]);
   const baseScale = (image) => (sharp.has(image) ? 1 / detail : 1);
+  const sceneScale = Math.max(1, Math.round((def.width ?? 192) / 192)); // cenas maiores: brilho maior, em pixels inteiros
   const sprites = new Map();
   let scene = null;
   let busy = false;
@@ -56,9 +57,12 @@ export function createCloseupScene({ def, onAction }) {
   const pieceAt = (x, y, except) => [...sprites.values()].reverse()
     .find((s) => s !== except && s.visible && s.getData('piece').label && s.getBounds().contains(x, y));
 
-  async function spawn(image, x, y, appear = true) {
-    const sprite = scene.add.image(x, y, key(image)).setDepth(20);
-    if (appear) { sprite.setScale(0); await tween(sprite, { scale: 1 }, 180); }
+  /** Efeito passageiro (bolha, brilho). Sem a imagem, não desenha nada (nunca o quadrado de "imagem faltando"). */
+  async function spawn(image, x, y, appear = true, depth = 20, size = 1) {
+    if (!scene.textures.exists(key(image))) return null;
+    const sprite = scene.add.image(x, y, key(image)).setDepth(depth);
+    sprite.setScale(appear ? 0 : size);
+    if (appear) await tween(sprite, { scale: size }, 180);
     return sprite;
   }
 
@@ -84,7 +88,7 @@ export function createCloseupScene({ def, onAction }) {
       }
     },
     popBubbles: async () => {
-      const gone = bubbles;
+      const gone = bubbles.filter(Boolean);
       bubbles = [];
       for (const bubble of gone) {
         tween(bubble, { y: bubble.y + 10, alpha: 0 }, 220).then(() => bubble.destroy());
@@ -106,10 +110,11 @@ export function createCloseupScene({ def, onAction }) {
       const sprite = sprites.get(on);
       const shown = [];
       for (let i = 0; i < count; i++) {
-        shown.push(await spawn('sparkle', sprite.x + 10 + ((i * 37) % (sprite.displayWidth - 20)), sprite.y + 6 + ((i * 13) % 18)));
+        // Na frente da peça que acabou de encaixar (moveTo a deixa na camada 25).
+        shown.push(await spawn('sparkle', sprite.x + 10 + ((i * 37) % (sprite.displayWidth - 20)), sprite.y + 6 + ((i * 13) % 18), true, 30, sceneScale));
       }
       await wait(500);
-      await Promise.all(shown.map((s) => tween(s, { alpha: 0 }, 300).then(() => s.destroy())));
+      await Promise.all(shown.filter(Boolean).map((s) => tween(s, { alpha: 0 }, 300).then(() => s.destroy())));
     },
     nudge: async ({ nudge, image }) => {
       const sprite = sprites.get(nudge).setTexture(key(image));
@@ -172,7 +177,8 @@ export function createCloseupScene({ def, onAction }) {
       key: `closeup-${def.id}`,
       preload() {
         def.images.forEach((image) => this.load.image(key(image), `${def.folder}/${image}.png`));
-        this.load.image(key('pointer'), `${COMMON}/pointer.png`);
+        // Peças comuns a todas as cenas: a setinha de ajuda e o brilho de "encaixou".
+        ['pointer', 'sparkle'].forEach((image) => this.load.image(key(image), `${COMMON}/${image}.png`));
         // Cartões com pictogramas (SVG) desenhados no tamanho certo.
         def.svgs?.forEach(({ id, src, width, height }) => (isPixel(src)
           ? this.load.image(key(id), src)

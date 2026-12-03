@@ -26,7 +26,7 @@ export const sinkCloseup = Object.freeze({
   folder: 'assets/images/world/closeup/sink',
   images: [
     'background', 'faucet-closed', 'faucet-open', 'water', 'splash', 'soap', 'towel', 'bubble', 'bubble-small',
-    'sparkle', 'hands-dirty', 'hands-wet', 'hands-rub-wet', 'hands-rinsed', 'hands-clean',
+    'hands-dirty', 'hands-wet', 'hands-rub-wet', 'hands-rinsed', 'hands-clean',
   ],
   label: 'A pia do banheiro vista de perto: a torneira, as mãos de Noa, o sabão e a toalha.',
   goal: 'Lave as mãos de Noa: toque e arraste as coisas da pia.',

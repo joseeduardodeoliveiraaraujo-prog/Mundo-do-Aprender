@@ -29,11 +29,12 @@ import { createDialogBox } from './world/quest/dialogBox.js';
 import { createQuestHud } from './world/quest/questHud.js';
 import { createQuestRunner } from './world/quest/questRunner.js';
 import { buildQuest } from './world/quest/adapters/index.js';
-import { animalLine } from './world/quest/adapters/animals.js';
+import { animalLine, animalSound } from './world/quest/adapters/animals.js';
 import { speakerOf, NOA } from './world/quest/adapters/common.js';
 import { createCloseup, createCloseupHost } from './world/closeup/closeup.js';
 import { buildGateQuest } from './world/gateQuest.js';
 import { createPlacesList } from './world/placesList.js';
+import { playEffect } from '../soundEffects.js';
 
 const { texts } = worldData;
 
@@ -69,7 +70,7 @@ export function render(view) {
     state: loadWorldState(worldData),
     statusOf,
     onMapChange: (map) => {
-      if (place.textContent && place.textContent !== map.name) companion.show(map.welcome, 'happy');
+      if (place.textContent && place.textContent !== map.name) { companion.show(map.welcome, 'happy'); playEffect('door'); }
       place.textContent = map.name;
       stage.surface.setAttribute('aria-label', fillTemplate(texts.stageLabel, { place: map.name }));
       places.show(map);
@@ -89,7 +90,8 @@ export function render(view) {
       world.markUsed(spot.id);
       // Pessoas falam com a própria voz: o balão mostra o rosto e o nome delas.
       const who = speakerOf(spot);
-      companion.say(promptOf(spot, firstUse), 'happy', who === NOA ? null : { name: who.name, image: who.face });
+      const sound = spot.animal && !spot.challenge ? animalSound(spot.animal) : null;
+      companion.say(promptOf(spot, firstUse), 'happy', who === NOA ? null : { name: who.name, image: who.face }, sound);
     },
   });
 
@@ -111,7 +113,7 @@ export function render(view) {
     selected = null;
     places.show(worldData.maps[world.getState().map]);
     world.refreshMarkers();
-    if (stars.refresh() && playing) world.celebrate(playing.id); // ganhou estrela: ela sobe do lugar
+    if (stars.refresh()) { playEffect('star'); if (playing) world.celebrate(playing.id); } // ganhou estrela: ela sobe do lugar
     startButton.hidden = !hasTask(near);
     companion.show(message, 'happy');
     stage.surface.focus({ preventScroll: true });

@@ -10,7 +10,7 @@ mkdirSync(outDir, { recursive: true });
 const port = 9300 + Math.floor(Math.random() * 500);
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${process.cwd()}/${outDir}/profile-${port}`,
-  '--no-first-run', '--use-angle=swiftshader', `--window-size=${width},900`, 'about:blank',
+  '--no-first-run', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required', `--window-size=${width},900`, 'about:blank',
 ], { stdio: 'ignore' });
 let target;
 for (let i = 0; i < 50 && !target; i++) {
@@ -29,6 +29,23 @@ ws.addEventListener('message', ({ data }) => {
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const evalJs = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
 await send('Runtime.enable'); await send('Page.enable');
+// LOG_SOUND=1: registra no log cada som tocado (efeitos e animais), pelo nome do arquivo.
+if (process.env.LOG_SOUND) {
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    const names = new WeakMap();
+    const realFetch = window.fetch;
+    window.fetch = async (url, ...rest) => {
+      const response = await realFetch(url, ...rest);
+      const read = response.arrayBuffer.bind(response);
+      response.arrayBuffer = async () => { const data = await read(); names.set(data, String(url).split('/').pop()); return data; };
+      return response;
+    };
+    const decode = AudioContext.prototype.decodeAudioData;
+    AudioContext.prototype.decodeAudioData = async function (data) { const name = names.get(data); const buffer = await decode.call(this, data); buffer.soundName = name; return buffer; };
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) { console.log('som: ' + this.buffer?.soundName); return start.apply(this, args); };
+  })();` });
+}
 await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/' });
 await wait(1200);
@@ -44,6 +61,9 @@ if (seedArg) {
   const progress = Object.fromEntries(Object.entries(seed).map(([m, ids]) => [m, { completed: ids, lastActivityId: null, updatedAt: new Date().toISOString() }]));
   await evalJs(`localStorage.setItem('mundo-do-aprender:progress', ${JSON.stringify(JSON.stringify(progress))}); true`);
 }
+// Página nova: as preferências salvas acima são lidas de novo (só trocar o # não recarrega).
+await send('Page.navigate', { url: 'about:blank' });
+await wait(200);
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/#/jogo' });
 await wait(3500);
 const text = (sel) => evalJs(`document.querySelector(${JSON.stringify(sel)})?.textContent?.trim()`);

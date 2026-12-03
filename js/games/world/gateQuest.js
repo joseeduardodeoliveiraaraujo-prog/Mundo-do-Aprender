@@ -7,6 +7,7 @@
 import { gatePuzzles } from '../../data/world/gates.js';
 import { NOA } from './quest/adapters/common.js';
 import { openGate } from './gates.js';
+import { playEffect } from '../../soundEffects.js';
 
 /** O passo do quebra-cabeça: cena de perto ou achar um objeto no mapa e levar até o caminho. */
 function puzzleStep(puzzle, spot, world) {
@@ -39,6 +40,7 @@ export function buildGateQuest(spot, world) {
     success: puzzle.success,
     steps: [{ kind: 'say', speaker: NOA, text: puzzle.intro }, puzzleStep(puzzle, spot, world)],
     onComplete: () => {
+      playEffect('unlock');
       openGate(spot.gate);
       world.openGate(spot.id);
     },

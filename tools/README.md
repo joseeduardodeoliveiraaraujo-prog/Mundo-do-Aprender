@@ -11,6 +11,7 @@ Execute sempre **na pasta do projeto**.
 | `atlas/build_atlas.py` | Atlas do mapa (`atlas.png` + `js/data/world/atlas.js`). Peças próprias desenhadas em código ficam em `atlas/own_art.py` e as casas do bairro, cada uma inteira, em `atlas/buildings.py`, e a natureza (árvores grandes, pedras da rua, canteiros, tufos) em `atlas/nature.py` e os objetos do bairro (barril, caixote, vaso, poste, caixa de correio, feno, canteiro da horta) em `atlas/props.py` e os móveis dos interiores em `atlas/furniture.py` e os animais do zoológico (leão, elefante, girafa) em `atlas/zoo_animals.py` e as peças do zoológico (portal, plaquinhas, acácia, capim seco) em `atlas/zoo_props.py`; o quadro de vento de cada árvore (`<nome>Wind`, copa deslocada 1 pixel) sai de `atlas/wind.py` (prévia de cada um: `python tools/atlas/<arquivo>.py previa.png`) | `python tools/atlas/build_atlas.py <pasta-dos-pacotes> tools/atlas/sources/home.png .` |
 | `atlas/compare_atlas.py` | Compara dois atlas peça por peça (faltando, novas, diferentes) | `python tools/atlas/compare_atlas.py <pasta-do-projeto-antes> .` |
 | `maps/` | Mapas (`js/data/world/maps/*.js`), desenhados em `maps_design.py` | `python tools/maps/build_maps.py . <pasta-da-previa> tools/maps/maps_design.py` |
+| `audio/` | Sons: `make_effects.py` sintetiza os efeitos do jogo (`assets/sounds/effects/*.wav`: escolher, pegar, pôr, achar, estrela, caminho aberto, porta) e `prepare_animals.py` prepara as gravações dos animais (mono, corte de até 2,2 s, suavização no começo e no fim, volume normalizado) | `python tools/audio/make_effects.py`; `python tools/audio/prepare_animals.py <pasta-com-originais>` |
 | `test/` | Testes no Chrome sem janela (DevTools Protocol, Node.js): jogam missões, clicam, arrastam e tiram fotos | ver abaixo |
 
 ## Atlas e licenças
@@ -30,7 +31,8 @@ Precisam do servidor ligado (`python tools/serve.py`) e do Google Chrome. Rode n
 temporária; as fotos e o log ficam em `<saida>/`.
 
 - `cdpquest.mjs <saida> <largura> "<Lugar 1>,<Lugar 2>" [mapa] [progresso-json]`: jogador automático das missões.
-  Último argumento opcional `[salvos-json]`: chaves extras do localStorage (ex.: `'{"gates":["farm","zoo"]}'` abre a fazendinha e o zoológico).
+  Último argumento opcional `[salvos-json]`: chaves extras do localStorage (ex.: `'{"gates":["farm","zoo"]}'` abre a fazendinha e o zoológico;
+  `'{"settings":{"soundEnabled":true}}'` liga os sons). Com `LOG_SOUND=1` antes do comando, o log mostra cada som tocado (`som: star.wav`).
 - `cdpclose.mjs <saida> <largura> "<Lugar>" <mapa> <progresso-json> "<ações>"`: cenas de perto
   (`btn:Rótulo`, `tap:x,y`, `drag:x,y>x,y`, `rub:x,y`, `shot:nome`, `stop:x`). Quadro da rotina: `SCENE_W=384`.
 - `cdpsink.mjs <saida> <largura>`: a pia inteira (erro de propósito, botão, arrastar, esfregar).

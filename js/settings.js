@@ -20,6 +20,7 @@ function systemPrefersReducedMotion() {
  * @property {boolean} highContrast
  * @property {boolean} reduceMotion
  * @property {boolean} soundEnabled  Sons desligados por padrão (sensibilidade auditiva).
+ * @property {boolean} effectsEnabled Efeitos do jogo (pegar, pôr, estrela, porta); valem só com os sons ligados.
  * @property {boolean} openPaths     Caminhos do jogo abertos sem quebra-cabeça (menos etapas).
  */
 
@@ -29,6 +30,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   highContrast: false,
   reduceMotion: systemPrefersReducedMotion(),
   soundEnabled: false,
+  effectsEnabled: true,
   openPaths: false,
 });
 
@@ -46,6 +48,7 @@ function sanitize(raw) {
     highContrast: pickBoolean('highContrast'),
     reduceMotion: pickBoolean('reduceMotion'),
     soundEnabled: pickBoolean('soundEnabled'),
+    effectsEnabled: pickBoolean('effectsEnabled'),
     openPaths: pickBoolean('openPaths'),
   };
 }

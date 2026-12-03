@@ -6,6 +6,7 @@
  *                    lugar do desafio, vira uma pergunta com cartões de animais
  *   learn            levar a comida certa até o animal; depois, curiosidades
  *   habitat          conversa: onde cada animal vive?
+ * Com sons ligados, o som gravado do animal (se houver arquivo) toca antes da fala dele.
  */
 
 import { fillTemplate } from '../../../../components/text.js';
@@ -23,6 +24,9 @@ export function animalLine(id, texts) {
   return fillTemplate(sound === animal.sound.text ? texts.animalSays : texts.animalQuiet, { name: animal.name, sound, fact: animal.fact });
 }
 
+/** Som gravado do animal (arquivo), ou null se só houver a imitação escrita. */
+export const animalSound = (id) => animals[id]?.sound.file ?? null;
+
 /** Animais da região que estão no mapa atual (lugares com `animal`). */
 function regionSpots(region, world) {
   const ids = regions[region].animals.map(({ id }) => id);
@@ -30,30 +34,34 @@ function regionSpots(region, world) {
 }
 
 /** Pergunta com cartões quando o animal procurado já está na frente de Noa. */
-function chooseAnimal(activity, { speaker, texts }, question) {
+function chooseAnimal(activity, { speaker, texts }, question, sound) {
   const ids = [...new Set([activity.animal, ...regions[activity.region].animals.map(({ id }) => id), ...OTHER_ANIMALS])]
     .slice(0, 3)
     .sort((a, b) => animals[a].name.localeCompare(animals[b].name));
   return [{
-    kind: 'choose', speaker, text: question,
+    kind: 'choose', speaker, text: question, sound,
     options: ids.map((id) => ({
       label: animals[id].name, image: animals[id].image, ok: id === activity.animal,
       reply: id === activity.animal ? fillTemplate(texts.foundAnimal, animals[id]) : activity.hint,
+      replySound: id === activity.animal ? animalSound(id) : null,
     })),
   }];
 }
 
-function findAnimal(activity, context, goal, question = goal) {
+function findAnimal(activity, context, goal, question = goal, sound = null) {
   const { world, spot, speaker, texts } = context;
   const spots = regionSpots(activity.region, world);
   const target = spots.find((item) => item.animal === activity.animal);
   if (!target) return null;
-  if (target.id === spot.id) return chooseAnimal(activity, context, question);
+  if (target.id === spot.id) return chooseAnimal(activity, context, question, sound);
   return [
-    { kind: 'say', speaker, text: goal },
+    { kind: 'say', speaker, text: goal, sound },
     {
       kind: 'find', speaker, goal, hideList: true,
-      targets: [{ spotId: target.id, label: animals[activity.animal].name, reply: fillTemplate(texts.foundAnimal, animals[activity.animal]) }],
+      targets: [{
+        spotId: target.id, label: animals[activity.animal].name,
+        reply: fillTemplate(texts.foundAnimal, animals[activity.animal]), sound: animalSound(activity.animal),
+      }],
       others: (spot) => (spot.animal ? activity.hint : null),
     },
   ];
@@ -66,12 +74,14 @@ export const animalsAdapters = {
     const here = spots.find((item) => item.id === spot.id);
     const others = spots.filter((item) => item !== here);
     return [
-      ...(here ? [{ kind: 'say', speaker: NOA, text: animalLine(here.animal, texts) }] : []),
+      ...(here ? [{ kind: 'say', speaker: NOA, text: animalLine(here.animal, texts), sound: animalSound(here.animal) }] : []),
       ...(others.length ? [
         { kind: 'say', speaker, text: here ? texts.exploreMore : texts.exploreIntro },
         {
           kind: 'find', speaker: NOA, goal: activity.title,
-          targets: others.map((item) => ({ spotId: item.id, label: animals[item.animal].name, reply: animalLine(item.animal, texts) })),
+          targets: others.map((item) => ({
+            spotId: item.id, label: animals[item.animal].name, reply: animalLine(item.animal, texts), sound: animalSound(item.animal),
+          })),
         },
       ] : []),
     ];
@@ -81,7 +91,8 @@ export const animalsAdapters = {
 
   sound: (activity, context) => findAnimal(activity, context,
     fillTemplate(context.texts.whoMakesSound, { sound: animals[activity.animal].sound.text }),
-    fillTemplate(context.texts.whoMakesSoundHere, { sound: animals[activity.animal].sound.text })),
+    fillTemplate(context.texts.whoMakesSoundHere, { sound: animals[activity.animal].sound.text }),
+    animalSound(activity.animal)),
 
   learn: (activity, { world, spot, speaker, texts }) => {
     const target = world.spotsWhere((item) => item.animal === activity.animal)[0];

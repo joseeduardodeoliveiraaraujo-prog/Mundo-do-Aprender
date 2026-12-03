@@ -10,12 +10,16 @@
  *   clues   lupas espalhadas perto de `near`; cada uma conta uma pista e some { goal, near, clues: [{ id, label, reply, image? }] }
  *   closeup cena de perto: a criança faz a atividade com as mãos { def, tasks, ordered?, goal?, actions?, checklist? } (ver closeup/closeup.js)
  *
+ * Efeitos (soundEffects.js): pegar, entregar e achar. Resposta que não serve não tem efeito.
+ * Falas podem trazer `sound` (som gravado, ex.: animal), que toca antes da leitura.
+ *
  * Nada depende de tempo; resposta que não serve recebe uma pista e a criança
  * tenta de novo. "Parar o desafio" interrompe a qualquer momento.
  */
 
 import { fillTemplate } from '../../../components/text.js';
 import { markActivityCompleted } from '../../../progress.js';
+import { playEffect } from '../../../soundEffects.js';
 
 const STOPPED = Symbol('missão parada');
 /** Textos podem ser calculados na hora (ex.: a frase que está sendo montada). */
@@ -37,13 +41,13 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     if (value === null || !active || active.stopped) throw STOPPED;
     return value;
   };
-  const say = async (speaker, text, image) => check(await dialog.say({ speaker, text: textOf(text), image }));
+  const say = async (speaker, text, image, sound) => check(await dialog.say({ speaker, text: textOf(text), image, sound }));
   const waitArrive = () => new Promise((resolve) => { active.waiter = resolve; }).then(check);
 
   async function choose(step) {
     for (;;) {
       const option = step.options[check(await dialog.choose({ ...step, text: textOf(step.text) }))];
-      if (option.reply) await say(option.speaker ?? step.speaker, option.reply, option.replyImage);
+      if (option.reply) await say(option.speaker ?? step.speaker, option.reply, option.replyImage, option.replySound);
       if (option.ok) {
         option.onPick?.();
         return option;
@@ -83,7 +87,8 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
       else if (target) {
         found.add(target.spotId);
         target.onFound?.();
-        await say(target.speaker ?? step.speaker, target.reply, target.image);
+        playEffect('found');
+        await say(target.speaker ?? step.speaker, target.reply, target.image, target.sound);
       } else {
         await say(step.speaker, step.others?.(spot) ?? texts.notThis);
       }
@@ -136,10 +141,12 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
         world.quest.remove(spot.id);
         holding = picked;
         world.quest.carry(picked);
+        playEffect('pick');
       } else if (spot.id === step.to && !holding) {
         await say(step.speaker, step.emptyHint);
       } else if (spot.id === step.to) {
         const item = holding;
+        if (item.ok) playEffect('place');
         await say(item.speaker ?? step.speaker, item.reply);
         if (item.ok) {
           delivered.add(item.id);
@@ -166,7 +173,7 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     if (step.speaker && typeof last === 'string') await say(step.speaker, last);
   }
 
-  const RUN = { say: (step) => say(step.speaker, step.text, step.image), choose, order, find, carry, clues, closeup: openCloseup };
+  const RUN = { say: (step) => say(step.speaker, step.text, step.image, step.sound), choose, order, find, carry, clues, closeup: openCloseup };
 
   function cleanup() {
     closeup.close();

@@ -5,7 +5,8 @@
  * SONS: nenhum arquivo de som está incluído ainda (ver assets/sounds/animals/README.md).
  * Enquanto `sound.file` for null, o botão "Ouvir o som" usa a voz do aparelho
  * para imitar o som (`sound.text`), e "Ver o som escrito" mostra o texto.
- * Para usar uma gravação, coloque o arquivo na pasta e preencha `file`.
+ * Para usar uma gravação, prepare-a com tools/audio/prepare_animals.py e preencha `file`
+ * (o caminho já está em `expectedFile`). No mapa e nas missões, ela toca antes da fala do animal.
  *
  * Ilustrações: originais do projeto (ver assets/images/animals/CREDITS.md).
  */
@@ -29,63 +30,63 @@ export const animals = Object.freeze({
     fact: 'O cachorro tem um olfato muito bom: sente cheiros de longe.',
     home: { text: 'Em casa, com as pessoas', image: habitatImage('house') },
     food: { text: 'Ração', image: foodImage('pet-food') },
-    sound: { text: 'Au au!', file: null, expectedFile: `${SND}/dog.mp3` },
+    sound: { text: 'Au au!', file: null, expectedFile: `${SND}/dog.wav` },
   },
   cat: {
     name: 'Gato', image: animalImage('cat'),
     fact: 'O gato usa os bigodes para sentir o que está perto dele.',
     home: { text: 'Em casa, com as pessoas', image: habitatImage('house') },
     food: { text: 'Ração', image: foodImage('pet-food') },
-    sound: { text: 'Miau!', file: null, expectedFile: `${SND}/cat.mp3` },
+    sound: { text: 'Miau!', file: null, expectedFile: `${SND}/cat.wav` },
   },
   cow: {
     name: 'Vaca', image: animalImage('cow'),
     fact: 'A vaca vive na fazenda e passa boa parte do dia comendo capim.',
     home: { text: 'Na fazenda', image: habitatImage('farm') },
     food: { text: 'Capim', image: foodImage('grass') },
-    sound: { text: 'Muuu!', file: null, expectedFile: `${SND}/cow.mp3` },
+    sound: { text: 'Muuu!', file: null, expectedFile: `${SND}/cow.wav` },
   },
   horse: {
     name: 'Cavalo', image: animalImage('horse'),
     fact: 'O cavalo é forte e corre muito rápido.',
     home: { text: 'Na fazenda', image: habitatImage('farm') },
     food: { text: 'Capim e feno', image: foodImage('grass') },
-    sound: { text: 'Iiirrí!', file: null, expectedFile: `${SND}/horse.mp3` },
+    sound: { text: 'Iiirrí!', file: null, expectedFile: `${SND}/horse.wav` },
   },
   chicken: {
     name: 'Galinha', image: animalImage('chicken'),
     fact: 'A galinha bota ovos.',
     home: { text: 'Na fazenda', image: habitatImage('farm') },
     food: { text: 'Milho e sementes', image: foodImage('corn') },
-    sound: { text: 'Có, có, có!', file: null, expectedFile: `${SND}/chicken.mp3` },
+    sound: { text: 'Có, có, có!', file: null, expectedFile: `${SND}/chicken.wav` },
   },
   duck: {
     name: 'Pato', image: animalImage('duck'),
     fact: 'O pato tem penas que não deixam a água entrar. Ele nada muito bem.',
     home: { text: 'Na água e perto dela', image: habitatImage('water') },
     food: { text: 'Plantas e sementes', image: foodImage('water-plants') },
-    sound: { text: 'Quá, quá!', file: null, expectedFile: `${SND}/duck.mp3` },
+    sound: { text: 'Quá, quá!', file: null, expectedFile: `${SND}/duck.wav` },
   },
   lion: {
     name: 'Leão', image: animalImage('lion'),
     fact: 'O leão vive em grupos chamados bandos.',
     home: { text: 'Na savana', image: habitatImage('savanna') },
     food: { text: 'Carne', image: foodImage('meat') },
-    sound: { text: 'Roarr!', file: null, expectedFile: `${SND}/lion.mp3` },
+    sound: { text: 'Roarr!', file: null, expectedFile: `${SND}/lion.wav` },
   },
   elephant: {
     name: 'Elefante', image: animalImage('elephant'),
     fact: 'O elefante tem uma tromba comprida e orelhas bem grandes.',
     home: { text: 'Na savana', image: habitatImage('savanna') },
     food: { text: 'Capim, folhas e frutas', image: foodImage('grass') },
-    sound: { text: 'Fuuu!', file: null, expectedFile: `${SND}/elephant.mp3` },
+    sound: { text: 'Fuuu!', file: null, expectedFile: `${SND}/elephant.wav` },
   },
   monkey: {
     name: 'Macaco', image: animalImage('monkey'),
     fact: 'O macaco usa as mãos e os pés para segurar os galhos das árvores.',
     home: { text: 'Na floresta', image: habitatImage('forest') },
     food: { text: 'Frutas', image: foodImage('banana') },
-    sound: { text: 'Uh, uh, ah, ah!', file: null, expectedFile: `${SND}/monkey.mp3` },
+    sound: { text: 'Uh, uh, ah, ah!', file: null, expectedFile: `${SND}/monkey.wav` },
   },
   giraffe: {
     name: 'Girafa', image: animalImage('giraffe'),

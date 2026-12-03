@@ -33,6 +33,7 @@ Este arquivo orienta qualquer pessoa ou agente de IA que trabalhe no projeto. **
 | `js/progress.js` | Progresso das atividades (`markActivityCompleted`, `getModuleProgress`, `getCompletedActivityIds`, `getLastActivityId`, `saveLastActivity`). |
 | `js/speech.js` | Leitura em voz alta (`speak`, `stopSpeaking`). Respeita `soundEnabled`; chame só após ação da criança. |
 | `js/audio.js` | Sons curtos (`playSound({ file, text })`, `stopSound`). Volume 60%, um som por vez; sem arquivo, imita pela voz. |
+| `js/soundEffects.js` | Efeitos do jogo e sons gravados dos animais (Web Audio): `playEffect(nome)` (select, pick, place, found, star, unlock, door; arquivos de `tools/audio/make_effects.py`) e `playClip(arquivo)` (um por vez; quem chama espera acabar para ler a fala). Só com "Sons ligados"; os efeitos também respeitam "Efeitos do jogo". Não interrompem a voz. Nunca som de erro. |
 | `js/undoHistory.js` | `createHistory(inicial)` para Desfazer/Recomeçar. |
 | `js/modules.js` | Catálogo dos módulos (fonte única de id, rota, título, ícone, carregamento). |
 | `js/components/` | Peças de interface reutilizáveis, sem conteúdo de atividade (ver seção 5.1). |
@@ -210,7 +211,7 @@ Campos base sugeridos para cada atividade (ajustar e documentar na etapa de cada
 
 ## 10. Assets
 
-- Sons: só arquivos locais com licença registrada em `CREDITS.md` da pasta; siga as especificações de `assets/sounds/animals/README.md` (1–3 s, volume normalizado, sem início abrupto). Todo som precisa de uma alternativa escrita.
+- Sons: só arquivos locais com licença registrada em `CREDITS.md` da pasta; siga as especificações de `assets/sounds/animals/README.md` (1–3 s, volume normalizado, sem início abrupto). Efeitos do jogo: gerados por `tools/audio/make_effects.py` (`assets/sounds/effects/`). Todo som precisa de uma alternativa escrita.
 - Ícones em `assets/icons/` (SVG). Imagens e sons em `assets/images/<modulo>/` e `assets/sounds/<modulo>/`.
 - Nomes de arquivo em minúsculas, sem acentos, com hífen.
 - Arquivos leves; registrar origem e licença de material de terceiros em `CREDITS.md` na pasta correspondente.

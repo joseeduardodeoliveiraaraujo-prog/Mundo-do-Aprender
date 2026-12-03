@@ -4,13 +4,16 @@
  *
  * Fica sobre a parte de baixo do mapa (em telas estreitas, logo abaixo dele).
  * A fala é lida em voz alta só com sons ligados (speech.js) e sempre depois de
- * uma ação da criança. "Parar o desafio" fica sempre à mão.
+ * uma ação da criança. Uma fala pode trazer um som gravado (`sound`, ex.: o som do animal):
+ * ele toca primeiro e a leitura vem depois. Escolher um cartão faz um toque curto.
+ * "Parar o desafio" fica sempre à mão.
  */
 
 import { el } from '../../../components/dom.js';
 import { createButton } from '../../../components/button.js';
 import { createIcon } from '../../../components/icons.js';
 import { speak, stopSpeaking } from '../../../speech.js';
+import { playEffect, playClip, stopClip } from '../../../soundEffects.js';
 
 /**
  * @param {{ texts: { continue: string, stop: string, conversation: string, answers: string }, onStop: () => void }} options
@@ -30,8 +33,9 @@ export function createDialogBox({ texts, onStop }) {
   ]);
 
   let pending = null; // resolve da pergunta em aberto
+  let shown = null;   // fala na tela (a leitura depois do som só vale para ela)
 
-  function show({ speaker, line, image, picked = [] }) {
+  function show({ speaker, line, image, sound, picked = [] }) {
     element.hidden = false;
     face.src = speaker.face;
     face.hidden = !speaker.face;
@@ -45,7 +49,10 @@ export function createDialogBox({ texts, onStop }) {
       card.image && el('img', { attrs: { src: card.image, alt: '', width: 32, height: 32 } }),
       el('span', { text: card.label }),
     ])));
-    speak(line);
+    const current = {};
+    shown = current;
+    if (!sound) { stopClip(); speak(line); return; }
+    playClip(sound).then(() => { if (shown === current && !element.hidden) speak(line); });
   }
 
   function focusFirst() {
@@ -64,8 +71,8 @@ export function createDialogBox({ texts, onStop }) {
     element,
     get isOpen() { return !element.hidden; },
     /** Mostra uma fala e espera "Continuar". */
-    say({ speaker, text: line, image }) {
-      show({ speaker, line, image });
+    say({ speaker, text: line, image, sound }) {
+      show({ speaker, line, image, sound });
       options.replaceChildren();
       actions.replaceChildren(createButton({
         label: texts.continue, variant: 'module', icon: 'arrowRight', iconPosition: 'end', onClick: () => settle(true),
@@ -75,10 +82,10 @@ export function createDialogBox({ texts, onStop }) {
     },
     /**
      * Mostra uma pergunta com cartões e devolve o índice escolhido.
-     * @param {{ speaker, text, image?, picked?, options: Array<{ label, image?, icon? }> }} question
+     * @param {{ speaker, text, image?, sound?, picked?, options: Array<{ label, image?, icon? }> }} question
      */
-    choose({ speaker, text: line, image, picked, options: choices }) {
-      show({ speaker, line, image, picked });
+    choose({ speaker, text: line, image, sound, picked, options: choices }) {
+      show({ speaker, line, image, sound, picked });
       actions.replaceChildren();
       options.replaceChildren(...choices.map((choice, index) => {
         const button = el('button', { className: 'quest-option', attrs: { type: 'button' } }, [
@@ -86,7 +93,7 @@ export function createDialogBox({ texts, onStop }) {
             : choice.icon && createIcon(choice.icon),
           el('span', { className: 'quest-option__label', text: choice.label }),
         ]);
-        button.addEventListener('click', () => settle(index));
+        button.addEventListener('click', () => { playEffect('select'); settle(index); });
         return button;
       }));
       focusFirst();
@@ -94,7 +101,9 @@ export function createDialogBox({ texts, onStop }) {
     },
     hide() {
       element.hidden = true;
+      shown = null;
       stopSpeaking();
+      stopClip();
     },
     /** Interrompe uma pergunta em aberto (missão parada). */
     cancel() {

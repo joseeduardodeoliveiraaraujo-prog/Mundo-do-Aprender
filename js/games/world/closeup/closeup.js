@@ -21,6 +21,7 @@
 import { el } from '../../../components/dom.js';
 import { createGameStage } from '../../../components/gameStage.js';
 import { speak } from '../../../speech.js';
+import { playEffect } from '../../../soundEffects.js';
 import { createCloseupScene } from './closeupScene.js';
 import { choiceButtons, pieceLabel } from './closeupChoice.js';
 import { fillTemplate } from '../../../components/text.js';
@@ -66,6 +67,7 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
   const choiceHandlers = {
     pick(id) {
       current.holding = id;
+      playEffect('pick');
       say(fillTemplate(texts.quest.holdingPiece, { label: pieceLabel(current, id) }));
       current.scene.point(id);
       showHud(true);
@@ -133,6 +135,7 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
       await scene.play(resolve(run, task.effects));
       run.passes = 0;
       run.done.push(task.id);
+      playEffect('place');
       say((typeof task.reaction === 'function' ? task.reaction(run.done.length) : task.reaction) ?? '');
     } else if (verdict.note) {
       say(verdict.note);

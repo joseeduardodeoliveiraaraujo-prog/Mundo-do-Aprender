@@ -89,6 +89,7 @@ Mundo do Aprender/
 │   ├── progress.js         # Progresso real e última atividade aberta
 │   ├── speech.js           # Leitura em voz alta (só com sons ligados)
 │   ├── audio.js            # Sons curtos (arquivo local ou imitação pela voz)
+│   ├── soundEffects.js     # Efeitos do jogo e sons gravados dos animais (Web Audio)
 │   ├── undoHistory.js      # Histórico para Desfazer/Recomeçar
 │   ├── modules.js          # Catálogo dos quatro módulos
 │   ├── components/         # Peças de interface reutilizáveis
@@ -125,7 +126,8 @@ Mundo do Aprender/
     ├── images/communication/ # Pessoas, cenários e camadas de Eu Me Comunico
     ├── images/world/       # Atlas de pixel art do Bairro do Noa (Sprout Lands, Ninja Adventure, Kenney e peças próprias; ver CREDITS.md), rostos (faces/) e cenas de perto (closeup/)
     └── sounds/
-        └── animals/        # Espaço preparado para os sons (ver README.md da pasta)
+        ├── effects/        # Efeitos do jogo (tools/audio/make_effects.py)
+        └── animals/        # Sons gravados dos animais (ver README.md da pasta)
 ```
 
 Ajustes em relação à estrutura sugerida:

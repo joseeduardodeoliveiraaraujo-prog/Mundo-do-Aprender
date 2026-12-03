@@ -72,7 +72,6 @@ Mundo do Aprender/
 │   ├── global.css          # Tokens de design (cores, tipografia, espaços), reset, layout do app
 │   ├── components.css      # Botão, painel, cartão, cabeçalho de tela, progresso, feedback, diálogos
 │   ├── games.css           # Estrutura comum: atividade, alternativas, lista reordenável, fluxo
-│   ├── emotions.css        # Mundo das Emoções: rostos e "Monte o rosto"
 │   ├── emotions-detective.css  # Mundo das Emoções: Detetive (lupa, pistas, desafio)
 │   ├── emotions-missions.css   # Mundo das Emoções: missões com peças
 │   ├── companion.css       # Personagem com balão de fala (Noa)
@@ -119,10 +118,11 @@ Mundo do Aprender/
 └── assets/
     ├── icons/              # logo.svg + ícones dos módulos
     ├── images/modules/     # Ilustrações dos cartões dos módulos
-    ├── images/emotions/    # Rostos (faces/), peças para montar rostos (parts/) e cenas (scenes/)
-    ├── images/routine/     # Minha Rotina: pictogramas, Noa (noa/) e cenas em camadas (scenes/)
+    ├── images/emotions/    # Rostos em pixel art (faces/), cenas (scenes/) e objetos (objects/)
+    ├── images/routine/     # Minha Rotina: Noa (noa/) e cenas em camadas (scenes/)
+    ├── images/cards/       # Cartões em pixel art (32×32) da rotina e da comunicação (tools/art/draw_cards.py)
     ├── images/animals/     # Animais, habitats e alimentos (originais; ver CREDITS.md)
-    ├── images/communication/ # Pessoas, cartões, cenários e camadas de Eu Me Comunico
+    ├── images/communication/ # Pessoas, cenários e camadas de Eu Me Comunico
     ├── images/world/       # Atlas de pixel art do Bairro do Noa (Sprout Lands, Ninja Adventure, Kenney e peças próprias; ver CREDITS.md), rostos (faces/) e cenas de perto (closeup/)
     └── sounds/
         └── animals/        # Espaço preparado para os sons (ver README.md da pasta)

@@ -22,8 +22,8 @@ Regras:
   96×64 e salve ampliada com vizinho mais próximo (`Image.NEAREST`).
 - Imagens em pixel art usam `image-rendering: pixelated` no CSS e `pixelArt: true` no Phaser.
   Nunca use filtros ou redimensionamento suave.
-- Exceção consciente: os **pictogramas dos cartões** (SVG da rotina) ficam lisos, dentro de uma
-  moldura em pixel art, para continuarem legíveis.
+- Os **cartões** da rotina e da comunicação também são pixel art (32×32, `tools/art/draw_cards.py`),
+  mostrados em tamanhos inteiros dentro de uma moldura em pixel art.
 
 ## Contorno, luz e sombra
 

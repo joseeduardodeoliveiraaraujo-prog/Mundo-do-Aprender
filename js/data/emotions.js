@@ -11,10 +11,6 @@
  *
  * Tipos de atividade (a lógica está em js/games/emotions.js e js/games/emotions/):
  *   recognize    options: ids de emoção; answer: id esperado; hint: pista visual
- *   buildFace    monta um rosto peça por peça (sobrancelhas, olhos, boca)
- *                base: id de `faceBases`; emotion: id de emoção
- *                slots: { [região]: { options, accepts, hint } } — `accepts`
- *                lista as peças que combinam (pode haver mais de uma)
  *   investigate  liga a lupa, toca nos elementos da cena para achar pistas e,
  *                no desafio final, coloca um rosto no balão do personagem e
  *                mostra qual pista ajudou
@@ -27,7 +23,6 @@
  * Caminhos de imagem são relativos ao index.html.
  */
 
-import { faceSlots, faceParts, faceBases } from './emotions/faceParts.js';
 import { matchFeelingsMission, calmCornerMission } from './emotions/missions.js';
 
 const FACES = 'assets/images/emotions/faces';
@@ -338,16 +333,6 @@ const messages = Object.freeze({
     success: 'Isso! Este rosto pode estar mostrando {emotion}.',
     retry: 'Vamos olhar com calma mais uma vez.',
   },
-  buildFace: {
-    faceLabel: 'Rosto de {name}',
-    notChosen: 'ainda sem escolher',
-    check: 'Conferir o rosto',
-    missingTitle: 'O rosto ainda não está pronto.',
-    missing: 'Falta escolher: {slots}.',
-    retryTitle: 'Vamos olhar com calma.',
-    retryEnd: 'Você pode trocar a peça e conferir de novo.',
-    successTitle: 'Isso! Este rosto pode mostrar {emotion}.',
-  },
   investigate: {
     toolOn: 'Usar a lupa',
     toolOff: 'Guardar a lupa',
@@ -429,12 +414,9 @@ const messages = Object.freeze({
 
 export const emotionsData = Object.freeze({
   moduleId: 'emotions',
-  version: 5,
+  version: 6,
   emotions,
   expressions,
-  faceSlots,
-  faceParts,
-  faceBases,
   parts,
   activities,
   messages,

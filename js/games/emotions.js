@@ -5,7 +5,6 @@
  * Conteúdo e textos: ../data/emotions.js. Tipos de atividade:
  *
  *   recognize    olhar um rosto e escolher a emoção            (aqui)
- *   buildFace    montar um rosto peça por peça e conferir      (emotions/faceBuilder.js)
  *   investigate  encontrar pistas na cena e escolher a emoção  (emotions/investigation.js)
  *   express      escolher uma forma de se expressar            (aqui)
  *   matchEmotions  levar rostos ao balão de cada amigo       (emotions/emotionMatch.js)
@@ -19,7 +18,6 @@ import { createActivityFrame } from '../components/activityFrame.js';
 import { fillTemplate } from '../components/text.js';
 import { emotionsData } from '../data/emotions.js';
 import { createSingleChoice } from './emotions/singleChoice.js';
-import { renderBuildFace } from './emotions/faceBuilder.js';
 import { renderInvestigate } from './emotions/investigation.js';
 import { renderMatchEmotions } from './emotions/emotionMatch.js';
 import { renderArrangeScene } from './emotions/sceneArrange.js';
@@ -74,7 +72,6 @@ function renderSingleChoice(activity, navigation, complete) {
 const RENDER_BY_TYPE = Object.freeze({
   recognize: renderSingleChoice,
   express: renderSingleChoice,
-  buildFace: renderBuildFace,
   investigate: renderInvestigate,
   matchEmotions: renderMatchEmotions,
   arrangeScene: renderArrangeScene,

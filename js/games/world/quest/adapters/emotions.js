@@ -5,7 +5,6 @@
  *   investigate    procurar pistas (lupas) no mapa; depois, como a pessoa se sente?
  *   matchEmotions  conversa com cada amigo: como ele se sente?
  *   arrangeScene   levar objetos que acalmam até o banco (o tambor volta)
- *   buildFace      sem tradução: abre na mesa sobre o mapa
  */
 
 import { fillTemplate } from '../../../../components/text.js';

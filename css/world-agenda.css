@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Agenda do dia (js/games/world/dayAgenda.js): o dia do Noa em partes, com o
+   desenho de cada lugar. "Feito" e "Agora" têm ícone e texto, não só cor.
+   ========================================================================== */
+
+.agenda {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.agenda summary {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agenda__periods {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.agenda__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.agenda__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+  padding: var(--space-2);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.agenda__art {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.agenda__art-image {
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.agenda__label {
+  max-width: 100%;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.agenda__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.agenda__status svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Feito: mais apagado, com ✓ "Feito". */
+.agenda__item--done {
+  background-color: var(--color-surface-muted);
+}
+
+.agenda__item--done .agenda__status {
+  color: var(--color-success);
+}
+
+/* Agora: borda mais grossa da cor do jogo, com → "Agora". */
+.agenda__item--now {
+  border-width: var(--border-width);
+  border-color: var(--module-strong);
+  background-color: var(--module-soft);
+}
+
+.agenda__item--now .agenda__status {
+  color: var(--module-strong);
+}

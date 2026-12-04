@@ -35,6 +35,7 @@ import { createCloseup, createCloseupHost } from './world/closeup/closeup.js';
 import { buildGateQuest } from './world/gateQuest.js';
 import { createPlacesList } from './world/placesList.js';
 import { createNextStepButton } from './world/nextStep.js';
+import { createDayAgenda } from './world/dayAgenda.js';
 import { playEffect } from '../soundEffects.js';
 
 const { texts } = worldData;
@@ -100,6 +101,7 @@ export function render(view) {
   const nextButton = createNextStepButton({
     data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || !board.hidden || closeup.isOpen,
   });
+  const agenda = createDayAgenda({ data: worldData, texts: texts.agenda });
 
   // Câmera mais longe em telas largas (worldData.views).
   const camera = worldData.views.filter(({ minWidth }) => window.innerWidth >= minWidth).at(-1);
@@ -120,6 +122,7 @@ export function render(view) {
     if (stars.refresh()) { playEffect('star'); if (playing) world.celebrate(playing.id); } // ganhou estrela: ela sobe do lugar
     startButton.hidden = !hasTask(near);
     nextButton.hidden = false;
+    agenda.refresh();
     companion.show(message, 'happy');
     stage.surface.focus({ preventScroll: true });
   };
@@ -175,6 +178,7 @@ export function render(view) {
     ]),
     companion.element,
     el('div', { className: 'world__actions' }, [nearText, startButton, nextButton]),
+    agenda.element,
     places.element,
   ]);
 

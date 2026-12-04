@@ -34,6 +34,7 @@ import { speakerOf, NOA } from './world/quest/adapters/common.js';
 import { createCloseup, createCloseupHost } from './world/closeup/closeup.js';
 import { buildGateQuest } from './world/gateQuest.js';
 import { createPlacesList } from './world/placesList.js';
+import { createNextStepButton } from './world/nextStep.js';
 import { playEffect } from '../soundEffects.js';
 
 const { texts } = worldData;
@@ -96,6 +97,9 @@ export function render(view) {
   });
 
   const places = createPlacesList({ texts, world });
+  const nextButton = createNextStepButton({
+    data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || !board.hidden || closeup.isOpen,
+  });
 
   // Câmera mais longe em telas largas (worldData.views).
   const camera = worldData.views.filter(({ minWidth }) => window.innerWidth >= minWidth).at(-1);
@@ -115,6 +119,7 @@ export function render(view) {
     world.refreshMarkers();
     if (stars.refresh()) { playEffect('star'); if (playing) world.celebrate(playing.id); } // ganhou estrela: ela sobe do lugar
     startButton.hidden = !hasTask(near);
+    nextButton.hidden = false;
     companion.show(message, 'happy');
     stage.surface.focus({ preventScroll: true });
   };
@@ -136,7 +141,12 @@ export function render(view) {
     if (!hasTask(spot) || runner.isActive || !board.hidden) return;
     saveWorldState(world.getState());
     startButton.hidden = true;
-    if (spot.gate) { const gate = buildGateQuest(spot, world); if (gate) runner.start(gate); return; }
+    nextButton.hidden = true; // no desafio, o botão não teria o que fazer: some e volta no fim
+    if (spot.gate) {
+      const gate = buildGateQuest(spot, world);
+      if (gate) runner.start(gate); else nextButton.hidden = false;
+      return;
+    }
     const pick = nextActivity(spot.challenge);
     const quest = buildQuest(pick.module.id, pick.activity, {
       spot, world, texts: { ...texts.quest, animalSays: texts.animalSays, animalQuiet: texts.animalQuiet },
@@ -164,7 +174,7 @@ export function render(view) {
       el('p', { className: 'world__how-to', text: texts.howTo }),
     ]),
     companion.element,
-    el('div', { className: 'world__actions' }, [nearText, startButton]),
+    el('div', { className: 'world__actions' }, [nearText, startButton, nextButton]),
     places.element,
   ]);
 

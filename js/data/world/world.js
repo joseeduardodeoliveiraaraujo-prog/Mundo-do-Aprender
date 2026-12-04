@@ -47,6 +47,20 @@ export const worldData = Object.freeze({
     Object.freeze({ minWidth: 640, cols: 15, rows: 10 }),
     Object.freeze({ minWidth: 1024, cols: 18, rows: 12 }),
   ]),
+  /**
+   * Ordem sugerida pelo botão "Próximo passo" (js/games/world/nextStep.js): um dia do Noa,
+   * da manhã em casa até a hora de dormir. Ids de lugares com desafio ou caminho fechado;
+   * o caminho fechado vem antes de quem está atrás dele.
+   */
+  journey: Object.freeze([
+    'house-alarm', 'house-sink', 'house-table', 'house-backpack', 'house-gabi', 'house-cat',
+    'school-teacher',
+    'hood-play', 'hood-friend', 'hood-detective', 'hood-bench', 'hood-neighbor',
+    'hood-farm-gate', 'hood-farmer', 'hood-farm-sign',
+    'hood-zoo-gate', 'hood-zoo',
+    'hood-bridge', 'hood-river',
+    'house-sofa', 'house-bed',
+  ]),
   /** Tarefas das atividades de cena da Rotina → lugares do mapa da casa. */
   questBindings: Object.freeze({
     'routine-scene-wake': { alarm: 'house-alarm', curtain: 'house-window', getUp: 'house-bed' },
@@ -77,6 +91,12 @@ export const worldData = Object.freeze({
     animalSays: '{name}: "{sound}" {fact}',
     animalQuiet: '{name}. {sound} {fact}',
     menu: 'Tela inicial',
+    next: {
+      button: 'Próximo passo',
+      here: 'Próximo passo: {label}. Vamos até lá!',
+      elsewhere: 'Próximo passo: {label} ({place}). Primeiro, vamos {door}.',
+      allDone: 'Você já fez todos os desafios! Pode jogar de novo onde quiser.',
+    },
     title: {
       heading: 'Bairro do Noa',
       subtitle: 'Explore a casa, o bairro e a escola junto com o Noa.',

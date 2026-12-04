@@ -9,6 +9,9 @@
  *
  * Formas de jogar, todas completas: tocar no mapa; setas/WASD e Enter;
  * botões "Ir até um lugar" e "Começar".
+ *
+ * Tela: barra do jogo no topo (lugar, estrelas, sons, Cantinho da calma, tela inicial);
+ * mapa; ao lado (ou embaixo, no celular) a fala do Noa, o que fazer agora e o menu do jogo.
  */
 
 import { el } from '../components/dom.js';
@@ -17,6 +20,7 @@ import { createGameStage } from '../components/gameStage.js';
 import { createCompanion } from '../components/companion.js';
 import { createSoundToggle } from '../components/soundToggle.js';
 import { fillTemplate } from '../components/text.js';
+import { createIcon } from '../components/icons.js';
 import { worldData } from '../data/world/world.js';
 import { closeups } from '../data/world/closeups/index.js';
 import { TILE_SIZE } from '../data/world/atlas.js';
@@ -33,10 +37,8 @@ import { animalLine, animalSound } from './world/quest/adapters/animals.js';
 import { speakerOf, NOA } from './world/quest/adapters/common.js';
 import { createCloseup, createCloseupHost } from './world/closeup/closeup.js';
 import { buildGateQuest } from './world/gateQuest.js';
-import { createPlacesList } from './world/placesList.js';
 import { createNextStepButton } from './world/nextStep.js';
-import { createDayAgenda } from './world/dayAgenda.js';
-import { createStickerAlbum } from './world/stickerAlbum.js';
+import { createWorldMenu } from './world/worldMenu.js';
 import { meetAnimal, hasSticker } from './world/albumState.js';
 import { createCalmCorner } from './world/calmCorner.js';
 import { calmCornerData } from '../data/world/calmCorner.js';
@@ -80,7 +82,7 @@ export function render(view) {
       if (place.textContent && place.textContent !== map.name) { companion.show(map.welcome, 'happy'); playEffect('door'); }
       place.textContent = map.name;
       stage.surface.setAttribute('aria-label', fillTemplate(texts.stageLabel, { place: map.name }));
-      places.show(map);
+      menu.showPlaces(map);
       saveWorldState(world.getState());
     },
     onNearChange: (spot) => {
@@ -91,7 +93,7 @@ export function render(view) {
     },
     onArrive: (spot) => {
       const newAnimal = Boolean(spot.animal) && meetAnimal(spot.animal); // figurinha do animal
-      if (newAnimal) album.refresh();
+      if (newAnimal) menu.refresh();
       if (runner.handleArrive(spot)) return;
       if (hasTask(spot) && selected === spot) { startChallenge(); return; }
       selected = spot;
@@ -105,12 +107,10 @@ export function render(view) {
     },
   });
 
-  const places = createPlacesList({ texts, world });
   const nextButton = createNextStepButton({
     data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || !board.hidden || closeup.isOpen,
   });
-  const agenda = createDayAgenda({ data: worldData, texts: texts.agenda });
-  const album = createStickerAlbum({ data: worldData, texts: texts.album });
+  const menu = createWorldMenu({ data: worldData, world, texts });
   // Pausa a qualquer momento; ao fechar, o mapa só volta se nenhuma cena ou mesa estiver aberta.
   const calm = createCalmCorner({
     texts: calmCornerData, onOpen: () => world.pause(), onClose: () => { if (!closeup.isOpen && board.hidden) world.resume(); },
@@ -130,13 +130,12 @@ export function render(view) {
 
   const afterChallenge = (message) => {
     selected = null;
-    places.show(worldData.maps[world.getState().map]);
+    menu.showPlaces(worldData.maps[world.getState().map]);
     world.refreshMarkers();
     if (stars.refresh()) { playEffect('star'); if (playing) world.celebrate(playing.id); } // ganhou estrela: ela sobe do lugar
     startButton.hidden = !hasTask(near);
     nextButton.hidden = false;
-    agenda.refresh();
-    album.refresh();
+    menu.refresh();
     const sticker = playing && !hadSticker && hasSticker(playing); // primeira atividade feita aqui
     companion.show(sticker ? `${message} ${fillTemplate(texts.album.newSticker, playing)}` : message, 'happy');
     stage.surface.focus({ preventScroll: true });
@@ -192,11 +191,11 @@ export function render(view) {
       el('div', { className: 'world__screen' }, [stage.element, closeupHost, hud.element, dialog.element, board]),
       el('p', { className: 'world__how-to', text: texts.howTo }),
     ]),
-    companion.element,
-    el('div', { className: 'world__actions' }, [nearText, startButton, nextButton]),
-    agenda.element,
-    album.element,
-    places.element,
+    el('div', { className: 'world__side' }, [
+      companion.element,
+      el('div', { className: 'world__actions' }, [nearText, el('div', { className: 'world__buttons' }, [startButton, nextButton])]),
+      menu.element,
+    ]),
   ]);
 
   const unbindKeys = bindWorldKeys(stage.surface, {
@@ -212,11 +211,15 @@ export function render(view) {
 
   view.append(el('section', { className: 'world', dataset: { module: 'routine' } }, [
     el('div', { className: 'world__top' }, [
-      place, stars.element, soundToggle.element, calm.button,
-      createLinkButton({ href: '#/', label: texts.menu, variant: 'ghost', icon: 'arrowLeft', className: 'world__menu' }),
+      el('div', { className: 'world__status' }, [place, el('div', { className: 'world__star-chip' }, [createIcon('star'), stars.element])]),
+      el('div', { className: 'world__hud' }, [
+        soundToggle.element, calm.button,
+        createLinkButton({ href: '#/', label: texts.menu, variant: 'ghost', icon: 'arrowLeft', className: 'world__menu' }),
+      ]),
     ]),
     explore,
     calm.dialog,
+    ...menu.dialogs,
   ]));
   startButton.hidden = true;
   place.textContent = worldData.maps[loadWorldState(worldData).map].name;
@@ -225,6 +228,7 @@ export function render(view) {
 
   return () => {
     calm.close();
+    menu.close();
     runner.stop();
     save();
     window.removeEventListener('pagehide', save);

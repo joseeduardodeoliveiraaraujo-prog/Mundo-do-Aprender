@@ -138,7 +138,7 @@ Ajustes em relação à estrutura sugerida:
 ## Interface
 
 - **Cabeçalho:** logotipo (volta ao jogo), **Ajuda** e **Configurações**. Em telas estreitas, os botões mostram só o ícone.
-- **Tela do jogo:** nome do lugar, **Estrelas: X de 54** (progresso real), botão de som, fala do Noa, mapa, aviso "Perto de você" com **Começar** e **Próximo passo**, a **Agenda do dia**, o **Álbum de figurinhas**, e a lista **Ir até um lugar**.
+- **Tela do jogo:** barra do jogo no topo (nome do lugar, selo **Estrelas: X de 52**, botões de som, **Cantinho da calma** e **Tela inicial**); o mapa; ao lado dele (embaixo, no celular) a fala do Noa, o painel "Perto de você" com **Começar** e **Próximo passo**, e o menu do jogo: três botões grandes com desenho e contador — **Agenda** (Agenda do dia), **Álbum** (Álbum de figurinhas) e **Ir até** (lista de lugares) — que abrem cada um numa janela com **Voltar ao jogo** no topo.
 - **Desafio:** nome do módulo e da parte, atividades feitas ali, **Voltar a explorar** no topo e, ao concluir, também embaixo da atividade.
 - **Responsivo:** de 320px a 1920px; o mapa cabe na altura da janela.
 

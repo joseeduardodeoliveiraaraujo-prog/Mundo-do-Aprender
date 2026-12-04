@@ -3,7 +3,7 @@
  * cada lugar, o que já foi feito e o que vem agora. Dá previsibilidade: a criança vê o dia
  * inteiro antes de começar e sabe quanto falta. Só mostra; quem leva até lá é o "Próximo passo".
  *
- * Fica fechada (um <details>) até a criança abrir. Atualiza depois de cada desafio (refresh).
+ * Mostrada numa janela do menu do jogo (gamePanel.js). Atualiza depois de cada desafio (refresh).
  * Com "Caminhos sempre abertos", os caminhos fechados saem da agenda (não são tarefa).
  */
 
@@ -17,12 +17,12 @@ import { findSpot, findNextStep, isPending } from './nextStep.js';
 /**
  * @param {{ data: Object, texts: { summary: string, done: string, now: string } }} options
  *   data = worldData; texts = worldData.texts.agenda
- * @returns {{ element: HTMLDetailsElement, refresh: () => void }}
+ * @returns {{ element: HTMLElement, refresh: () => { completed: number, total: number, summary: string } }}
  */
 export function createDayAgenda({ data, texts }) {
-  const summary = el('summary');
+  const summary = el('p', { className: 'agenda__summary' });
   const body = el('div', { className: 'agenda__periods' });
-  const element = el('details', { className: 'world__agenda agenda' }, [summary, body]);
+  const element = el('div', { className: 'agenda' }, [summary, body]);
 
   function item(spot, status) {
     const label = status ? `${spot.label} — ${texts[status]}` : spot.label;
@@ -49,11 +49,12 @@ export function createDayAgenda({ data, texts }) {
         return item(spot, done ? 'done' : spot === next ? 'now' : null);
       });
       return el('section', { className: 'agenda__period' }, [
-        el('h2', { className: 'agenda__title', text: period.title }),
+        el('h3', { className: 'agenda__title', text: period.title }),
         el('ol', { className: 'agenda__list' }, items),
       ]);
     }));
     summary.textContent = fillTemplate(texts.summary, { completed, total });
+    return { completed, total, summary: summary.textContent };
   }
 
   refresh();

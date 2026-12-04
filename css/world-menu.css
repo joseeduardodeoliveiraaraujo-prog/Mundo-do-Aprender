@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Menu do jogo (js/games/world/worldMenu.js e gamePanel.js): três botões
+   grandes com desenho do mapa (Agenda, Álbum, Ir até) e as janelas que eles
+   abrem. Botões com moldura em pixel art, como os painéis das missões.
+   ========================================================================== */
+
+.world__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.game-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  min-height: 6.5rem;
+  padding: var(--space-2) var(--space-1);
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-panel.png") 4 fill / 8px stretch;
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+
+.game-tile .atlas-art {
+  background-color: transparent;
+}
+
+/* Pressionado: desce 2 px, como um botão de jogo (sem mudar a área de toque). */
+.game-tile:active {
+  translate: 0 2px;
+}
+
+@media (hover: hover) {
+  .game-tile:hover {
+    color: var(--module-strong);
+  }
+}
+
+.game-tile:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.game-tile__label {
+  font-size: var(--text-sm);
+  line-height: 1.2;
+}
+
+/* Contador: selo no canto do botão (o texto completo está no aria-label). */
+.game-tile__badge {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  right: calc(-1 * var(--space-1));
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--module-strong);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.game-tile__badge[hidden] {
+  display: none;
+}
+
+/* ---------- Janelas (Agenda, Álbum, Ir até) ---------- */
+.game-panel {
+  width: min(44rem, calc(100% - 2 * var(--page-gutter)));
+}
+
+.game-panel__content {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(var(--space-3), 4vw, var(--space-5));
+}
+
+.game-panel__header {
+  position: sticky;
+  top: calc(-1 * clamp(var(--space-3), 4vw, var(--space-5)));
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+  background-color: var(--color-surface);
+}
+
+.game-panel__title {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-tile:active {
+    translate: none;
+  }
+}

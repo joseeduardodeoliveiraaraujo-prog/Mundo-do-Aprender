@@ -98,7 +98,9 @@ h2[tabindex="-1"]:focus {
 }
 
 :root[data-contrast="high"] .quest-dialog,
-:root[data-contrast="high"] .quest-hud {
+:root[data-contrast="high"] .quest-hud,
+:root[data-contrast="high"] .world__actions,
+:root[data-contrast="high"] .game-tile {
   border: var(--border-width) solid var(--color-text);
   border-image: none;
   background-color: var(--color-surface);

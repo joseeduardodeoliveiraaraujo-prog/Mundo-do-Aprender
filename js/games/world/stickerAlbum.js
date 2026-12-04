@@ -4,7 +4,7 @@
  *
  * Recompensa calma, sem competição: não há prazo nem ranking. As figurinhas que faltam
  * aparecem apagadas, com o nome e o que fazer para ganhar (nada fica escondido).
- * Fica fechado (um <details>) até a criança abrir; atualiza com refresh().
+ * Mostrado numa janela do menu do jogo (gamePanel.js); atualiza com refresh().
  */
 
 import { el } from '../../components/dom.js';
@@ -14,12 +14,12 @@ import { albumPages } from './albumState.js';
 
 /**
  * @param {{ data: Object, texts: Object }} options  data = worldData; texts = worldData.texts.album
- * @returns {{ element: HTMLDetailsElement, refresh: () => void }}
+ * @returns {{ element: HTMLElement, refresh: () => { completed: number, total: number, summary: string } }}
  */
 export function createStickerAlbum({ data, texts }) {
-  const summary = el('summary');
+  const summary = el('p', { className: 'album__summary' });
   const pagesBox = el('div', { className: 'album__pages' });
-  const element = el('details', { className: 'world__album album' }, [
+  const element = el('div', { className: 'album' }, [
     summary,
     el('p', { className: 'album__intro', text: texts.intro }),
     pagesBox,
@@ -41,10 +41,12 @@ export function createStickerAlbum({ data, texts }) {
     const pages = albumPages(data);
     const all = pages.flatMap((page) => page.stickers);
     pagesBox.replaceChildren(...pages.map((page) => el('section', { className: 'album__page' }, [
-      el('h2', { className: 'album__title', text: fillTemplate(texts.page, { title: page.title, completed: page.stickers.filter((s) => s.earned).length, total: page.stickers.length }) }),
+      el('h3', { className: 'album__title', text: fillTemplate(texts.page, { title: page.title, completed: page.stickers.filter((s) => s.earned).length, total: page.stickers.length }) }),
       el('ol', { className: 'album__list' }, page.stickers.map(sticker)),
     ])));
-    summary.textContent = fillTemplate(texts.summary, { completed: all.filter((s) => s.earned).length, total: all.length });
+    const completed = all.filter((s) => s.earned).length;
+    summary.textContent = fillTemplate(texts.summary, { completed, total: all.length });
+    return { completed, total: all.length, summary: summary.textContent };
   }
 
   refresh();

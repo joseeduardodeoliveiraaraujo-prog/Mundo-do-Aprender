@@ -18,11 +18,69 @@
   margin-inline: auto;
 }
 
+/* Barra do jogo: à esquerda onde o Noa está e as estrelas; à direita, os botões. */
 .world__top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2) var(--space-4);
+}
+
+.world__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.world__hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.world__hud .button {
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+/* Celular: os três botões lado a lado, ícone em cima e nome embaixo (o mapa sobe). */
+@media (max-width: 35.99rem) {
+  .world__hud {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .world__hud .button {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-1);
+    border-radius: var(--radius-lg);
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Estrelas: selo dourado com ícone (o número continua em texto). */
+.world__star-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: var(--border-thin) solid var(--color-encourage);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-encourage-soft);
+  color: var(--color-encourage);
+}
+
+.world__star-chip svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
 }
 
 .world__place {
@@ -32,11 +90,7 @@
 
 .world__stars {
   margin: 0;
-  margin-inline-start: calc(-1 * var(--space-2)); /* o texto fica no mesmo lugar; o espaço é do fundo dourado */
-  margin-inline-end: auto;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-weight: 700;
   transform-origin: left center;
 }
@@ -147,18 +201,8 @@
 /* Telas largas: mapa grande à esquerda; fala do Noa e botões numa coluna ao lado. */
 @media (min-width: 64rem) {
   .world__explore {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
     align-items: start;
-  }
-
-  .world__play {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-  }
-
-  .world__explore > :not(.world__play) {
-    grid-column: 2;
   }
 
   .world__screen {
@@ -173,18 +217,21 @@
   text-align: center;
 }
 
+/* Coluna ao lado do mapa (embaixo, no celular): fala do Noa, o que fazer agora e o menu. */
+.world__side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+/* O que fazer agora: painel em pixel art, como a caixa de fala das missões (quest.css). */
 .world__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-thin) solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-panel.png") 4 fill / 8px stretch;
+  image-rendering: pixelated;
 }
 
 .world__near {
@@ -192,26 +239,20 @@
   font-weight: 700;
 }
 
-.world__places {
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-thin) solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
+.world__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
-.world__places summary {
-  min-height: var(--touch-target);
-  display: flex;
-  align-items: center;
-  font-weight: 700;
-  cursor: pointer;
+.world__buttons .button {
+  flex: 1 1 9rem;
 }
 
 .world__places-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  padding-block: var(--space-2);
 }
 
 .world__place-button {

@@ -38,6 +38,8 @@ import { createNextStepButton } from './world/nextStep.js';
 import { createDayAgenda } from './world/dayAgenda.js';
 import { createStickerAlbum } from './world/stickerAlbum.js';
 import { meetAnimal, hasSticker } from './world/albumState.js';
+import { createCalmCorner } from './world/calmCorner.js';
+import { calmCornerData } from '../data/world/calmCorner.js';
 import { playEffect } from '../soundEffects.js';
 
 const { texts } = worldData;
@@ -109,6 +111,10 @@ export function render(view) {
   });
   const agenda = createDayAgenda({ data: worldData, texts: texts.agenda });
   const album = createStickerAlbum({ data: worldData, texts: texts.album });
+  // Pausa a qualquer momento; ao fechar, o mapa só volta se nenhuma cena ou mesa estiver aberta.
+  const calm = createCalmCorner({
+    texts: calmCornerData, onOpen: () => world.pause(), onClose: () => { if (!closeup.isOpen && board.hidden) world.resume(); },
+  });
 
   // Câmera mais longe em telas largas (worldData.views).
   const camera = worldData.views.filter(({ minWidth }) => window.innerWidth >= minWidth).at(-1);
@@ -206,10 +212,11 @@ export function render(view) {
 
   view.append(el('section', { className: 'world', dataset: { module: 'routine' } }, [
     el('div', { className: 'world__top' }, [
-      place, stars.element, soundToggle.element,
+      place, stars.element, soundToggle.element, calm.button,
       createLinkButton({ href: '#/', label: texts.menu, variant: 'ghost', icon: 'arrowLeft', className: 'world__menu' }),
     ]),
     explore,
+    calm.dialog,
   ]));
   startButton.hidden = true;
   place.textContent = worldData.maps[loadWorldState(worldData).map].name;
@@ -217,6 +224,7 @@ export function render(view) {
   companion.show(texts.greeting, 'happy');
 
   return () => {
+    calm.close();
     runner.stop();
     save();
     window.removeEventListener('pagehide', save);

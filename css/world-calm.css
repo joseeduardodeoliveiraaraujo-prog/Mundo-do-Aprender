@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Cantinho da calma (js/games/world/calmCorner.js): janela calma por cima do
+   jogo. Fundo liso, poucas opções, "Voltar ao jogo" sempre no topo. O círculo
+   da respiração muda de tamanho uma vez por toque (nunca em loop).
+   ========================================================================== */
+
+.calm {
+  width: min(36rem, calc(100% - 2 * var(--page-gutter)));
+}
+
+.calm__content {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(var(--space-3), 4vw, var(--space-5));
+}
+
+.calm__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.calm__header .app-dialog__title {
+  margin: 0;
+}
+
+.calm__body {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+}
+
+.calm__scene {
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.calm__text {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.calm__text:focus {
+  outline: none;
+}
+
+.calm__text:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.calm__choose,
+.calm__progress {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.calm__ideas {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: var(--space-2);
+}
+
+.button.calm__idea {
+  flex-direction: column;
+  height: auto;
+  padding-block: var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+.calm__card {
+  display: block;
+}
+
+.calm__idea-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.calm__idea-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.calm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* Respiração: cresce ao puxar o ar, diminui ao soltar (transição lenta, uma vez). */
+.calm__breath {
+  width: 6rem;
+  height: 6rem;
+  border: var(--border-width) solid var(--module-accent);
+  border-radius: 50%;
+  background-color: var(--module-soft);
+  transition: transform 3s ease-in-out;
+}
+
+.calm__breath--out {
+  transform: scale(0.6);
+}
+
+.calm__breath--in {
+  transform: scale(1);
+}
+
+[data-motion="reduced"] .calm__breath {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calm__breath {
+    transition: none;
+  }
+}

@@ -17,6 +17,7 @@ export const STORAGE_KEYS = Object.freeze({
   PROGRESS: 'progress',
   WORLD: 'world',
   GATES: 'gates',
+  ALBUM: 'album',
 });
 
 const memoryFallback = new Map();

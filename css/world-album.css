@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Álbum de figurinhas (js/games/world/stickerAlbum.js). Figurinha ganha:
+   desenho colorido com borda da cor do jogo. Vazia: silhueta clara, borda
+   tracejada e o texto do que fazer (nunca só a cor).
+   ========================================================================== */
+
+.album {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.album summary {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.album__intro {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.album__pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.album__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.album__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.album__sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--module-accent);
+  border-radius: var(--radius-lg);
+  background-color: var(--module-soft);
+  text-align: center;
+}
+
+.album__name {
+  max-width: 100%;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.album__hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.album__sticker--empty {
+  border-style: dashed;
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+}
+
+/* Silhueta: o mesmo desenho, sem cor e bem claro. */
+.album__sticker--empty .atlas-art__image {
+  filter: brightness(0);
+  opacity: 0.18;
+}

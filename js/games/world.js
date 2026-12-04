@@ -36,6 +36,8 @@ import { buildGateQuest } from './world/gateQuest.js';
 import { createPlacesList } from './world/placesList.js';
 import { createNextStepButton } from './world/nextStep.js';
 import { createDayAgenda } from './world/dayAgenda.js';
+import { createStickerAlbum } from './world/stickerAlbum.js';
+import { meetAnimal, hasSticker } from './world/albumState.js';
 import { playEffect } from '../soundEffects.js';
 
 const { texts } = worldData;
@@ -57,6 +59,7 @@ export function render(view) {
   let near = null;
   let selected = null;
   let playing = null; // lugar do desafio aberto (para a estrela subir dele)
+  let hadSticker = true; // o lugar do desafio já tinha figurinha no álbum?
 
   /** Lugar com algo para fazer: desafio de um módulo ou caminho fechado (quebra-cabeça). */
   const hasTask = (spot) => Boolean(spot?.challenge || spot?.gate);
@@ -85,6 +88,8 @@ export function render(view) {
       startButton.hidden = !hasTask(spot) || runner.isActive;
     },
     onArrive: (spot) => {
+      const newAnimal = Boolean(spot.animal) && meetAnimal(spot.animal); // figurinha do animal
+      if (newAnimal) album.refresh();
       if (runner.handleArrive(spot)) return;
       if (hasTask(spot) && selected === spot) { startChallenge(); return; }
       selected = spot;
@@ -93,7 +98,8 @@ export function render(view) {
       // Quem fala é a pessoa do lugar: o balão mostra o rosto e o nome dela.
       const who = speakerOf(spot);
       const sound = spot.animal && !spot.challenge ? animalSound(spot.animal) : null;
-      companion.say(promptOf(spot, firstUse), 'happy', who === NOA ? null : { name: who.name, image: who.face }, sound);
+      const line = promptOf(spot, firstUse);
+      companion.say(newAnimal ? `${line} ${fillTemplate(texts.album.newSticker, spot)}` : line, 'happy', who === NOA ? null : { name: who.name, image: who.face }, sound);
     },
   });
 
@@ -102,6 +108,7 @@ export function render(view) {
     data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || !board.hidden || closeup.isOpen,
   });
   const agenda = createDayAgenda({ data: worldData, texts: texts.agenda });
+  const album = createStickerAlbum({ data: worldData, texts: texts.album });
 
   // Câmera mais longe em telas largas (worldData.views).
   const camera = worldData.views.filter(({ minWidth }) => window.innerWidth >= minWidth).at(-1);
@@ -123,7 +130,9 @@ export function render(view) {
     startButton.hidden = !hasTask(near);
     nextButton.hidden = false;
     agenda.refresh();
-    companion.show(message, 'happy');
+    album.refresh();
+    const sticker = playing && !hadSticker && hasSticker(playing); // primeira atividade feita aqui
+    companion.show(sticker ? `${message} ${fillTemplate(texts.album.newSticker, playing)}` : message, 'happy');
     stage.surface.focus({ preventScroll: true });
   };
   const dialog = createDialogBox({ texts: texts.quest, onStop: () => runner.stop() });
@@ -144,6 +153,7 @@ export function render(view) {
     if (!hasTask(spot) || runner.isActive || !board.hidden) return;
     saveWorldState(world.getState());
     startButton.hidden = true;
+    hadSticker = hasSticker(spot);
     nextButton.hidden = true; // no desafio, o botão não teria o que fazer: some e volta no fim
     if (spot.gate) {
       const gate = buildGateQuest(spot, world);
@@ -179,6 +189,7 @@ export function render(view) {
     companion.element,
     el('div', { className: 'world__actions' }, [nearText, startButton, nextButton]),
     agenda.element,
+    album.element,
     places.element,
   ]);
 

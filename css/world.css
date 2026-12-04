@@ -218,6 +218,20 @@
   font-size: var(--text-sm);
 }
 
+/* Desenho de um lugar do mapa fora do canvas (js/games/world/atlasArt.js): agenda e álbum. */
+.atlas-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.atlas-art__image {
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
 /* ---------- Painel de desafio ---------- */
 .challenge {
   display: grid;

@@ -51,21 +51,6 @@
   background-color: var(--color-surface);
 }
 
-.agenda__art {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-muted);
-}
-
-.agenda__art-image {
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-}
-
 .agenda__label {
   max-width: 100%;
   font-size: var(--text-sm);

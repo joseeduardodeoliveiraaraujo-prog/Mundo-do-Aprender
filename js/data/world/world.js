@@ -61,6 +61,16 @@ export const worldData = Object.freeze({
     Object.freeze({ title: 'Passeios', steps: Object.freeze(['hood-farm-gate', 'hood-farmer', 'hood-farm-sign', 'hood-zoo-gate', 'hood-zoo', 'hood-bridge', 'hood-river']) }),
     Object.freeze({ title: 'Noite em casa', steps: Object.freeze(['house-sofa', 'house-bed']) }),
   ]),
+  /**
+   * "Álbum de figurinhas" (js/games/world/stickerAlbum.js): páginas com ids de lugares do mapa.
+   * A figurinha é ganha com um desafio feito no lugar ou, se for um animal, ao encontrá-lo
+   * no mapa (js/games/world/albumState.js). A imagem é a do próprio lugar (`art`).
+   */
+  album: Object.freeze([
+    Object.freeze({ title: 'Amigos', stickers: Object.freeze(['house-gabi', 'school-teacher', 'hood-play', 'hood-friend', 'hood-detective', 'hood-neighbor', 'hood-farmer', 'hood-zoo']) }),
+    Object.freeze({ title: 'Coisas do dia', stickers: Object.freeze(['house-alarm', 'house-sink', 'house-table', 'house-backpack', 'house-sofa', 'house-bed', 'hood-bench', 'hood-farm-sign', 'hood-river']) }),
+    Object.freeze({ title: 'Animais', stickers: Object.freeze(['house-dog', 'house-cat', 'hood-animal-cow', 'hood-animal-horse', 'hood-animal-chicken', 'hood-animal-duck', 'hood-animal-lion', 'hood-animal-elephant', 'hood-animal-giraffe', 'hood-animal-fish', 'hood-animal-turtle', 'hood-animal-monkey']) }),
+  ]),
   /** Tarefas das atividades de cena da Rotina → lugares do mapa da casa. */
   questBindings: Object.freeze({
     'routine-scene-wake': { alarm: 'house-alarm', curtain: 'house-window', getUp: 'house-bed' },
@@ -102,6 +112,15 @@ export const worldData = Object.freeze({
       done: 'Feito',
       now: 'Agora',
     },
+    album: {
+      summary: 'Álbum de figurinhas: {completed} de {total}',
+      intro: 'Cada desafio feito e cada animal encontrado no mapa vira uma figurinha.',
+      page: '{title} ({completed} de {total})',
+      hintChallenge: 'Faça um desafio',
+      hintAnimal: 'Encontre no mapa',
+      emptyLabel: '{label} — ainda vazia: {hint}',
+      newSticker: 'Nova figurinha no álbum: {label}!',
+    },
     title: {
       heading: 'Bairro do Noa',
       subtitle: 'Explore a casa, o bairro e a escola junto com o Noa.',
@@ -112,7 +131,7 @@ export const worldData = Object.freeze({
       options: 'Opções',
       help: 'Como jogar',
       confirmTitle: 'Começar um novo jogo?',
-      confirmText: 'As estrelas e o lugar onde o Noa estava vão ser apagados. As opções continuam iguais.',
+      confirmText: 'As estrelas, as figurinhas e o lugar onde o Noa estava vão ser apagados. As opções continuam iguais.',
       confirmYes: 'Sim, começar do zero',
       confirmNo: 'Não, voltar',
     },

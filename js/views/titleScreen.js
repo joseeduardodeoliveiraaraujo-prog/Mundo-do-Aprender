@@ -19,6 +19,7 @@ import { worldData } from '../data/world/world.js';
 import { totalStars } from '../games/world/stars.js';
 import { hasWorldState, loadWorldState, resetWorldState } from '../games/world/worldState.js';
 import { resetGates } from '../games/world/gates.js';
+import { resetAlbum } from '../games/world/albumState.js';
 
 const texts = worldData.texts.title;
 const GAME_ROUTE = '/jogo';
@@ -58,6 +59,7 @@ export function render(view) {
     resetProgress();
     resetWorldState();
     resetGates();
+    resetAlbum();
     play();
   }
 

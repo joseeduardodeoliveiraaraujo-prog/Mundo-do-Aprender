@@ -11,30 +11,8 @@ import { el } from '../../components/dom.js';
 import { createIcon } from '../../components/icons.js';
 import { fillTemplate } from '../../components/text.js';
 import { getSettings } from '../../settings.js';
-import { ATLAS_FRAMES, ATLAS_SRC } from '../../data/world/atlas.js';
+import { createAtlasArt } from './atlasArt.js';
 import { findSpot, findNextStep, isPending } from './nextStep.js';
-
-const ART_BOX = 64; // px; o desenho cresce em números inteiros (pixel art nítida)
-const ATLAS_SIZE = [512, 318]; // tamanho de assets/images/world/atlas.png
-
-/** Desenho do lugar, recortado do atlas do mapa (decorativo: o nome vem ao lado). */
-function createArt(name) {
-  const box = el('span', { className: 'agenda__art', attrs: { 'aria-hidden': 'true' } });
-  const frame = ATLAS_FRAMES[name];
-  if (!frame) return box;
-  const [x, y, width, height] = frame;
-  const scale = Math.max(1, Math.floor(ART_BOX / Math.max(width, height)));
-  const image = el('span', { className: 'agenda__art-image' });
-  Object.assign(image.style, {
-    width: `${width * scale}px`,
-    height: `${height * scale}px`,
-    backgroundImage: `url("${ATLAS_SRC}")`,
-    backgroundSize: `${ATLAS_SIZE[0] * scale}px ${ATLAS_SIZE[1] * scale}px`,
-    backgroundPosition: `${-x * scale}px ${-y * scale}px`,
-  });
-  box.append(image);
-  return box;
-}
 
 /**
  * @param {{ data: Object, texts: { summary: string, done: string, now: string } }} options
@@ -49,7 +27,7 @@ export function createDayAgenda({ data, texts }) {
   function item(spot, status) {
     const label = status ? `${spot.label} — ${texts[status]}` : spot.label;
     return el('li', { className: `agenda__item${status ? ` agenda__item--${status}` : ''}`, attrs: { 'aria-label': label } }, [
-      createArt(spot.art),
+      createAtlasArt(spot.art),
       el('span', { className: 'agenda__label', text: spot.label }),
       status && el('span', { className: 'agenda__status', attrs: { 'aria-hidden': 'true' } }, [
         createIcon(status === 'done' ? 'check' : 'arrowRight'), el('span', { text: texts[status] }),

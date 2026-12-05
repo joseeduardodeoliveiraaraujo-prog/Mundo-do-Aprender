@@ -193,7 +193,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
     lockDoors(locked) { doorsLocked = locked; },
     spotById: spotOf,
     spotsWhere: (test) => model?.spots.filter(test) ?? [],
-    freeCellsNear: (origin, count) => model?.freeCellsNear(origin, count) ?? [],
+    freeCellsNear: (origin, count) => model?.freeCellsNear(origin, count, { avoid: walker ? [tileOf(feetPoint(walker.position))] : [] }) ?? [],
     refreshMarkers() { view?.refreshMarkers(); },
     /** Ganhou estrela neste lugar: a estrela sobe do marcador (mapView.celebrate). */
     celebrate(id) { view?.celebrate(id); },

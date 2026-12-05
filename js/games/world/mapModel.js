@@ -7,6 +7,38 @@ import { ATLAS_FRAMES, TILE_SIZE } from '../../data/world/atlas.js';
 import { sameTile } from './grid.js';
 
 const keyOf = ({ x, y }) => `${x},${y}`;
+const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const PATH_WINDOW = 4; // blocos em volta onde se procura o desvio
+/** Tentativas para espalhar itens de missão (freeCellsNear), da melhor para a mais simples. */
+const PLACEMENT_TRIES = Object.freeze([
+  { gap: 3, openOnly: true, crossGaps: false },
+  { gap: 2, openOnly: false, crossGaps: false },
+  { gap: 2, openOnly: false, crossGaps: true },
+]);
+
+/**
+ * Pôr um objeto em `cell` deixa os caminhos em volta ligados? Os vizinhos livres
+ * precisam continuar se alcançando sem passar por `cell` (desvio de até PATH_WINDOW
+ * blocos). Assim um item no chão nunca fecha um corredor nem prende o Noa.
+ */
+function keepsPaths(cell, free) {
+  const around = STEPS.map(([dx, dy]) => ({ x: cell.x + dx, y: cell.y + dy })).filter(free);
+  if (around.length <= 1) return true;
+  const near = ({ x, y }) => Math.abs(x - cell.x) <= PATH_WINDOW && Math.abs(y - cell.y) <= PATH_WINDOW;
+  const seen = new Set([keyOf(cell), keyOf(around[0])]);
+  const queue = [around[0]];
+  while (queue.length) {
+    const { x, y } = queue.shift();
+    STEPS.forEach(([dx, dy]) => {
+      const next = { x: x + dx, y: y + dy };
+      if (!seen.has(keyOf(next)) && near(next) && free(next)) {
+        seen.add(keyOf(next));
+        queue.push(next);
+      }
+    });
+  }
+  return around.every((tile) => seen.has(keyOf(tile)));
+}
 
 /** Tamanho de uma imagem do atlas em blocos. */
 export function sizeOf(art) {
@@ -68,6 +100,9 @@ export function createMapModel(map, isRemoved) {
     ...(map.fences ?? []).flatMap(fenceCells),
   ].map(keyOf));
 
+  // Entradas das cercas: os itens de missão ficam, de preferência, do lado de dentro.
+  const fenceGaps = new Set((map.fences ?? []).flatMap((fence) => (fence.gaps ?? []).map(([x, y]) => keyOf({ x, y }))));
+
   const inside = ({ x, y }) => x >= 0 && y >= 0 && x < cols && y < rows;
   const legendAt = ({ x, y }) => map.legend[map.ground[y][x]];
   const spotAt = (tile) => spots.find((spot) => !isRemoved(spot.id) && spot.cells.some((cell) => sameTile(cell, tile))) ?? null;
@@ -98,28 +133,46 @@ export function createMapModel(map, isRemoved) {
       if (index >= 0) spots.splice(index, 1);
     },
     /**
-     * Blocos livres perto de um lugar, do mais perto para o mais longe, sem
-     * encostar em outros objetos (para espalhar itens de missão).
+     * Blocos livres perto de um lugar, do mais perto para o mais longe, para espalhar
+     * itens de missão: sem encostar em outros objetos, longe uns dos outros e de onde
+     * o Noa está, e nunca num bloco que fecharia uma passagem (keepsPaths).
+     * Tentativas, da melhor para a mais simples (PLACEMENT_TRIES): do mesmo lado da
+     * cerca que o lugar, fora de corredores e bem espalhados; depois mais perto; por
+     * último, passando pelas entradas das cercas.
+     * @param {{ x: number, y: number }} origin
+     * @param {number} count
+     * @param {{ avoid?: Array<{ x: number, y: number }> }} [options]  blocos a deixar livres (onde o Noa está)
      */
-    freeCellsNear(origin, count, minDistance = 2) {
+    freeCellsNear(origin, count, { avoid = [] } = {}) {
       const found = [];
-      const seen = new Set([keyOf(origin)]);
-      const queue = [{ ...origin, distance: 0 }];
-      const roomy = ({ x, y }) => [[0, 1], [0, -1], [1, 0], [-1, 0]].every(([dx, dy]) => !spotAt({ x: x + dx, y: y + dy }));
-      while (queue.length && found.length < count) {
-        const current = queue.shift();
-        if (current.distance >= minDistance && isWalkable(current) && roomy(current)
-          && !found.some((cell) => Math.abs(cell.x - current.x) + Math.abs(cell.y - current.y) < 2)) {
-          found.push({ x: current.x, y: current.y });
-        }
-        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => {
-          const next = { x: current.x + dx, y: current.y + dy, distance: current.distance + 1 };
-          if (!seen.has(keyOf(next)) && inside(next) && (isWalkable(next) || next.distance <= 1)) {
-            seen.add(keyOf(next));
-            queue.push(next);
+      const apart = (a, b, gap) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) >= gap;
+      const roomy = ({ x, y }) => STEPS.every(([dx, dy]) => !spotAt({ x: x + dx, y: y + dy }));
+      const free = (tile) => isWalkable(tile) && !found.some((cell) => sameTile(cell, tile));
+      // Corredor: parede dos dois lados (a até 2 blocos), na horizontal ou na vertical.
+      const wall = (x, y) => !isWalkable({ x, y });
+      const side = (x, y, dx, dy) => wall(x + dx, y + dy) || wall(x + 2 * dx, y + 2 * dy);
+      const open = ({ x, y }) => !(side(x, y, -1, 0) && side(x, y, 1, 0)) && !(side(x, y, 0, -1) && side(x, y, 0, 1));
+      const home = spotAt(origin);
+      PLACEMENT_TRIES.forEach(({ gap, openOnly, crossGaps }) => {
+        const seen = new Set([keyOf(origin)]);
+        const queue = [{ ...origin, distance: 0 }];
+        while (queue.length && found.length < count) {
+          const current = queue.shift();
+          if (current.distance >= 2 && free(current) && roomy(current) && (!openOnly || open(current))
+            && keepsPaths(current, free) && avoid.every((tile) => apart(tile, current, 2))
+            && found.every((cell) => apart(cell, current, gap))) {
+            found.push({ x: current.x, y: current.y });
           }
-        });
-      }
+          STEPS.forEach(([dx, dy]) => {
+            const next = { x: current.x + dx, y: current.y + dy, distance: current.distance + 1 };
+            if (seen.has(keyOf(next)) || !inside(next) || (!crossGaps && fenceGaps.has(keyOf(next)))) return;
+            if (isWalkable(next) || (home && spotAt(next) === home)) { // sai de dentro do próprio lugar, nunca pela cerca
+              seen.add(keyOf(next));
+              queue.push(next);
+            }
+          });
+        }
+      });
       return found;
     },
     /** Distância (em pixels) de um ponto até o bloco mais próximo do lugar. */

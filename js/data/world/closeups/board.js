@@ -6,7 +6,7 @@
  *
  * Esta cena tem o dobro da resolução (384×256) e ainda é desenhada com
  * `detail: 2` (a câmera amplia 2×; os cartões têm o dobro de pixels), para os
- * pictogramas ficarem nítidos. Formato geral descrito em ./sink.js.
+ * cartões ficarem nítidos. Formato geral descrito em ./sink.js.
  */
 
 export const boardCloseup = Object.freeze({
@@ -19,8 +19,8 @@ export const boardCloseup = Object.freeze({
   pieces: [{ id: 'board', image: 'board', x: 12, y: 12, label: 'Quadro da rotina' }],
   /** A tela desenha 2 pixels por pixel do jogo: os pictogramas dos cartões ficam nítidos. */
   detail: 2,
-  /** Pictograma dentro do cartão (px do jogo): cartão em pixel art de 32 px, 1 pixel da arte = 2 px na tela. */
-  pictureSize: 32,
+  /** Cena dentro do cartão (px do jogo): cartão em pixel art de 48×40, 1 pixel da arte = 2 px na tela. */
+  picture: { width: 48, height: 40 },
   /** Casas do quadro (canto de cima), pelo número de cartões. */
   slots: {
     4: [52, 128, 204, 280].map((x) => ({ x, y: 50 })),

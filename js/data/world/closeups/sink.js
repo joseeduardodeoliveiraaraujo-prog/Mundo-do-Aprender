@@ -14,7 +14,7 @@
  *   foam             área onde a espuma aparece
  *   actions          botões que fazem as mesmas ações do toque (teclado e quem não arrasta)
  *   width, height?   tamanho da cena em pixels do jogo (padrão 192×128)
- *   svgs?            imagens SVG extras: [{ id, src, width, height, card? }] (card: vira cartão com moldura)
+ *   svgs?            imagens extras (SVG ou cartão PNG de 48×40): [{ id, src, width, height, card? }] (card: vira cartão com moldura)
  *   tasks            por id de passo da atividade: o que a criança faz (`do`), como (`how`,
  *                    dito junto com a pista) e as animações (`effects`). Esfregar (`rub`)
  *                    conta `times` passadas, cada uma com os efeitos de `each`.

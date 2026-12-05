@@ -1,4 +1,7 @@
-"""Cartões em pixel art (32×32) da rotina e da comunicação: assets/images/cards/<nome>.png.
+"""Cartões ANTIGOS em pixel art (32×32) da rotina e da comunicação, guardados como referência.
+
+Substituídos no app pelos cartões-vinheta 48×40 (tools/art/build_cards48.py). Este script
+grava em design/assets/cards-32/, para não apagar os cartões novos de assets/images/cards/.
 
 Cada cartão mostra o Noa fazendo a ação ou o gesto, ou o objeto bem grande,
 com a paleta, o contorno e a luz do jogo (cardkit.py). Sem texto na imagem.
@@ -19,7 +22,7 @@ from cardkit import (  # noqa: F401
 from pixkit import mask_of, paint  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'assets/images/cards'
+OUT = ROOT / 'design/assets/cards-32'
 CARDS = {}
 
 

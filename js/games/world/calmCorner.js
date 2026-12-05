@@ -13,7 +13,11 @@ import { createButton } from '../../components/button.js';
 import { fillTemplate } from '../../components/text.js';
 import { cardImage } from '../../data/cards.js';
 
-const card = (name, size) => el('img', { className: 'calm__card', attrs: { src: cardImage(name), alt: '', width: size, height: size } });
+/** Cartão em pixel art (cena de 48×40): 2× nos botões das ideias, 3× no passo (`big`). */
+const card = (name, big = false) => el('img', {
+  className: big ? 'calm__card calm__card--big' : 'calm__card',
+  attrs: { src: cardImage(name), alt: '', width: big ? 144 : 96, height: big ? 120 : 80 },
+});
 
 /**
  * @param {{ texts: Object, onOpen: () => void, onClose: () => void }} options  texts = calmCornerData
@@ -48,7 +52,7 @@ export function createCalmCorner({ texts, onOpen, onClose }) {
       }))),
     ], message);
     // O cartão vai dentro do botão, acima do nome (createButton só aceita ícones).
-    body.querySelectorAll('.calm__idea').forEach((button, index) => button.prepend(card(texts.ideas[index].card, 64)));
+    body.querySelectorAll('.calm__idea').forEach((button, index) => button.prepend(card(texts.ideas[index].card)));
   }
 
   function showStep(idea, index) {
@@ -61,7 +65,7 @@ export function createCalmCorner({ texts, onOpen, onClose }) {
       : [createButton({ label: texts.next, variant: 'module', icon: 'arrowRight', iconPosition: 'end', onClick: () => showStep(idea, index + 1) })];
     actions.push(createButton({ label: texts.otherIdea, variant: 'ghost', onClick: showIdeas }));
     show([
-      el('div', { className: 'calm__idea-head' }, [card(idea.card, 128), el('h3', { className: 'calm__idea-title', text: idea.label })]),
+      el('div', { className: 'calm__idea-head' }, [card(idea.card, true), el('h3', { className: 'calm__idea-title', text: idea.label })]),
       breath,
       text,
       !done && el('p', { className: 'calm__progress', text: fillTemplate(texts.stepOf, { n: index + 1, total }) }),

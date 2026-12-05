@@ -61,7 +61,7 @@ function boardScene(activity, closeup, texts) {
   const def = {
     ...closeup,
     slots: closeup.slots[count].map(place),
-    svgs: activity.cards.map((id) => ({ id, src: cards[id].image, width: closeup.pictureSize, height: closeup.pictureSize, card: true })),
+    svgs: activity.cards.map((id) => ({ id, src: cards[id].image, ...closeup.picture, card: true })),
     pieces: [
       ...closeup.pieces,
       ...closeup.slots[count].map((at, index) => ({ id: `slot-${index + 1}`, image: `slot-${index + 1}`, ...at })),

@@ -542,7 +542,13 @@
   image-rendering: pixelated;
 }
 
-/* Cartões em pixel art (assets/images/cards/, 32 px): ampliar sem borrar, em qualquer componente. */
+/* Cartões em pixel art (assets/images/cards/, cenas de 48×40): ampliar sem borrar, em qualquer
+   componente. Padrão 2× (96×80); a proporção 6:5 fica mesmo quando a coluna é mais estreita.
+   Tamanhos inteiros: 48×40 (1×), 96×80 (2×), 144×120 (3×). */
 img[src*="images/cards/"] {
+  width: 96px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
   image-rendering: pixelated;
 }

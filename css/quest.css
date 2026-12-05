@@ -135,15 +135,20 @@
   image-rendering: pixelated;
 }
 
-/* Cartões em pixel art (32 px, assets/images/cards/): 2× nas opções, 4× na fala. */
+/* Cartões em pixel art (cenas de 48×40, assets/images/cards/): 2× nas opções, 3× na fala,
+   1× na faixa dos cartões já escolhidos. */
 .quest-option__image[src*="images/cards/"] {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: auto;
 }
 
 .quest-dialog__picture[src*="images/cards/"] {
-  width: 128px;
-  height: 128px;
+  width: 144px;
+  height: auto;
+}
+
+.quest-dialog__picked img[src*="images/cards/"] {
+  width: 48px;
 }
 
 .quest-option__label {

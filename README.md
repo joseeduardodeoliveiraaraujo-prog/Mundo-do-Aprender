@@ -120,7 +120,7 @@ Mundo do Aprender/
     ├── images/modules/     # Ilustrações dos cartões dos módulos
     ├── images/emotions/    # Rostos em pixel art (faces/), cenas (scenes/) e objetos (objects/)
     ├── images/routine/     # Minha Rotina: Noa (noa/) e cenas em camadas (scenes/)
-    ├── images/cards/       # Cartões em pixel art (32×32) da rotina e da comunicação (tools/art/draw_cards.py)
+    ├── images/cards/       # Cartões em pixel art (cenas 48×40) da rotina e da comunicação (tools/art/build_cards48.py)
     ├── images/animals/     # Animais, habitats e alimentos (originais; ver CREDITS.md)
     ├── images/communication/ # Pessoas, cenários e camadas de Eu Me Comunico
     ├── images/world/       # Atlas de pixel art do Bairro do Noa (Sprout Lands, Ninja Adventure, Kenney e peças próprias; ver CREDITS.md), rostos (faces/) e cenas de perto (closeup/)

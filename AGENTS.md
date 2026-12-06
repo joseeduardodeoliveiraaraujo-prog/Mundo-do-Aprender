@@ -54,6 +54,7 @@ Este arquivo orienta qualquer pessoa ou agente de IA que trabalhe no projeto. **
 | `css/quest.css` | Missões no mapa: caixa de diálogo, painel de objetivo, cartões de resposta e mesa. |
 | `css/closeup.css` | Cenas de perto (pia, quarto, mochila, quadro da rotina). |
 | `css/title.css` | Tela inicial do jogo. |
+| `css/pixel-ui.css` | Botões e janelas em pixel art do jogo e da tela inicial: todo `.button` dentro de `.world` e `.title-screen` usa as molduras de `assets/images/world/ui/` (`frame-button.png`, `frame-button-primary.png`, `frame-panel.png`). Carregado logo depois de `components.css`. |
 | `tools/` | Ferramentas de desenvolvimento, fora do app (ver `tools/README.md`): servidor sem cache, geradores de arte (atlas, mapas, cenas de perto, molduras, tela inicial) e testes no Chrome sem janela. |
 | `.claude/skills/` | Skills do Claude Code para este projeto (ex.: `pixel-art-art-director`, direção de arte da pixel art). Não são carregadas pelo app. |
 | `css/games.css` | Estrutura comum dos jogos e estilos específicos com prefixo do módulo. |
@@ -128,7 +129,7 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 ### 5.2 Identidade visual
 
 - Cores só por tokens. Cada módulo tem `--color-<id>-soft` (fundos), `-accent` (detalhes) e `-strong` (botões/preenchimentos, texto branco ≥ 4.5:1). Dentro de `[data-module]`, use `--module-soft / --module-accent / --module-strong`.
-- Cartões e painéis: cantos `--radius-xl`, borda fina, sombra `--shadow-sm`. Botões: formato pílula.
+- Cartões e painéis: cantos `--radius-xl`, borda fina, sombra `--shadow-sm`. Botões: formato pílula. **No jogo e na tela inicial** (`.world`, `.title-screen`) vale a pixel art: cantos retos e molduras de `css/pixel-ui.css` (fundo `--color-pixel-panel`); não misture cantos arredondados ali. O cabeçalho do app e as janelas de Ajuda/Configurações seguem o estilo arredondado.
 - Sem gradientes, sem sombras pesadas, sem animações decorativas.
 - Ilustrações em `assets/images/modules/` (SVG, estilo chapado, poucas cores da paleta, sem contorno grosso).
 - **Pixel art do jogo:** siga `assets/images/world/PALETTE.md` (tamanho do pixel por cena, contorno `#6b4b5b`, luz de cima/esquerda, 3 tons por material, sombras translúcidas). Desenhe pelos geradores de `tools/` (ver `tools/README.md`).

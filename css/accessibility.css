@@ -76,6 +76,7 @@ h2[tabindex="-1"]:focus {
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-muted: #ffffff;
+  --color-pixel-panel: #ffffff;
   --color-text: #000000;
   --color-text-muted: #000000;
   --color-border: #000000;
@@ -112,11 +113,29 @@ h2[tabindex="-1"]:focus {
 
 :root[data-contrast="high"] .quest-dialog,
 :root[data-contrast="high"] .quest-hud,
+:root[data-contrast="high"] .quest-option,
 :root[data-contrast="high"] .world__actions,
+:root[data-contrast="high"] .world .companion,
+:root[data-contrast="high"] .world .app-dialog,
+:root[data-contrast="high"] .title-screen__panel,
+:root[data-contrast="high"] .world .button,
+:root[data-contrast="high"] .title-screen .button,
 :root[data-contrast="high"] .game-tile {
   border: var(--border-width) solid var(--color-text);
   border-image: none;
   background-color: var(--color-surface);
+}
+
+:root[data-contrast="high"] .world .button--primary,
+:root[data-contrast="high"] .world .button--module,
+:root[data-contrast="high"] .title-screen .button--primary,
+:root[data-contrast="high"] .title-screen .button--module {
+  background-color: var(--color-primary);
+}
+
+:root[data-contrast="high"] .title-screen__image {
+  border: var(--border-width) solid var(--color-text);
+  border-image: none;
 }
 
 :root[data-contrast="high"] .world__play .game-stage::after {

@@ -10,6 +10,7 @@
   --color-bg: #f7f5f0;
   --color-surface: #ffffff;
   --color-surface-muted: #efebe3;
+  --color-pixel-panel: #fffaf0; /* fundo das molduras em pixel art (frame-panel.png) */
   --color-text: #24263a;
   --color-text-muted: #51546b;
   --color-border: #e1dbcf;

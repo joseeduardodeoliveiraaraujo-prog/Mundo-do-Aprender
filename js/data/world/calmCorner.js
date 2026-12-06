@@ -15,7 +15,7 @@ export const calmCornerData = Object.freeze({
   title: 'Cantinho da calma',
   intro: 'O jogo está parado. Fique aqui o tempo que precisar. Nada do que você fez se perde.',
   image: Object.freeze({
-    src: 'assets/images/emotions/scenes/calm-corner.svg',
+    src: 'assets/images/world/calm-corner.png',
     alt: 'Um cantinho calmo de uma sala, com janela, pufe verde, mesinha e estante.',
   }),
   choose: 'O que pode ajudar agora? Escolha uma ideia.',

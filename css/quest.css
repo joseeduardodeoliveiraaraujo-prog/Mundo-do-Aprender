@@ -27,7 +27,7 @@
   /* 2× o tamanho real (38 px): pixels inteiros, sem distorção. */
   width: 76px;
   height: 76px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background-color: var(--color-routine-soft);
   image-rendering: pixelated;
 }
@@ -98,20 +98,29 @@
   gap: var(--space-1);
   min-width: 6.5rem;
   min-height: var(--touch-target);
-  padding: var(--space-2);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
+  padding: var(--space-1) var(--space-2);
+  /* Cartão em pixel art, como os botões do jogo (pixel-ui.css). */
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-button.png") 4 fill / 8px stretch;
+  border-radius: 0;
+  background-color: transparent;
   color: var(--color-text);
+  image-rendering: pixelated;
   font: inherit;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
 }
 
-.quest-option:hover {
-  border-color: var(--module-strong);
-  background-color: var(--module-soft);
+.quest-option:active {
+  translate: 0 2px;
+}
+
+@media (hover: hover) {
+  .quest-option:hover {
+    color: var(--module-strong);
+    filter: brightness(0.95);
+  }
 }
 
 .quest-option__image {

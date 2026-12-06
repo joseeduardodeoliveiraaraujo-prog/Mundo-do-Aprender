@@ -1,0 +1,78 @@
+/* ==========================================================================
+   pixel-ui.css — botões e janelas em pixel art do jogo "Bairro do Noa" e da tela inicial.
+
+   Dentro do jogo (.world) e da tela inicial (.title-screen), todo .button usa
+   as molduras de assets/images/world/ui/ (12×12 px, mostradas a 2×; geradas por
+   tools/art/draw_ui.py), como os painéis e os botões grandes do menu:
+     frame-button.png          botão claro (secondary, ghost)
+     frame-button-primary.png  ação principal (primary, module)
+   O cabeçalho do app e as janelas de Ajuda/Configurações continuam com os
+   botões de components.css. Alto contraste: ver accessibility.css.
+   Carregado logo depois de components.css; world.css, quest.css e title.css
+   ajustam tamanhos por cima.
+   ========================================================================== */
+
+.world .button,
+.title-screen .button {
+  padding: var(--space-1) var(--space-3);
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-button.png") 4 fill / 8px stretch;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font-weight: 800;
+  image-rendering: pixelated;
+  transition: none;
+}
+
+.world .button--secondary,
+.title-screen .button--secondary {
+  color: var(--color-primary);
+}
+
+.world .button--primary,
+.world .button--module,
+.title-screen .button--primary,
+.title-screen .button--module {
+  border-image-source: url("../assets/images/world/ui/frame-button-primary.png");
+  color: var(--color-on-primary);
+}
+
+/* Apertado: desce 2 px, como os botões grandes do menu (o degrau de baixo "afunda"). */
+.world .button:not(:disabled):active,
+.title-screen .button:not(:disabled):active {
+  translate: 0 2px;
+  box-shadow: none;
+}
+
+/* A moldura já pinta o fundo: no hover o botão claro escurece um pouco e o azul clareia. */
+@media (hover: hover) {
+  .world .button:not(:disabled):hover,
+  .title-screen .button:not(:disabled):hover {
+    background-color: transparent;
+    filter: brightness(0.95);
+  }
+
+  .world .button--primary:not(:disabled):hover,
+  .world .button--module:not(:disabled):hover,
+  .title-screen .button--primary:not(:disabled):hover,
+  .title-screen .button--module:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+}
+
+/* Janelas do jogo (Cantinho da calma, Agenda, Álbum, Ir até): painel em pixel art,
+   como a caixa de fala (frame-panel.png, 2×), no lugar da janela arredondada do app. */
+.world .app-dialog {
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-panel.png") 4 fill / 8px stretch;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* O título da janela fica preso no alto ao rolar: mesmo fundo do painel. */
+.world .game-panel__header {
+  background-color: var(--color-pixel-panel);
+}

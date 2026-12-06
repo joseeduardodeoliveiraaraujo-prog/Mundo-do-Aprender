@@ -44,7 +44,7 @@
   gap: var(--space-1);
   padding: var(--space-2);
   border: var(--border-width) solid var(--module-accent);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background-color: var(--module-soft);
   text-align: center;
 }

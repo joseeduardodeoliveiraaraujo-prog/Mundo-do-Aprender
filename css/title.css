@@ -9,22 +9,24 @@
 
 .title-screen__image {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-xl);
+  /* Moldura de madeira em pixel art, a mesma do mapa (frame-wood.png, 2×). */
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-wood.png") 4 / 8px stretch;
   image-rendering: pixelated;
-  box-shadow: var(--shadow-sm);
 }
 
 .title-screen__panel {
   display: grid;
   gap: var(--space-3);
   justify-items: center;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+  /* Painel em pixel art, como a caixa de fala do jogo (frame-panel.png, 2×). */
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-panel.png") 4 fill / 8px stretch;
+  image-rendering: pixelated;
   text-align: center;
 }
 

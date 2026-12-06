@@ -33,11 +33,26 @@
   text-align: center;
 }
 
+/* Cena em pixel art de 96×60 (tools/art/draw_calm.py): sempre em tamanhos inteiros (2×, 3×, 4×). */
 .calm__scene {
-  width: 100%;
-  max-width: 24rem;
+  width: 192px;
+  max-width: 100%;
   height: auto;
-  border-radius: var(--radius-lg);
+  aspect-ratio: 8 / 5;
+  border: var(--border-thin) solid var(--color-border);
+  image-rendering: pixelated;
+}
+
+@media (min-width: 36rem) {
+  .calm__scene {
+    width: 288px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .calm__scene {
+    width: 384px;
+  }
 }
 
 .calm__text {
@@ -72,7 +87,6 @@
   height: auto;
   padding-block: var(--space-3);
   padding-inline: var(--space-2); /* o cartão (96 px) cabe inteiro, sem encolher */
-  border-radius: var(--radius-lg);
 }
 
 .calm__card {

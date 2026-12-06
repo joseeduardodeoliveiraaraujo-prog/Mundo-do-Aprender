@@ -74,6 +74,7 @@ Mundo do Aprender/
 │   ├── games.css           # Estrutura comum: atividade, alternativas, lista reordenável, fluxo
 │   ├── emotions-detective.css  # Mundo das Emoções: Detetive (lupa, pistas, desafio)
 │   ├── emotions-missions.css   # Mundo das Emoções: missões com peças
+│   ├── pixel-ui.css        # Botões e janelas em pixel art do jogo e da tela inicial
 │   ├── companion.css       # Personagem com balão de fala (Noa)
 │   ├── routine-missions.css # Minha Rotina: mecânicas (trilha, mochila, cenas)
 │   ├── world.css           # Jogo "Bairro do Noa" e painel de desafio

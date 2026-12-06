@@ -71,8 +71,9 @@
   gap: var(--space-1);
   min-height: 2.5rem;
   padding-inline: var(--space-3);
-  border: var(--border-thin) solid var(--color-encourage);
-  border-radius: var(--radius-pill);
+  /* Plaquinha de cantos retos, como as outras peças do jogo. */
+  border: var(--border-width) solid var(--color-encourage);
+  border-radius: 0;
   background-color: var(--color-encourage-soft);
   color: var(--color-encourage);
 }
@@ -116,11 +117,25 @@
   gap: var(--space-3);
 }
 
+/* Fala do Noa: painel em pixel art, como a caixa de fala das missões; balão de cantos retos. */
+.world .companion {
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-panel.png") 4 fill / 8px stretch;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+.world .companion__bubble {
+  border-radius: 0;
+}
+
 /* Noa no balão: rosto em pixel art, 2× o tamanho real (38 px), sem borrar. */
 .world .companion__image {
   width: 76px;
   height: 76px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background-color: var(--color-routine-soft);
   image-rendering: pixelated;
 }
@@ -264,7 +279,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background-color: var(--color-surface-muted);
 }
 

@@ -23,7 +23,8 @@ O jogo é **2D em pixel art, visto de cima** (estilo RPG). A criança leva o Noa
 - **Quem fala é quem está ali:** ao chegar perto de uma pessoa, o balão mostra o rosto e o nome dela; nas conversas, quem responde é a pessoa do lugar (Gabi na cozinha, Caio na praça, Bia no fim da rua sul, a professora Ana e o Téo na escola). As personagens das histórias de emoções (Malu, Leo, Tom, Nina, Pedro) têm nomes diferentes das pessoas do mapa.
 - **Rostos das emoções em pixel art** (`assets/images/emotions/faces/*.png`, desenhados por `tools/art/draw_faces.py`).
 - **Formas de jogar:** tocar no mapa (Noa encontra o caminho); setas ou W A S D a qualquer momento (sem rolar a página) e Enter ou Espaço com o mapa focado; ou os botões **Ir até um lugar** e **Começar**. Sem saber o que fazer? O botão **Próximo passo** diz o que vem agora (na ordem de um dia do Noa) e leva o Noa até lá (durante um desafio ele some e volta no fim). A **Agenda do dia** mostra o dia inteiro em partes (manhã em casa, escola, bairro, passeios, noite), com o desenho de cada lugar, o que já foi **Feito** e o que vem **Agora**. No **Álbum de figurinhas**, cada desafio feito e cada animal encontrado no mapa vira uma figurinha (amigos, coisas do dia e animais); as que faltam aparecem apagadas, com o que fazer para ganhar. O botão **Cantinho da calma** (no topo, a qualquer momento, até no meio de um desafio) para o jogo e mostra ideias para se acalmar — respirar devagar, ficar em silêncio, beber água, pedir ajuda — em passos que só avançam quando a criança toca; **Voltar ao jogo** continua de onde parou.
-- **Tela:** o mapa é o maior possível na altura da janela; em telas largas, a fala do Noa e os botões ficam numa coluna ao lado.
+- **Tela:** o jogo cabe na janela, sem rolar a página; em telas largas, a fala do Noa e os botões ficam numa coluna ao lado.
+- **Conversa dentro do mapa:** nos desafios, a caixa de fala (rosto, fala e respostas com desenho) aparece na parte de baixo do mapa, como num jogo, e a câmera sobe devagar para o Noa e quem fala com ele continuarem à vista. No celular, ou quando o mapa fica estreito demais para o tamanho de texto escolhido, a caixa fica logo embaixo do mapa.
 - **Cenas de perto:** algumas atividades abrem o lugar visto de perto, sobre o mapa, e a criança faz cada passo com as mãos. Na pia: tocar na torneira (a água cai e molha as mãos), arrastar o sabão até as mãos, esfregar passando o dedo de um lado para o outro (a espuma cresce), enxaguar e secar com a toalha. No **quarto**, de manhã: desligar o despertador, abrir a cortina (a luz entra) e acordar o Noa; à noite: guardar os brinquedos na caixa, fechar a cortina, levar o Noa até a cama e apagar o abajur (o quarto escurece). Na **mochila**, os objetos vão para dentro da mochila aberta; o que não serve volta com uma pista. No **quadro da rotina**, os cartões do dia (com os pictogramas da rotina) vão para as casas numeradas, seguindo as regras de cada atividade. Ação fora de ordem recebe uma pista e uma setinha parada mostra onde mexer. Botões fazem as mesmas ações (teclado e quem não arrasta).
 - **Quebra-cabeça da ponte:** a ponte do rio está quebrada e esconde a ilha (Davi, macaco, tartaruga, peixe e a placa do rio). Na cena de perto, a criança encaixa cada peça no buraco do mesmo tamanho (1, 2 ou 3 tábuas); a tábua rachada não serve e volta com uma explicação; peça no buraco errado volta com uma pista. Sem tempo e sem erro. Consertada, a ponte fica assim para sempre ("Novo jogo" quebra de novo). Para quem precisa de menos etapas: **Configurações → Caminhos sempre abertos**.
 - **Cadeado do zoológico:** o portão tem uma placa com as sombras de três animais da savana. A criança leva cada medalha (leão, girafa, elefante) até a sombra do mesmo formato; a vaca não é da savana e volta com uma explicação. Lá dentro ficam o Rui e os animais.
@@ -141,7 +142,8 @@ Ajustes em relação à estrutura sugerida:
 
 - **Cabeçalho:** logotipo (volta ao jogo), **Ajuda** e **Configurações**. Em telas estreitas, os botões mostram só o ícone.
 - **Tela do jogo:** barra do jogo no topo (nome do lugar, selo **Estrelas: X de 52**, botões de som, **Cantinho da calma** e **Tela inicial**); o mapa; ao lado dele (embaixo, no celular) a fala do Noa, o painel "Perto de você" com **Começar** e **Próximo passo**, e o menu do jogo: três botões grandes com desenho e contador — **Agenda** (Agenda do dia), **Álbum** (Álbum de figurinhas) e **Ir até** (lista de lugares) — que abrem cada um numa janela com **Voltar ao jogo** no topo.
-- **Desafio:** nome do módulo e da parte, atividades feitas ali, **Voltar a explorar** no topo e, ao concluir, também embaixo da atividade.
+- **Desafio:** a maioria acontece no próprio mapa (conversa, procurar, pegar e levar) ou numa cena de perto, sempre com **Parar o desafio** à mão. O painel antigo (nome do módulo e da parte, **Voltar a explorar** no topo) só aparece para uma atividade que ainda não tem missão no mapa.
+- **Visual do jogo:** botões, painéis e janelas do jogo e da tela inicial são em pixel art, de cantos retos (`css/pixel-ui.css`); o cabeçalho do app e as janelas de Ajuda e Configurações seguem o estilo arredondado.
 - **Responsivo:** de 320px a 1920px; o mapa cabe na altura da janela.
 
 > As seções abaixo descrevem as atividades de cada módulo. Elas abrem como desafios dentro do jogo.
@@ -229,7 +231,7 @@ Pelo botão **Configurações** no topo:
 - Reduzir animações (vem ativado se o sistema operacional pedir menos movimento).
 - Sons ligados/desligados (**desligados por padrão**).
 
-Também estão prontos: link "Pular para o conteúdo", foco visível, foco movido para o título a cada troca de tela, áreas de toque grandes e textos de interface em português.
+Também estão prontos: link "Pular para o conteúdo", foco visível, foco movido para o título a cada troca de tela, áreas de toque grandes e textos de interface em português. O jogo inteiro funciona só com teclado: Tab chega a todos os botões, as setas movem o Noa, Enter usa o que está perto e, ao abrir uma cena de perto, o foco já vai para o primeiro botão dela.
 
 ## Dados salvos
 
@@ -240,11 +242,19 @@ Tudo fica no `localStorage` do navegador, com o prefixo `mundo-do-aprender:`:
 | `mundo-do-aprender:settings` | Preferências de acessibilidade |
 | `mundo-do-aprender:progress` | Por módulo: atividades concluídas e última atividade aberta (`js/progress.js`) |
 | `mundo-do-aprender:world` | Onde o Noa está no jogo: mapa, bloco e direção (`js/games/world/worldState.js`) |
+| `mundo-do-aprender:gates` | Caminhos já abertos por quebra-cabeça: ponte, zoológico e fazendinha (`js/games/world/gates.js`) |
+| `mundo-do-aprender:album` | Figurinhas dos animais encontrados no mapa (`js/games/world/albumState.js`) |
 
-"Novo jogo" apaga `progress` e `world`; as preferências (`settings`) continuam.
+"Novo jogo" apaga `progress`, `world`, `gates` e `album`; as preferências (`settings`) continuam.
 
 Nenhum dado sai do computador.
 
-## Próximas etapas
+## Situação atual e próximas etapas
 
-Os quatro jogos serão implementados em etapas futuras, uma de cada vez. Veja o `AGENTS.md` para as regras de desenvolvimento.
+O jogo está jogável do início ao fim: os quatro módulos entram como desafios no mapa, e a tela inicial, a Agenda do dia, o Álbum de figurinhas e o Cantinho da calma estão prontos.
+
+O que ainda falta:
+- Passar para pixel art as imagens em SVG das emoções e dos animais que aparecem nas missões (hoje são o único desenho liso dentro do jogo).
+- Dividir os arquivos que passaram da referência de 200 linhas (`css/world.css`, `css/global.css`, `css/quest.css`, `js/games/world.js`).
+
+Veja o `AGENTS.md` para as regras de desenvolvimento.

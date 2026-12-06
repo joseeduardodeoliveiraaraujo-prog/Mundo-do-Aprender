@@ -38,8 +38,8 @@
   }
 }
 
-/* Mapa com 36rem ou mais: a caixa de conversa vai para dentro dele. */
-@container world-screen (min-width: 36rem) {
+/* Mapa com 32rem ou mais: a caixa de conversa vai para dentro dele. */
+@container world-screen (min-width: 32rem) {
   .quest-dialog {
     grid-area: 1 / 1;
     z-index: 1;
@@ -99,10 +99,9 @@
   }
 }
 
-/* Mapa com 46rem ou mais: a caixa vira uma grade só. Rosto à esquerda, nome e fala ao
-   lado, "Parar o desafio" no canto de cima e as respostas na largura toda, embaixo.
-   A figura da fala fica embaixo do rosto. */
-@container world-screen (min-width: 46rem) {
+/* A caixa é uma grade só: rosto à esquerda, nome e fala ao lado, "Parar o desafio" no
+   canto de cima e as respostas na largura toda, embaixo. A figura da fala fica embaixo do rosto. */
+@container world-screen (min-width: 32rem) {
   .quest-dialog {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }

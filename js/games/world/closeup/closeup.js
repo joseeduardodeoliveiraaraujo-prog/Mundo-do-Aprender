@@ -178,7 +178,7 @@ export function createCloseup({ host, hud, texts, onOpen, onClose }) {
           def, tasks, ordered, checklist, goal: goal ?? def.goal, actions: actions ?? def.actions ?? [], choose, holding: null,
           done: [], passes: 0, note: '', scene, busy: true, finished: false, finish,
         };
-        showHud();
+        showHud(true); // o mapa saiu da tela: o foco do teclado vai para o primeiro botão da cena
         scene.ready.then(() => {
           if (current?.scene === scene) current.busy = false;
         });

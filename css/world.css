@@ -244,7 +244,9 @@
 /* Telas largas: mapa grande à esquerda; fala do Noa e botões numa coluna ao lado. */
 @media (min-width: 64rem) {
   .world__explore {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+    /* Coluna estreita: em 1024 px (tablet deitado) o mapa fica largo o bastante para a
+       caixa de conversa caber dentro dele (quest-overlay.css). */
+    grid-template-columns: minmax(0, 1fr) 17rem;
     align-items: start;
   }
 
@@ -356,4 +358,11 @@
 
 .challenge__finish[hidden] {
   display: none;
+}
+
+/* Telas grandes: a coluna ao lado do mapa pode ser mais larga. */
+@media (min-width: 80rem) {
+  .world__explore {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+  }
 }

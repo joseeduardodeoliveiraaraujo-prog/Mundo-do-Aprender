@@ -16,6 +16,39 @@
   image-rendering: pixelated;
 }
 
+/* A caixa de conversa, o objetivo, a mesa e a cena de perto entram devagar, uma vez:
+   a caixa sobe um pouco e aparece.
+   Com "Reduzir animações" aparecem direto (accessibility.css). */
+.quest-dialog,
+.quest-hud,
+.world__board,
+.world__closeup {
+  animation: quest-panel-in 400ms ease-out 1 both;
+}
+
+/* A mesa e a cena de perto só aparecem (sem sair do lugar). */
+.world__board,
+.world__closeup {
+  --quest-panel-from: 0;
+}
+
+/* O objetivo fica no alto do mapa: desce em vez de subir. */
+.quest-hud {
+  --quest-panel-from: -1rem;
+}
+
+@keyframes quest-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--quest-panel-from, 1rem);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .quest-dialog[hidden],
 .quest-hud[hidden],
 .quest-dialog__picture[hidden],
@@ -259,35 +292,7 @@
   background-color: var(--color-bg);
 }
 
-/* Telas maiores: conversa e objetivo por cima do mapa, como num jogo. */
-@media (min-width: 48rem) {
-  .world__screen > .game-stage {
-    grid-area: 1 / 1;
-  }
-
-  .quest-dialog,
-  .quest-hud,
-  .world__board {
-    grid-area: 1 / 1;
-    z-index: 1;
-    margin: var(--space-3);
-    max-height: calc(100% - 2 * var(--space-3));
-    overflow: auto;
-  }
-
-  .quest-dialog {
-    align-self: end;
-    max-height: 70%;
-  }
-
-  .quest-hud {
-    align-self: start;
-  }
-
-  .world__board {
-    align-self: stretch;
-  }
-}
+/* Telas maiores: conversa e objetivo por cima do mapa (quest-overlay.css). */
 
 .quest-hud__buttons {
   display: flex;

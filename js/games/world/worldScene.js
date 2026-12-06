@@ -11,7 +11,7 @@ import { findPath, neighborsOf, directionBetween, sameTile, feetPoint, tileOf, c
 import { createMapModel } from './mapModel.js';
 import { createFreeWalker } from './freeWalker.js';
 import { createMapView, ATLAS_KEY } from './mapView.js';
-import { registerAtlasFrames, followWithCamera, fadeOutThen, trackHover } from './worldCamera.js';
+import { registerAtlasFrames, followWithCamera, slideCameraInset, fadeOutThen, trackHover } from './worldCamera.js';
 import { createQuestObjects } from './questObjects.js';
 import { isGateOpen } from './gates.js';
 
@@ -34,6 +34,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
   let scene = null;
   let model = null;
   let walker = null;
+  let bottomInset = 0; // parte de baixo da cena coberta pela caixa de conversa
   let view = null;
   let near = null;
   let focus = null;   // lugar escolhido (toque, botão ou Enter): vale como "perto" enquanto Noa está parado
@@ -133,7 +134,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
         });
         lastTile = tileOf(feetPoint(walker.position));
 
-        followWithCamera(this, { model, background: map().background, target: walker.sprite, reduced: isReduced() });
+        followWithCamera(this, { model, background: map().background, target: walker.sprite, reduced: isReduced(), inset: bottomInset });
         trackHover(this, model, (spot) => { hovered = spot; });
         this.input.on('pointerdown', handleTap);
         onMapChange(map());
@@ -197,6 +198,8 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
     refreshMarkers() { view?.refreshMarkers(); },
     /** Ganhou estrela neste lugar: a estrela sobe do marcador (mapView.celebrate). */
     celebrate(id) { view?.celebrate(id); },
+    /** A caixa de conversa cobre `inset` pixels do jogo embaixo: a câmera sobe (worldCamera.js). */
+    setBottomInset(inset) { bottomInset = inset; if (scene && model) slideCameraInset(scene, model, inset, isReduced()); },
     pause() { walker?.hold(0, 0); scene?.scene.pause(); },
     resume() { scene?.scene.resume(); },
     /** Onde Noa está (para salvar e voltar depois). */

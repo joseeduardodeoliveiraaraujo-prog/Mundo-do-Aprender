@@ -1,0 +1,156 @@
+/* ==========================================================================
+   quest-overlay.css — a conversa e o objetivo das missões por cima do mapa,
+   como a caixa de fala de um jogo. Carregado depois de quest.css.
+
+   A caixa de conversa é uma faixa baixa presa embaixo do mapa: rosto, fala e
+   respostas lado a lado. A câmera sobe o quanto a caixa cobre
+   (js/games/world/dialogInset.js), então o Noa e quem fala com ele continuam
+   à vista. Quem decide é a largura do mapa (.world__screen), medida no tamanho
+   de texto escolhido: mapa estreito (celular, ou texto muito grande numa tela
+   média) deixa a caixa embaixo do mapa, como em quest.css.
+   ========================================================================== */
+
+.world__screen {
+  container: world-screen / inline-size;
+}
+
+/* Objetivo e mesa: por cima do mapa em telas a partir de 48rem. */
+@media (min-width: 48rem) {
+  .world__screen > .game-stage {
+    grid-area: 1 / 1;
+  }
+
+  .quest-hud,
+  .world__board {
+    grid-area: 1 / 1;
+    z-index: 1;
+    margin: var(--space-3);
+    max-height: calc(100% - 2 * var(--space-3));
+    overflow: auto;
+  }
+
+  .quest-hud {
+    align-self: start;
+  }
+
+  .world__board {
+    align-self: stretch;
+  }
+}
+
+/* Mapa com 36rem ou mais: a caixa de conversa vai para dentro dele. */
+@container world-screen (min-width: 36rem) {
+  .quest-dialog {
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: end;
+    gap: var(--space-1) var(--space-3);
+    margin: var(--space-3);
+    max-height: 70%;
+    padding: var(--space-1) var(--space-2);
+    overflow: auto;
+  }
+
+  /* Fala à esquerda; a figura da fala (quando há) fica ao lado, sem aumentar a altura. */
+  .quest-dialog__body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-3);
+    align-items: start;
+  }
+
+  .quest-dialog__body > * {
+    grid-column: 1;
+  }
+
+  .quest-dialog__body > .quest-dialog__picture {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+  }
+
+  .quest-dialog__picture[src$=".png"] {
+    width: 84px;
+    height: 84px;
+  }
+
+  .quest-dialog__picture[src*="images/cards/"] {
+    width: 96px;
+    height: auto;
+  }
+
+  /* Respostas: desenho pequeno à esquerda e o nome ao lado (cartões em 1×). */
+  .quest-option {
+    flex-direction: row;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: 0 var(--space-1);
+    text-align: left;
+  }
+
+  .quest-option__image,
+  .quest-option__image[src$=".png"] {
+    width: 42px;
+    height: 42px;
+  }
+
+  .quest-option__image[src*="images/cards/"] {
+    width: 48px;
+    height: auto;
+  }
+}
+
+/* Mapa com 46rem ou mais: a caixa vira uma grade só. Rosto à esquerda, nome e fala ao
+   lado, "Parar o desafio" no canto de cima e as respostas na largura toda, embaixo.
+   A figura da fala fica embaixo do rosto. */
+@container world-screen (min-width: 46rem) {
+  .quest-dialog {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .quest-dialog__body {
+    display: contents;
+  }
+
+  .quest-dialog__face {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .quest-dialog__body > .quest-dialog__name,
+  .quest-dialog__body > .quest-dialog__text {
+    grid-column: 2;
+  }
+
+  .quest-dialog__stop {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .quest-dialog__body > .quest-dialog__picture {
+    grid-column: 1;
+    grid-row: 3 / span 3;
+    align-self: start;
+    justify-self: center;
+  }
+
+  .quest-dialog__body > .quest-dialog__strip,
+  .quest-dialog__body > .quest-dialog__options,
+  .quest-dialog__body > .quest-dialog__actions {
+    grid-column: 2 / -1;
+  }
+}
+
+/* Mapa grande: cabe o cartão em 2×. */
+@container world-screen (min-width: 50rem) {
+  .quest-option__image,
+  .quest-option__image[src$=".png"] {
+    width: 56px;
+    height: 56px;
+  }
+
+  .quest-option__image[src*="images/cards/"] {
+    width: 96px;
+    height: auto;
+  }
+}

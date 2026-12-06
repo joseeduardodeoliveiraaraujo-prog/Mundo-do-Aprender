@@ -58,19 +58,6 @@ h2[tabindex="-1"]:focus {
   font-size: 143.75%; /* 23px */
 }
 
-/* Texto grande: a conversa das missões sai de cima do mapa e fica logo embaixo dele
-   (como no celular), crescendo com o texto, sem rolagem dentro da caixa. */
-@media (min-width: 48rem) {
-  :root[data-font-size="large"] .quest-dialog,
-  :root[data-font-size="xlarge"] .quest-dialog {
-    grid-area: auto;
-    align-self: auto;
-    margin: 0;
-    max-height: none;
-    overflow: visible;
-  }
-}
-
 /* Texto grande no celular: os botões do topo do jogo ficam em duas colunas (ou uma),
    para "Sons: desligados" caber dentro do botão. */
 @media (max-width: 35.99rem) {

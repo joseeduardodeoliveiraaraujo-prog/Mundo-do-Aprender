@@ -18,20 +18,60 @@ export function registerAtlasFrames(scene) {
   });
 }
 
+/** Parte de baixo do mapa que a caixa de conversa pode cobrir, no máximo (o resto fica à vista). */
+const MAX_INSET = 0.6;
+
 /**
- * Câmera seguindo o Noa. Mapa menor que a visão (casa, escola): fica no meio,
- * com a cor de fundo em volta.
+ * A caixa de conversa cobre `inset` pixels (do jogo) da parte de baixo da cena: a câmera
+ * centra o Noa no espaço que sobra em cima e pode passar da borda de baixo do mapa.
  */
-export function followWithCamera(scene, { model, background, target, reduced }) {
+export function setCameraInset(scene, model, inset) {
   const camera = scene.cameras.main;
-  if (background) camera.setBackgroundColor(background);
+  const covered = Math.min(Math.max(0, inset), Math.floor(camera.height * MAX_INSET));
   const mapWidth = model.cols * TILE_SIZE;
   const mapHeight = model.rows * TILE_SIZE;
   camera.setBounds(
     Math.min(0, Math.floor((mapWidth - camera.width) / 2)), Math.min(0, Math.floor((mapHeight - camera.height) / 2)),
-    Math.max(mapWidth, camera.width), Math.max(mapHeight, camera.height),
-  ).setRoundPixels(true);
+    Math.max(mapWidth, camera.width), Math.max(mapHeight, camera.height) + covered,
+  );
+  camera.setFollowOffset(0, -Math.round(covered / 2));
+}
+
+/** Tempo para a câmera subir ou descer quando a caixa de conversa abre, muda ou fecha. */
+const INSET_MS = 500;
+const insets = new WeakMap(); // cena → { value, tween }
+
+/**
+ * Leva a câmera até o novo `inset` devagar, uma vez (sem balanço). Com "Reduzir animações",
+ * a câmera vai direto.
+ */
+export function slideCameraInset(scene, model, inset, reduced) {
+  const state = insets.get(scene) ?? { value: 0, tween: null };
+  insets.set(scene, state);
+  state.tween?.stop();
+  state.tween = null;
+  if (reduced) {
+    state.value = inset;
+    setCameraInset(scene, model, inset);
+    return;
+  }
+  state.tween = scene.tweens.add({
+    targets: state, value: inset, duration: INSET_MS, ease: 'Sine.easeInOut',
+    onUpdate: () => setCameraInset(scene, model, state.value),
+  });
+}
+
+/**
+ * Câmera seguindo o Noa. Mapa menor que a visão (casa, escola): fica no meio,
+ * com a cor de fundo em volta.
+ */
+export function followWithCamera(scene, { model, background, target, reduced, inset = 0 }) {
+  const camera = scene.cameras.main;
+  if (background) camera.setBackgroundColor(background);
+  camera.setRoundPixels(true);
   camera.startFollow(target, true, reduced ? 1 : 0.2, reduced ? 1 : 0.2);
+  insets.set(scene, { value: inset, tween: null }); // mapa novo: já começa no lugar certo
+  setCameraInset(scene, model, inset);
   if (!reduced) camera.fadeIn(FADE_MS);
 }
 

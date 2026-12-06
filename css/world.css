@@ -7,7 +7,7 @@
 /* A tela do jogo usa mais largura que as outras telas do app. */
 .app-main:has(.world) {
   max-width: 120rem;
-  padding-top: var(--space-3);
+  padding-block: var(--space-3);
 }
 
 .world {
@@ -248,8 +248,9 @@
     align-items: start;
   }
 
+  /* Sobra altura para a frase de ajuda embaixo do mapa: o jogo cabe na janela, sem rolar. */
   .world__screen {
-    width: min(100%, calc((100vh - 10rem) * 1.5));
+    width: min(100%, calc((100vh - 12.5rem) * 1.5));
   }
 }
 

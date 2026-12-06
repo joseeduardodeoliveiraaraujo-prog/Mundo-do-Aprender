@@ -30,6 +30,7 @@ import { openChallenge, challengeProgress, nextActivity } from './world/challeng
 import { bindWorldKeys } from './world/keyboard.js';
 import { loadWorldState, saveWorldState } from './world/worldState.js';
 import { createDialogBox } from './world/quest/dialogBox.js';
+import { watchDialogInset } from './world/dialogInset.js';
 import { createQuestHud } from './world/quest/questHud.js';
 import { createQuestRunner } from './world/quest/questRunner.js';
 import { buildQuest } from './world/quest/adapters/index.js';
@@ -206,6 +207,9 @@ export function render(view) {
     },
     isActive: () => !dialog.isOpen && board.hidden && !closeup.isOpen,
   });
+  const unwatchInset = watchDialogInset({
+    stage: stage.element, dialog: dialog.element, gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),
+  });
   const save = () => saveWorldState(world.getState());
   window.addEventListener('pagehide', save);
 
@@ -233,6 +237,7 @@ export function render(view) {
     save();
     window.removeEventListener('pagehide', save);
     unbindKeys();
+    unwatchInset();
     soundToggle.destroy();
     stage.destroy();
   };

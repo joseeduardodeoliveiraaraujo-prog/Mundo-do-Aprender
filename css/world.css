@@ -45,8 +45,24 @@
   font-size: var(--text-sm);
 }
 
-/* Celular: os três botões lado a lado, ícone em cima e nome embaixo (o mapa sobe). */
+/* Celular: o topo fica baixo para o mapa aparecer logo. O lugar e as estrelas dividem
+   uma linha; os três botões ficam lado a lado, ícone em cima e nome embaixo. */
 @media (max-width: 35.99rem) {
+  .app-main:has(.world) {
+    padding-top: var(--space-2);
+  }
+
+  .world,
+  .world__top {
+    gap: var(--space-2);
+  }
+
+  .world__status {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
+  }
+
   .world__hud {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -56,8 +72,7 @@
   .world__hud .button {
     flex-direction: column;
     gap: 0;
-    padding: var(--space-1);
-    border-radius: var(--radius-lg);
+    padding: 0 var(--space-1);
     line-height: 1.2;
     text-align: center;
     white-space: normal;
@@ -115,6 +130,19 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+}
+
+/* Celular: nome do lugar e selo menores, para ficarem na mesma linha. */
+@media (max-width: 35.99rem) {
+  .world__place {
+    font-size: var(--text-lg);
+  }
+
+  .world__star-chip {
+    min-height: 2.25rem;
+    padding-inline: var(--space-2);
+    font-size: var(--text-sm);
+  }
 }
 
 /* Fala do Noa: painel em pixel art, como a caixa de fala das missões; balão de cantos retos. */

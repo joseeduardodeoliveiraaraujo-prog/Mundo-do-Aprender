@@ -71,6 +71,15 @@ h2[tabindex="-1"]:focus {
   }
 }
 
+/* Texto grande no celular: os botões do topo do jogo ficam em duas colunas (ou uma),
+   para "Sons: desligados" caber dentro do botão. */
+@media (max-width: 35.99rem) {
+  :root[data-font-size="large"] .world__hud,
+  :root[data-font-size="xlarge"] .world__hud {
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+}
+
 /* Texto grande no tablet em pé: o menu da tela inicial vai para baixo da imagem,
    para os nomes dos botões caberem numa linha. */
 @media (min-width: 48rem) and (max-width: 63.99rem) {

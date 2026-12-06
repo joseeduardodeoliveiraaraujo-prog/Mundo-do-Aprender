@@ -247,8 +247,25 @@ input {
   color: var(--color-primary);
 }
 
+/* Telas muito estreitas (320 px): marca um pouco menor, para o cabeçalho ficar numa linha. */
+@media (max-width: 22rem) {
+  .app-brand__logo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .app-brand__main {
+    font-size: 1.2rem;
+  }
+}
+
 /* Telas estreitas: botões do cabeçalho só com ícone (o texto continua para leitores de tela). */
 @media (max-width: 40rem) {
+  /* Menos espaço entre o nome e os botões: cabem numa linha só até em 320 px. */
+  .app-header__inner {
+    gap: var(--space-2);
+  }
+
   .app-header__actions .button {
     padding-inline: var(--space-2);
   }

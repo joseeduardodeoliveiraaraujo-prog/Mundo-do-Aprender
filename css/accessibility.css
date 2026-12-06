@@ -71,6 +71,20 @@ h2[tabindex="-1"]:focus {
   }
 }
 
+/* Texto grande no tablet em pé: o menu da tela inicial vai para baixo da imagem,
+   para os nomes dos botões caberem numa linha. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  :root[data-font-size="large"] .title-screen,
+  :root[data-font-size="xlarge"] .title-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-font-size="large"] .title-screen__panel,
+  :root[data-font-size="xlarge"] .title-screen__panel {
+    width: min(100%, 24rem);
+  }
+}
+
 /* ---------- Alto contraste ---------- */
 :root[data-contrast="high"] {
   --color-bg: #ffffff;

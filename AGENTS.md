@@ -133,7 +133,7 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 - Sem gradientes, sem sombras pesadas, sem animações decorativas.
 - Ilustrações em `assets/images/modules/` (SVG, estilo chapado, poucas cores da paleta, sem contorno grosso).
 - **Pixel art do jogo:** siga `assets/images/world/PALETTE.md` (tamanho do pixel por cena, contorno `#6b4b5b`, luz de cima/esquerda, 3 tons por material, sombras translúcidas). Desenhe pelos geradores de `tools/` (ver `tools/README.md`).
-- **Media queries:** `1rem` = 16px (padrão do navegador), não 18px. Pontos de quebra atuais: 36rem (576px), 40rem (640px), 48rem (768px), 72rem (1152px).
+- **Media queries:** `1rem` = 16px (padrão do navegador), não 18px. Pontos de quebra atuais: 36rem (576px), 40rem (640px), 48rem (768px), 64rem (1024px, tela inicial), 72rem (1152px), 80rem e 96rem (1280px e 1536px, só a imagem da tela inicial).
 - **Cartão clicável:** a área de toque usa `.card__action::after`. Nunca aplique `transform`, `translate`, `filter` ou `position` em `.card__action` ou nos estados dele (`:hover`, `:active`) — isso encolhe a área clicável. Para "pressionado", use `box-shadow`; para hover, mude a cor.
 - Telas devem funcionar de 320px a 1920px sem rolagem horizontal, inclusive com texto "Muito grande".
 - **Arrastar e soltar:** use Pointer Events (o drag-and-drop nativo do HTML não funciona com toque). Sempre ofereça uma alternativa por botões. Ouça `pointermove/pointerup` na janela (mover o elemento no DOM solta a captura do ponteiro) e desligue `overflow-anchor` durante o arrasto (senão a página "pula" em telas roladas). No toque, arraste por uma alça com `touch-action: none`, para o resto do cartão continuar rolando a página.

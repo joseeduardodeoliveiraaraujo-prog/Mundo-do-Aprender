@@ -2,17 +2,27 @@
 
 .title-screen {
   display: grid;
+  justify-items: center;
   gap: var(--space-4);
-  width: min(100%, 60rem);
   margin-inline: auto;
 }
 
+/* Nome do jogo e frase de abertura, no alto, por cima da imagem e do menu. */
+.title-screen__header {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+/* Cena de 192×96 px: sempre em tamanhos inteiros (de 2× a 5×), para os pixels ficarem
+   iguais. A moldura de madeira (frame-wood.png, 2×, a mesma do mapa) soma 16 px. */
 .title-screen__image {
   display: block;
   box-sizing: border-box;
-  width: 100%;
+  width: 400px;
+  max-width: 100%;
   height: auto;
-  /* Moldura de madeira em pixel art, a mesma do mapa (frame-wood.png, 2×). */
   border: 8px solid transparent;
   border-image: url("../assets/images/world/ui/frame-wood.png") 4 / 8px stretch;
   image-rendering: pixelated;
@@ -22,6 +32,8 @@
   display: grid;
   gap: var(--space-3);
   justify-items: center;
+  box-sizing: border-box;
+  width: min(100%, 24rem);
   padding: var(--space-3);
   /* Painel em pixel art, como a caixa de fala do jogo (frame-panel.png, 2×). */
   border: 8px solid transparent;
@@ -31,17 +43,15 @@
 }
 
 .title-screen__heading {
-  display: flex;
-  justify-content: center;
-  width: 100%;
   margin: 0;
   line-height: 0;
 }
 
-/* Título em pixel art: até 3× o tamanho real (140 px), sem borrar. */
+/* Título em pixel art de 140 px: 2× no celular, 3× em telas maiores, 4× nas grandes. */
 .title-screen__logo {
   display: block;
-  width: min(100%, 420px);
+  width: 280px;
+  max-width: 100%;
   height: auto;
   image-rendering: pixelated;
 }
@@ -83,7 +93,7 @@
   max-width: 30rem;
   padding: var(--space-3);
   border: 2px solid var(--color-routine-strong);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background-color: var(--color-routine-soft);
 }
 
@@ -99,10 +109,90 @@
   gap: var(--space-2);
 }
 
-/* Telas largas: imagem à esquerda, menu à direita. */
+@media (min-width: 36rem) {
+  .title-screen__logo {
+    width: 420px;
+  }
+}
+
+/* Telas largas: imagem à esquerda, menu à direita, tudo no meio da tela. */
 @media (min-width: 48rem) {
   .title-screen {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: auto minmax(0, 24rem);
+    justify-content: center;
+    align-content: center;
     align-items: center;
+    min-height: calc(100vh - 14rem);
+  }
+
+  .title-screen__header {
+    grid-column: 1 / -1;
+  }
+
+  .title-screen__panel {
+    width: 100%;
+  }
+
+  /* A imagem não encolhe (ficaria com pixels desiguais): quem cede espaço é o menu. */
+  .title-screen__image {
+    max-width: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .title-screen__image {
+    width: 592px;
+  }
+}
+
+/* Telas grandes: a tela inicial usa a largura toda (sem o limite de 72rem do app)
+   e a imagem cresce para 4× e 5×, só quando também há altura para ela. */
+.app-main:has(.title-screen) {
+  max-width: none;
+}
+
+@media (min-width: 80rem) and (min-height: 45rem) {
+  .title-screen__image {
+    width: 784px;
+  }
+}
+
+@media (min-width: 96rem) and (min-height: 54rem) {
+  .title-screen__image {
+    width: 976px;
+  }
+
+  .title-screen__logo {
+    width: 560px;
+  }
+
+  /* O menu cresce junto com a imagem: painel mais largo, botões mais altos, letra maior. */
+  .title-screen {
+    grid-template-columns: auto minmax(0, 30rem);
+    gap: var(--space-5);
+  }
+
+  .title-screen__panel {
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .title-screen__menu,
+  .title-screen__continue {
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .title-screen__button {
+    min-height: 4.5rem;
+    font-size: var(--text-xl);
+  }
+
+  .title-screen__subtitle {
+    font-size: var(--text-lg);
+  }
+
+  .title-screen__info {
+    font-size: var(--text-base);
   }
 }

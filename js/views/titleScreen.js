@@ -88,11 +88,7 @@ export function render(view) {
   connectDialogs(menu);
 
   view.append(el('section', { className: 'title-screen' }, [
-    el('img', {
-      className: 'title-screen__image',
-      attrs: { src: 'assets/images/world/title.png', alt: texts.imageAlt, width: 192, height: 96 },
-    }),
-    el('div', { className: 'title-screen__panel' }, [
+    el('header', { className: 'title-screen__header' }, [
       // Título em pixel art (tools/art/draw_title.py); o texto vai no alt, para o leitor de tela.
       el('h1', { className: 'title-screen__heading', dataset: { pageTitle: texts.heading } }, [
         el('img', {
@@ -101,8 +97,11 @@ export function render(view) {
         }),
       ]),
       el('p', { className: 'title-screen__subtitle', text: texts.subtitle }),
-      menu,
-      confirm,
     ]),
+    el('img', {
+      className: 'title-screen__image',
+      attrs: { src: 'assets/images/world/title.png', alt: texts.imageAlt, width: 192, height: 96 },
+    }),
+    el('div', { className: 'title-screen__panel' }, [menu, confirm]),
   ]));
 }

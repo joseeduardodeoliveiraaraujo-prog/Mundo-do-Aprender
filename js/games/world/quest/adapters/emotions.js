@@ -1,6 +1,7 @@
 /**
  * Mundo das Emoções → missões no mapa.
- *   recognize      conversa: que emoção o rosto mostra?
+ *   recognize      a pessoa mostra a foto de alguém; depois, que emoção o rosto mostra?
+ *                  (respostas com rosto em traço: o desenho da foto não se repete nos cartões)
  *   express        conversa: o que você poderia fazer ou dizer? (todas valem)
  *   investigate    procurar pistas (lupas) no mapa; depois, como a pessoa se sente?
  *   matchEmotions  conversa com cada amigo: como ele se sente?
@@ -15,16 +16,24 @@ const { emotions, expressions, messages } = emotionsData;
 const emotionCard = (id) => ({ label: emotions[id].name, image: emotions[id].face });
 
 export const emotionsAdapters = {
-  recognize: (activity, { speaker }) => [{
-    kind: 'choose', speaker, text: activity.instruction, image: activity.image,
-    options: activity.options.map((id) => ({
-      ...emotionCard(id),
-      ok: id === activity.answer,
-      reply: id === activity.answer
-        ? `${fillTemplate(messages.recognize.success, { emotion: emotions[id].name.toLowerCase() })} ${messages.notes.faces}`
-        : activity.hint,
-    })),
-  }],
+  recognize: (activity, { speaker, texts }) => {
+    const image = { ...activity.image, frame: 'photo' };
+    return [
+      { kind: 'say', speaker, text: fillTemplate(texts.photoIntro, activity.character), image },
+      {
+        kind: 'choose', speaker, text: activity.instruction, image,
+        options: activity.options.map((id) => ({
+          label: emotions[id].name,
+          icon: emotions[id].icon,
+          ok: id === activity.answer,
+          reply: id === activity.answer
+            ? `${fillTemplate(messages.recognize.success, { emotion: emotions[id].name.toLowerCase() })} ${messages.notes.faces}`
+            : activity.hint,
+          replyImage: image,
+        })),
+      },
+    ];
+  },
 
   express: (activity, { speaker }) => [{
     kind: 'choose', speaker, text: activity.instruction, image: activity.image,

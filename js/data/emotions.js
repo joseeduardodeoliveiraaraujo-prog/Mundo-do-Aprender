@@ -10,13 +10,15 @@
  * - Nada exige contato visual ou expressão facial da criança.
  *
  * Tipos de atividade (a lógica está em js/games/emotions.js e js/games/emotions/):
- *   recognize    options: ids de emoção; answer: id esperado; hint: pista visual
+ *   recognize    character: { name } (de quem é o rosto); options: ids de emoção;
+ *                answer: id esperado; hint: pista visual
  *   investigate  liga a lupa, toca nos elementos da cena para achar pistas e,
  *                no desafio final, coloca um rosto no balão do personagem e
  *                mostra qual pista ajudou
  *                character: { name, clue }; clues: [{ label, area, focus?, text, hint }]
  *                question; options: [{ emotion, fit: 'likely'|'possible'|'unlikely', message }]
- *   express      options: ids de `expressions` (todas válidas)
+ *   express      quem pergunta conta o que está acontecendo com ele, em primeira pessoa
+ *                (no mapa, o colega Téo, na escola); options: ids de `expressions` (todas válidas)
  *   matchEmotions, arrangeScene  missões com peças: ver ./emotions/missions.js
  *
  * Textos com {chave} são preenchidos pela lógica do jogo.
@@ -28,14 +30,14 @@ import { matchFeelingsMission, calmCornerMission } from './emotions/missions.js'
 const FACES = 'assets/images/emotions/faces';
 const SCENES = 'assets/images/emotions/scenes';
 
-/** As seis emoções trabalhadas no módulo. */
+/** As seis emoções trabalhadas no módulo. `icon`: rosto simples em traço (components/icons.js). */
 const emotions = Object.freeze({
-  happiness: { name: 'Felicidade', face: `${FACES}/happiness.png` },
-  sadness: { name: 'Tristeza', face: `${FACES}/sadness.png` },
-  anger: { name: 'Raiva', face: `${FACES}/anger.png` },
-  fear: { name: 'Medo', face: `${FACES}/fear.png` },
-  surprise: { name: 'Surpresa', face: `${FACES}/surprise.png` },
-  calm: { name: 'Calma', face: `${FACES}/calm.png` },
+  happiness: { name: 'Felicidade', face: `${FACES}/happiness.png`, icon: 'faceHappy' },
+  sadness: { name: 'Tristeza', face: `${FACES}/sadness.png`, icon: 'faceSad' },
+  anger: { name: 'Raiva', face: `${FACES}/anger.png`, icon: 'faceAngry' },
+  fear: { name: 'Medo', face: `${FACES}/fear.png`, icon: 'faceAfraid' },
+  surprise: { name: 'Surpresa', face: `${FACES}/surprise.png`, icon: 'faceSurprised' },
+  calm: { name: 'Calma', face: `${FACES}/calm.png`, icon: 'faceCalm' },
 });
 
 /** Formas de comunicar o que sente (parte 3). Todas são válidas. */
@@ -43,12 +45,12 @@ const expressions = Object.freeze({
   talk: {
     label: 'Quero conversar',
     icon: 'chat',
-    feedback: 'Conversar com alguém de confiança pode ajudar a entender o que você sente.',
+    feedback: 'Conversar com alguém de confiança pode ajudar a entender o que a gente sente.',
   },
   help: {
     label: 'Preciso de ajuda',
     icon: 'hand',
-    feedback: 'Pedir ajuda é uma forma importante de cuidar de você.',
+    feedback: 'Pedir ajuda é uma forma importante de se cuidar.',
   },
   quiet: {
     label: 'Quero ficar um pouco em silêncio',
@@ -79,7 +81,12 @@ const parts = Object.freeze([
   {
     id: 'express',
     title: 'Como posso me expressar?',
-    description: 'Arrume um cantinho da calma e escolha formas de mostrar o que você sente.',
+    description: 'Escolha formas de mostrar o que você sente na escola.',
+  },
+  {
+    id: 'calm',
+    title: 'O cantinho da calma',
+    description: 'Arrume um cantinho com objetos que ajudam a ficar calmo.',
   },
 ]);
 
@@ -90,7 +97,8 @@ const activities = Object.freeze([
     type: 'recognize',
     part: 'recognize',
     title: 'O rosto de Malu',
-    instruction: 'Olhe o rosto de Malu. Que emoção ele pode estar mostrando?',
+    character: { name: 'Malu' },
+    instruction: 'Olhe o rosto de Malu. Que emoção o rosto pode estar mostrando?',
     image: {
       src: `${FACES}/happiness.png`,
       alt: 'Rosto de Malu. Os olhos estão fechados, sorrindo. A boca está aberta num sorriso largo, curvada para cima. As bochechas estão rosadas.',
@@ -104,7 +112,8 @@ const activities = Object.freeze([
     type: 'recognize',
     part: 'recognize',
     title: 'O rosto de Leo',
-    instruction: 'Olhe o rosto de Leo. Que emoção ele pode estar mostrando?',
+    character: { name: 'Leo' },
+    instruction: 'Olhe o rosto de Leo. Que emoção o rosto pode estar mostrando?',
     image: {
       src: `${FACES}/sadness.png`,
       alt: 'Rosto de Leo. A boca está curvada para baixo, as sobrancelhas estão levantadas no meio e há uma lágrima perto do olho.',
@@ -276,14 +285,13 @@ const activities = Object.freeze([
 
   matchFeelingsMission,
 
-  // ---------- Parte 3: Como posso me expressar? ----------
-  calmCornerMission,
+  // ---------- Parte 3: Como posso me expressar? (na escola, com o Téo) ----------
   {
     id: 'emotions-express-sad-school',
     type: 'express',
     part: 'express',
     title: 'Tristeza na escola',
-    instruction: 'Imagine que você está triste na escola. O que você poderia fazer ou dizer?',
+    instruction: 'Hoje eu estou triste na escola. O que eu poderia fazer ou dizer?',
     image: {
       src: `${SCENES}/sad-school.svg`,
       alt: 'Uma criança sentada na carteira, em frente ao quadro da sala de aula. Ao lado, uma pequena nuvem de chuva.',
@@ -295,7 +303,7 @@ const activities = Object.freeze([
     type: 'express',
     part: 'express',
     title: 'Muito barulho',
-    instruction: 'Imagine que a sala está muito barulhenta e isso está incomodando você. O que você poderia fazer ou dizer?',
+    instruction: 'A sala está muito barulhenta e isso está me incomodando. O que eu poderia fazer ou dizer?',
     image: {
       src: `${SCENES}/noisy-room.svg`,
       alt: 'Uma criança cobre as orelhas com as mãos. Em volta dela, muitas ondas de som. Ao fundo, outras crianças.',
@@ -307,13 +315,16 @@ const activities = Object.freeze([
     type: 'express',
     part: 'express',
     title: 'Uma atividade nova',
-    instruction: 'Imagine que você vai fazer uma atividade nova e está com medo. O que você poderia fazer ou dizer?',
+    instruction: 'Eu vou fazer uma atividade nova e estou com medo. O que eu poderia fazer ou dizer?',
     image: {
       src: `${SCENES}/new-activity.svg`,
       alt: 'Uma criança em pé ao lado de uma mesa. Na mesa, uma caixa com um ponto de interrogação.',
     },
     options: EXPRESSION_OPTIONS,
   },
+
+  // ---------- Parte 4: O cantinho da calma (no banco da praça) ----------
+  calmCornerMission,
 ]);
 
 
@@ -413,7 +424,7 @@ const messages = Object.freeze({
 
 export const emotionsData = Object.freeze({
   moduleId: 'emotions',
-  version: 6,
+  version: 8,
   emotions,
   expressions,
   parts,

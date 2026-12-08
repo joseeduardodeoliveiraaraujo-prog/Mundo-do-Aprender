@@ -15230,6 +15230,3281 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "c4aTlX",
+          "x": 0,
+          "y": 16060,
+          "name": "10 · Painel de objetivo",
+          "clip": true,
+          "width": 1400,
+          "fill": "$board",
+          "layout": "vertical",
+          "gap": 40,
+          "padding": 56,
+          "children": [
+            {
+              "type": "frame",
+              "id": "knP8w",
+              "name": "Header",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Vt9hU",
+                  "name": "Eyebrow",
+                  "fill": "$wood-dark",
+                  "content": "10 · PAINEL DE OBJETIVO (PEGAR E LEVAR, PROCURAR)",
+                  "fontFamily": "$font",
+                  "fontSize": 14,
+                  "fontWeight": "800",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "text",
+                  "id": "G4QLO",
+                  "name": "Title",
+                  "fill": "$text",
+                  "content": "Cada item aparece uma vez só",
+                  "fontFamily": "$font",
+                  "fontSize": 36,
+                  "fontWeight": "800"
+                },
+                {
+                  "type": "text",
+                  "id": "njB4q",
+                  "name": "Lead",
+                  "fill": "$text-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Hoje a lista do que falta e os botões de pegar repetem os mesmos nomes. Na proposta, o cartão do item mostra o desenho, o nome e o estado dele, e é o próprio botão.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "All36",
+              "name": "Hoje",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y6aGeN",
+                  "name": "Block Label",
+                  "fill": "$wood-dark",
+                  "content": "COMO ESTÁ HOJE",
+                  "fontFamily": "$font",
+                  "fontSize": 14,
+                  "fontWeight": "800",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "KyBCb",
+                  "name": "Hoje Row",
+                  "width": "fill_container",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DTQ2i",
+                      "name": "Painel atual",
+                      "width": 860,
+                      "fill": "$panel",
+                      "stroke": "$outline",
+                      "strokeWidth": 4,
+                      "gap": 16,
+                      "padding": [
+                        16,
+                        20
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QeZyw",
+                          "name": "Corpo atual",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "q28W3",
+                              "name": "Objetivo atual",
+                              "fill": "$text",
+                              "content": "Leve até o banco o que ajuda a ficar calmo",
+                              "fontFamily": "$font",
+                              "fontSize": 18,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cWDmo",
+                              "name": "Lista atual",
+                              "gap": 16,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Y7G1zV",
+                                  "name": "Item atual · Almofada",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "v9YJN",
+                                      "name": "Marca",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "#ffffff",
+                                      "cornerRadius": 10,
+                                      "stroke": "$primary",
+                                      "strokeWidth": 2,
+                                      "justifyContent": "center",
+                                      "alignItems": "center"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "KU2Fq",
+                                      "name": "Nome atual",
+                                      "fill": "$text",
+                                      "content": "Almofada",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "t3ROH7",
+                                  "name": "Item atual · Fones",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "GDigJ",
+                                      "name": "Marca",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$primary",
+                                      "cornerRadius": 10,
+                                      "stroke": "$primary",
+                                      "strokeWidth": 2,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "QcxL8",
+                                          "name": "Check",
+                                          "width": 14,
+                                          "height": 14,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "#ffffff"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "NmiL6",
+                                      "name": "Nome atual",
+                                      "fill": "$text",
+                                      "content": "Fones",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "P0pRG",
+                                  "name": "Item atual · Livro",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "o6FqMO",
+                                      "name": "Marca",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "#ffffff",
+                                      "cornerRadius": 10,
+                                      "stroke": "$primary",
+                                      "strokeWidth": 2,
+                                      "justifyContent": "center",
+                                      "alignItems": "center"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "T10iJc",
+                                      "name": "Nome atual",
+                                      "fill": "$text",
+                                      "content": "Livro",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "RHeQN",
+                                  "name": "Item atual · Bolinha de apertar",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "JYUrB",
+                                      "name": "Marca",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "#ffffff",
+                                      "cornerRadius": 10,
+                                      "stroke": "$primary",
+                                      "strokeWidth": 2,
+                                      "justifyContent": "center",
+                                      "alignItems": "center"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "yjeyp",
+                                      "name": "Nome atual",
+                                      "fill": "$text",
+                                      "content": "Bolinha de apertar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "MAlgM",
+                              "name": "Estado atual",
+                              "fill": "$text-muted",
+                              "content": "Mãos livres: toque em um item no chão para pegar.",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "JWPKE",
+                              "name": "Botões atuais",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "dTxea",
+                                  "name": "Botão atual · Almofada",
+                                  "fill": "#ffffff",
+                                  "stroke": "$outline",
+                                  "strokeWidth": 4,
+                                  "effect": {
+                                    "type": "shadow",
+                                    "shadowType": "outer",
+                                    "color": "$panel-shade",
+                                    "offset": {
+                                      "x": 0,
+                                      "y": 4
+                                    }
+                                  },
+                                  "padding": [
+                                    10,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "d6U1Jl",
+                                      "name": "Rótulo atual",
+                                      "fill": "$primary",
+                                      "content": "Pegar: Almofada",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "MMy7f",
+                                  "name": "Botão atual · Tambor",
+                                  "fill": "#ffffff",
+                                  "stroke": "$outline",
+                                  "strokeWidth": 4,
+                                  "effect": {
+                                    "type": "shadow",
+                                    "shadowType": "outer",
+                                    "color": "$panel-shade",
+                                    "offset": {
+                                      "x": 0,
+                                      "y": 4
+                                    }
+                                  },
+                                  "padding": [
+                                    10,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ukbuL",
+                                      "name": "Rótulo atual",
+                                      "fill": "$primary",
+                                      "content": "Pegar: Tambor",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "i3lc7n",
+                                  "name": "Botão atual · Livro",
+                                  "fill": "#ffffff",
+                                  "stroke": "$outline",
+                                  "strokeWidth": 4,
+                                  "effect": {
+                                    "type": "shadow",
+                                    "shadowType": "outer",
+                                    "color": "$panel-shade",
+                                    "offset": {
+                                      "x": 0,
+                                      "y": 4
+                                    }
+                                  },
+                                  "padding": [
+                                    10,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "xZqJ4",
+                                      "name": "Rótulo atual",
+                                      "fill": "$primary",
+                                      "content": "Pegar: Livro",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "AUQI6",
+                                  "name": "Botão atual · Bolinha de apertar",
+                                  "fill": "#ffffff",
+                                  "stroke": "$outline",
+                                  "strokeWidth": 4,
+                                  "effect": {
+                                    "type": "shadow",
+                                    "shadowType": "outer",
+                                    "color": "$panel-shade",
+                                    "offset": {
+                                      "x": 0,
+                                      "y": 4
+                                    }
+                                  },
+                                  "padding": [
+                                    10,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "X5S410",
+                                      "name": "Rótulo atual",
+                                      "fill": "$primary",
+                                      "content": "Pegar: Bolinha de apertar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 15,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qB3Q3",
+                          "name": "Stop Button",
+                          "fill": "#ffffff",
+                          "stroke": "$outline",
+                          "strokeWidth": 4,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "$panel-shade",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            }
+                          },
+                          "gap": 8,
+                          "padding": [
+                            10,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ayjTl",
+                              "name": "Pause Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "circle-pause",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "r1UiH",
+                              "name": "Stop Label",
+                              "fill": "$text",
+                              "content": "Parar o desafio",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f67Mq",
+                      "name": "Problemas",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TTxvD",
+                          "name": "Problema 1",
+                          "width": "fill_container",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "PXXH2",
+                              "name": "Número",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$outline",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Lmzei",
+                                  "name": "Número Texto",
+                                  "fill": "#ffffff",
+                                  "content": "1",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "e4zR3",
+                              "name": "Problema Texto",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Os mesmos nomes aparecem duas vezes: na lista e nos botões.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AjWSt",
+                          "name": "Problema 2",
+                          "width": "fill_container",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "fVfMW",
+                              "name": "Número",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$outline",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ReUS2",
+                                  "name": "Número Texto",
+                                  "fill": "#ffffff",
+                                  "content": "2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "VMv4T",
+                              "name": "Problema Texto",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "A lista parece uma fila de botões de escolha, mas não dá para tocar nela.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fTLjw",
+                          "name": "Problema 3",
+                          "width": "fill_container",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Nj8XU",
+                              "name": "Número",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$outline",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Mlrj4",
+                                  "name": "Número Texto",
+                                  "fill": "#ffffff",
+                                  "content": "3",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "uSufT",
+                              "name": "Problema Texto",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "O tambor não está na lista: a lista entrega qual item não serve.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mKiov",
+                          "name": "Problema 4",
+                          "width": "fill_container",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "uWiui",
+                              "name": "Número",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$outline",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZJPfT",
+                                  "name": "Número Texto",
+                                  "fill": "#ffffff",
+                                  "content": "4",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "SZq1D",
+                              "name": "Problema Texto",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "São quatro linhas de texto e nenhum desenho dos objetos.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "N4z4H",
+              "name": "Proposta",
+              "width": "fill_container",
+              "gap": 32,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JUUKb",
+                  "name": "Proposta Computador",
+                  "width": 860,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XvuXe",
+                      "name": "Block Label",
+                      "fill": "$wood-dark",
+                      "content": "PROPOSTA · 1. MÃOS LIVRES",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "800",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ld2G0",
+                      "name": "Painel novo · mãos livres",
+                      "width": 860,
+                      "fill": "$panel",
+                      "stroke": "$outline",
+                      "strokeWidth": 4,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HpNbd",
+                          "name": "Topo",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "AiNDq",
+                              "name": "Objetivo Ícone",
+                              "width": 22,
+                              "height": 22,
+                              "icon": "flag",
+                              "library": "lucide",
+                              "fill": "$wood-dark"
+                            },
+                            {
+                              "type": "text",
+                              "id": "b3yPr",
+                              "name": "Objetivo",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Leve até o banco o que ajuda a ficar calmo",
+                              "lineHeight": 1.3,
+                              "fontFamily": "$font",
+                              "fontSize": 20,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "CJbDv",
+                              "name": "Contador",
+                              "fill": "#ffffff",
+                              "stroke": "$wood",
+                              "strokeWidth": 2,
+                              "padding": [
+                                6,
+                                10
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "A7w8fe",
+                                  "name": "Contador Texto",
+                                  "fill": "$text",
+                                  "content": "Levados: 1 de 4",
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "M62K9",
+                              "name": "Stop Button",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                16
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "GcJPl",
+                                  "name": "Pause Icon",
+                                  "width": 20,
+                                  "height": 20,
+                                  "icon": "circle-pause",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "sVPIa",
+                                  "name": "Stop Label",
+                                  "fill": "$text",
+                                  "content": "Parar o desafio",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F0iEw",
+                          "name": "Itens",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "akKf2",
+                              "name": "Item · Almofada",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "AVaXt",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/cushion.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lueqw",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Almofada",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "HZrLb",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "qlAk5",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "eQc1s",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "pIcIF",
+                              "name": "Item · Fones",
+                              "width": "fill_container",
+                              "fill": "$panel-shade",
+                              "stroke": "$panel-shade",
+                              "strokeWidth": 4,
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "j3CIJ9",
+                                  "name": "Desenho",
+                                  "opacity": 0.55,
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/headphones.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "piXjl",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Fones",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "WqJhI",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "qj1Xe",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "$text-muted"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "r6Ayhm",
+                                      "name": "Estado Texto",
+                                      "fill": "$text-muted",
+                                      "content": "No banco",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kmNUG",
+                              "name": "Item · Tambor",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "EVues",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/drum.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "QChcR",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Tambor",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "x5WPZT",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "x06Y4C",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "x5ncF",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PIEcb",
+                              "name": "Item · Livro",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Ih6x3",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/book.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "l7Fpn",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Livro",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "iJVod",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "GsypB",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "kaleI",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "tRrWS",
+                              "name": "Item · Bolinha de apertar",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Bh7b8",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/squeeze-ball.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bLOmZ",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Bolinha de apertar",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "NGDPI",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "B6zfg",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "bzCnj",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m3nOKM",
+                          "name": "Agora",
+                          "width": "fill_container",
+                          "fill": "$sky",
+                          "gap": 10,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "G7yqkg",
+                              "name": "Agora Linha",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "YznPL",
+                                  "name": "Agora Etiqueta",
+                                  "fill": "$primary",
+                                  "padding": [
+                                    2,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "CzuX5",
+                                      "name": "Agora Etiqueta Texto",
+                                      "fill": "#ffffff",
+                                      "content": "AGORA",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "p91Pk",
+                                  "name": "Agora Texto",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Toque em um item para o Noa pegar.",
+                                  "lineHeight": 1.3,
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "wRnTq",
+                      "name": "Block Label",
+                      "fill": "$wood-dark",
+                      "content": "PROPOSTA · 2. COM UM ITEM NA MÃO",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "800",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J1WRC5",
+                      "name": "Painel novo · carregando",
+                      "width": 860,
+                      "fill": "$panel",
+                      "stroke": "$outline",
+                      "strokeWidth": 4,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "DwVVo",
+                          "name": "Topo",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "z4LmwF",
+                              "name": "Objetivo Ícone",
+                              "width": 22,
+                              "height": 22,
+                              "icon": "flag",
+                              "library": "lucide",
+                              "fill": "$wood-dark"
+                            },
+                            {
+                              "type": "text",
+                              "id": "I38djK",
+                              "name": "Objetivo",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Leve até o banco o que ajuda a ficar calmo",
+                              "lineHeight": 1.3,
+                              "fontFamily": "$font",
+                              "fontSize": 20,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QyLR9",
+                              "name": "Contador",
+                              "fill": "#ffffff",
+                              "stroke": "$wood",
+                              "strokeWidth": 2,
+                              "padding": [
+                                6,
+                                10
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r6MYws",
+                                  "name": "Contador Texto",
+                                  "fill": "$text",
+                                  "content": "Levados: 1 de 4",
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zzYoB",
+                              "name": "Stop Button",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                16
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "Qp1RG",
+                                  "name": "Pause Icon",
+                                  "width": 20,
+                                  "height": 20,
+                                  "icon": "circle-pause",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bh4pQ",
+                                  "name": "Stop Label",
+                                  "fill": "$text",
+                                  "content": "Parar o desafio",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GDrJq",
+                          "name": "Itens",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Yjsjp",
+                              "name": "Item · Almofada",
+                              "width": "fill_container",
+                              "fill": "$gold",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "f0zIH2",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/cushion.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "s9xPf",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Almofada",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "QuEhK",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "C6qw4l",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "arrow-right",
+                                      "library": "lucide",
+                                      "fill": "$text"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Wvth3",
+                                      "name": "Estado Texto",
+                                      "fill": "$text",
+                                      "content": "Na mão do Noa",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "EnS5R",
+                              "name": "Item · Fones",
+                              "width": "fill_container",
+                              "fill": "$panel-shade",
+                              "stroke": "$panel-shade",
+                              "strokeWidth": 4,
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "c6bb0",
+                                  "name": "Desenho",
+                                  "opacity": 0.55,
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/headphones.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ykDzU",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Fones",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Z8IPs",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "WI6pK",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "$text-muted"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "vXmCw",
+                                      "name": "Estado Texto",
+                                      "fill": "$text-muted",
+                                      "content": "No banco",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "m1ORiV",
+                              "name": "Item · Tambor",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "u2G0cO",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/drum.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Twz5S",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Tambor",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "yuGT9",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "c3Aoar",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "eIYqO",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TcRvP",
+                              "name": "Item · Livro",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "M6tch",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/book.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "hdyN6",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Livro",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Dpuuu",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "c4fdF6",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "nBUkV",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "u3H0EW",
+                              "name": "Item · Bolinha de apertar",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "UYYlT",
+                                  "name": "Desenho",
+                                  "width": 52,
+                                  "height": 52,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/squeeze-ball.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "uaaPY",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Bolinha de apertar",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "MrY3c",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "eXYX2",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "NsR3o",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vLcP9",
+                          "name": "Agora",
+                          "width": "fill_container",
+                          "fill": "$sky",
+                          "gap": 10,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "T3imQe",
+                              "name": "Agora Linha",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "rZRgR",
+                                  "name": "Agora Etiqueta",
+                                  "fill": "$primary",
+                                  "padding": [
+                                    2,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "drJoo",
+                                      "name": "Agora Etiqueta Texto",
+                                      "fill": "#ffffff",
+                                      "content": "AGORA",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tU4XQ",
+                                  "name": "Agora Texto",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Leve a almofada até o banco.",
+                                  "lineHeight": 1.3,
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HA8d2",
+                              "name": "Botão Levar",
+                              "fill": "$primary",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                16
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "y76Cf",
+                                  "name": "Botão Levar Texto",
+                                  "fill": "#ffffff",
+                                  "content": "Levar até o banco",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "Mt7Xu",
+                                  "name": "Botão Levar Ícone",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "arrow-right",
+                                  "library": "lucide",
+                                  "fill": "#ffffff"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "q03K0h",
+                      "name": "Block Label",
+                      "fill": "$wood-dark",
+                      "content": "PROPOSTA · 3. MISSÃO DE PROCURAR (MESMO PAINEL)",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "800",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dB884",
+                      "name": "Painel novo · procurar",
+                      "width": 860,
+                      "fill": "$panel",
+                      "stroke": "$outline",
+                      "strokeWidth": 4,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "CtgCe",
+                          "name": "Topo",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "j3I5u",
+                              "name": "Objetivo Ícone",
+                              "width": 22,
+                              "height": 22,
+                              "icon": "flag",
+                              "library": "lucide",
+                              "fill": "$wood-dark"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ejwqi",
+                              "name": "Objetivo",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Encontre as lupas com as pistas",
+                              "lineHeight": 1.3,
+                              "fontFamily": "$font",
+                              "fontSize": 20,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "h937GU",
+                              "name": "Contador",
+                              "fill": "#ffffff",
+                              "stroke": "$wood",
+                              "strokeWidth": 2,
+                              "padding": [
+                                6,
+                                10
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Od5Iz",
+                                  "name": "Contador Texto",
+                                  "fill": "$text",
+                                  "content": "Achadas: 1 de 3",
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "L8KIK",
+                              "name": "Stop Button",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                16
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "ASQav",
+                                  "name": "Pause Icon",
+                                  "width": 20,
+                                  "height": 20,
+                                  "icon": "circle-pause",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "f8oqnU",
+                                  "name": "Stop Label",
+                                  "fill": "$text",
+                                  "content": "Parar o desafio",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "of3Nr",
+                          "name": "Itens",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Y0m6Y",
+                              "name": "Item · Marina",
+                              "width": "fill_container",
+                              "fill": "$panel-shade",
+                              "stroke": "$panel-shade",
+                              "strokeWidth": 4,
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "A1FFo9",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "icon": "search",
+                                  "library": "lucide",
+                                  "fill": "$text-muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "k1yqFI",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Marina",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "s4MIR",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "a0uufK",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "$text-muted"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "x4D8T",
+                                      "name": "Estado Texto",
+                                      "fill": "$text-muted",
+                                      "content": "Achada",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZLQSD",
+                              "name": "Item · A caixa de brinquedos",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "gLR9q",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "icon": "search",
+                                  "library": "lucide",
+                                  "fill": "$primary"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "D7FOl",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "A caixa de brinquedos",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "vQDe8",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "tTBop",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Nb0cj",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Ir até",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nhA0P",
+                              "name": "Item · O lugar do ursinho",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                10,
+                                6
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "DPdbE",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "icon": "search",
+                                  "library": "lucide",
+                                  "fill": "$primary"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "x0NY7",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "O lugar do ursinho",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "htqoi",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "a7R7l",
+                                      "name": "Estado Ícone",
+                                      "width": 16,
+                                      "height": 16,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "caAVQ",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Ir até",
+                                      "fontFamily": "$font",
+                                      "fontSize": 14,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Zw8wD",
+                          "name": "Agora",
+                          "width": "fill_container",
+                          "fill": "$sky",
+                          "gap": 10,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zV2Tm",
+                              "name": "Agora Linha",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "FZVrk",
+                                  "name": "Agora Etiqueta",
+                                  "fill": "$primary",
+                                  "padding": [
+                                    2,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "dVCK6",
+                                      "name": "Agora Etiqueta Texto",
+                                      "fill": "#ffffff",
+                                      "content": "AGORA",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "e4pNu",
+                                  "name": "Agora Texto",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Toque em uma lupa para o Noa ir até ela.",
+                                  "lineHeight": 1.3,
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rhYCx",
+                  "name": "Proposta Celular",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NelmA",
+                      "name": "Block Label",
+                      "fill": "$wood-dark",
+                      "content": "CELULAR 375 · COM UM ITEM NA MÃO",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "800",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kZX0Z",
+                      "name": "Painel novo · celular 375",
+                      "width": 375,
+                      "fill": "$panel",
+                      "stroke": "$outline",
+                      "strokeWidth": 4,
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        14,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Vpx7t",
+                          "name": "Topo",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "UbhWB",
+                              "name": "Objetivo Ícone",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "flag",
+                              "library": "lucide",
+                              "fill": "$wood-dark"
+                            },
+                            {
+                              "type": "text",
+                              "id": "S5ZRDE",
+                              "name": "Objetivo",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Leve até o banco o que ajuda a ficar calmo",
+                              "lineHeight": 1.3,
+                              "fontFamily": "$font",
+                              "fontSize": 18,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SQ4Rr",
+                          "name": "Itens linha 1",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GdCXe",
+                              "name": "Item · Almofada",
+                              "width": "fill_container",
+                              "fill": "$gold",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": [
+                                8,
+                                4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "XlqUy",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/cushion.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "E5c7b",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Almofada",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "u6Nqw",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "k6agEJ",
+                                      "name": "Estado Ícone",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "arrow-right",
+                                      "library": "lucide",
+                                      "fill": "$text"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "WE9or",
+                                      "name": "Estado Texto",
+                                      "fill": "$text",
+                                      "content": "Na mão",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bOuEG",
+                              "name": "Item · Fones",
+                              "width": "fill_container",
+                              "fill": "$panel-shade",
+                              "stroke": "$panel-shade",
+                              "strokeWidth": 4,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": [
+                                8,
+                                4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "U8i8Lo",
+                                  "name": "Desenho",
+                                  "opacity": 0.55,
+                                  "width": 40,
+                                  "height": 40,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/headphones.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "YbeVQ",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Fones",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "zbvdG",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "kkKZ0",
+                                      "name": "Estado Ícone",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "$text-muted"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "OoPwL",
+                                      "name": "Estado Texto",
+                                      "fill": "$text-muted",
+                                      "content": "No banco",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "CKtqf",
+                              "name": "Item · Tambor",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": [
+                                8,
+                                4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "cS0AY",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/drum.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "wzix7",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Tambor",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "OQzOA",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "dQxym",
+                                      "name": "Estado Ícone",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "w0r7d0",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e8JNh",
+                          "name": "Itens linha 2",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ezwfP",
+                              "name": "Item · Livro",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": [
+                                8,
+                                4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "SxTIv",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/book.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "y0Jwgt",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Livro",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "z5noD3",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "c0s99",
+                                      "name": "Estado Ícone",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "TViIr",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zSseR",
+                              "name": "Item · Bolinha de apertar",
+                              "width": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": [
+                                8,
+                                4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "c8jQq",
+                                  "name": "Desenho",
+                                  "width": 40,
+                                  "height": 40,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/objects/squeeze-ball.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "c7x7bm",
+                                  "name": "Nome",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Bolinha de apertar",
+                                  "lineHeight": 1.15,
+                                  "textAlign": "center",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "DZMrk",
+                                  "name": "Estado",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "YB5D0",
+                                      "name": "Estado Ícone",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "hand",
+                                      "library": "lucide",
+                                      "fill": "$primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "XPkEC",
+                                      "name": "Estado Texto",
+                                      "fill": "$primary",
+                                      "content": "Pegar",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GwmR2",
+                              "name": "Contador",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "fill": "#ffffff",
+                              "stroke": "$wood",
+                              "strokeWidth": 2,
+                              "layout": "vertical",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CvoGn",
+                                  "name": "Contador Rótulo",
+                                  "fill": "$text-muted",
+                                  "content": "Levados",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "WyizQ",
+                                  "name": "Contador Texto",
+                                  "fill": "$text",
+                                  "content": "1 de 4",
+                                  "fontFamily": "$font",
+                                  "fontSize": 18,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a1meE",
+                          "name": "Agora",
+                          "width": "fill_container",
+                          "fill": "$sky",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "R3t6pb",
+                              "name": "Agora Linha",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "ItFWY",
+                                  "name": "Agora Etiqueta",
+                                  "fill": "$primary",
+                                  "padding": [
+                                    2,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "vKpJq",
+                                      "name": "Agora Etiqueta Texto",
+                                      "fill": "#ffffff",
+                                      "content": "AGORA",
+                                      "fontFamily": "$font",
+                                      "fontSize": 13,
+                                      "fontWeight": "800",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "z7GDW",
+                                  "name": "Agora Texto",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Leve a almofada até o banco.",
+                                  "lineHeight": 1.3,
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "oyZzO",
+                              "name": "Botão Levar",
+                              "width": "fill_container",
+                              "fill": "$primary",
+                              "stroke": "$outline",
+                              "strokeWidth": 4,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "$panel-shade",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                }
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                16
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "X42zUC",
+                                  "name": "Botão Levar Texto",
+                                  "fill": "#ffffff",
+                                  "content": "Levar até o banco",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "c9nurX",
+                                  "name": "Botão Levar Ícone",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "arrow-right",
+                                  "library": "lucide",
+                                  "fill": "#ffffff"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bQWDj",
+                          "name": "Stop Button",
+                          "width": "fill_container",
+                          "fill": "#ffffff",
+                          "stroke": "$outline",
+                          "strokeWidth": 4,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "$panel-shade",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            }
+                          },
+                          "gap": 8,
+                          "padding": [
+                            10,
+                            16
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Czvix",
+                              "name": "Pause Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "circle-pause",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bc45L",
+                              "name": "Stop Label",
+                              "fill": "$text",
+                              "content": "Parar o desafio",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "s3ujY",
+              "name": "Decisions",
+              "width": "fill_container",
+              "fill": "#ffffff",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 28,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SvJ4A",
+                  "name": "Decisions Title",
+                  "fill": "$text",
+                  "content": "Para aprovar antes de programar",
+                  "fontFamily": "$font",
+                  "fontSize": 22,
+                  "fontWeight": "800"
+                },
+                {
+                  "type": "frame",
+                  "id": "R9IZMc",
+                  "name": "Decision 1",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "u6ErfH",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "S87yk",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Um cartão por item (desenho + nome + estado). O cartão é o botão: some a lista com bolinhas e a fila de botões \"Pegar: …\".",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gvjmE",
+                  "name": "Decision 2",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q6elq",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "pQPI8",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Três estados, sempre com texto e ícone, nunca só cor: \"Pegar\" (no chão), \"Na mão do Noa\" (destaque dourado) e \"No banco\" (apagado, não é mais botão).",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "M6LyAM",
+                  "name": "Decision 3",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zhPmH",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "N3fGV",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "O tambor aparece como os outros itens. O painel não mostra mais qual item não serve; isso a criança descobre ao levar.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PwnR2",
+                  "name": "Decision 4",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Kx8cC",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "TgMjA",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Contador curto (\"Levados: 1 de 4\") no lugar da lista do que falta.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZloDh",
+                  "name": "Decision 5",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ujPqR",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "pzsGJ",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Uma faixa \"AGORA\" com uma instrução só. Com item na mão, ela ganha o botão \"Levar até o banco\".",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CvI25",
+                  "name": "Decision 6",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EmaUt",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "bUXqA",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "O mesmo painel serve às missões de procurar (lupas, animais): cartão \"Ir até\" e cartão \"Achada\".",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PX1l7",
+                  "name": "Decision 7",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xmzDq",
+                      "name": "Decision Box",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "$outline",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "tbcyn",
+                      "name": "Decision Text",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Celular: cartões em grade de 3 colunas, contador no espaço que sobra e \"Parar o desafio\" sempre por último.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

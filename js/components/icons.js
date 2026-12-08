@@ -54,6 +54,14 @@ const ICON_SHAPES = Object.freeze({
     ['circle', { cx: 9, cy: 12, r: 1 }], ['circle', { cx: 15, cy: 12, r: 1 }],
     ['circle', { cx: 9, cy: 18, r: 1 }], ['circle', { cx: 15, cy: 18, r: 1 }],
   ],
+  flag: [['path', { d: 'M5 22V3' }], ['path', { d: 'M5 4h13l-2.5 4.5L18 13H5' }]],
+  // Rostos simples das emoções: a pista está na boca, nos olhos e nas sobrancelhas.
+  faceHappy: [['circle', { cx: 12, cy: 12, r: 10 }], ['path', { d: 'M9 9.5h.01M15 9.5h.01' }], ['path', { d: 'M7.5 13.5a4.5 4.5 0 0 0 9 0' }]],
+  faceSad: [['circle', { cx: 12, cy: 12, r: 10 }], ['path', { d: 'M9 10h.01M15 10h.01' }], ['path', { d: 'M8 17a4.5 4.5 0 0 1 8 0' }], ['path', { d: 'M7 7.5l3-1M17 7.5l-3-1' }]],
+  faceAngry: [['circle', { cx: 12, cy: 12, r: 10 }], ['path', { d: 'M9 11h.01M15 11h.01' }], ['path', { d: 'M7 7l3.5 1.5M17 7l-3.5 1.5' }], ['path', { d: 'M9 16.5h6' }]],
+  faceAfraid: [['circle', { cx: 12, cy: 12, r: 10 }], ['path', { d: 'M9 10.5h.01M15 10.5h.01' }], ['path', { d: 'M7 8l3-1.5M17 8l-3-1.5' }], ['path', { d: 'M8 16.5l2-1.5 2 1.5 2-1.5 2 1.5' }]],
+  faceSurprised: [['circle', { cx: 12, cy: 12, r: 10 }], ['path', { d: 'M9 10h.01M15 10h.01' }], ['path', { d: 'M7.5 7a2 2 0 0 1 3 0M13.5 7a2 2 0 0 1 3 0' }], ['circle', { cx: 12, cy: 15.5, r: 2 }]],
+  faceCalm: [['circle', { cx: 12, cy: 12, r: 10 }], ['path', { d: 'M7.5 10h3M13.5 10h3' }], ['path', { d: 'M9 14.5a4 4 0 0 0 6 0' }]],
 });
 
 /**

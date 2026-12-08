@@ -93,12 +93,16 @@ const STEP = `(() => {
     return 'continua ← ' + dialog.querySelector('.quest-dialog__name').textContent + ': ' + line.slice(0, 90);
   }
   if (hud && !hud.hidden) {
-    const buttons = [...hud.querySelectorAll('.quest-hud__button')];
-    const carrying = hud.querySelector('.quest-hud__carrying').textContent;
-    const button = buttons.find((b) => carrying.startsWith('Carregando') ? b.textContent.startsWith('Levar') : true);
+    // Com item na mão, o botão da faixa "Agora" (Levar até); senão, o primeiro cartão que ainda é botão.
+    window.__picked ??= {};
+    const cards = [...hud.querySelectorAll('button.quest-card')];
+    const card = cards.sort((x, y) => (window.__picked[x.getAttribute('aria-label')] ?? 0) - (window.__picked[y.getAttribute('aria-label')] ?? 0))[0];
+    const button = hud.querySelector('.quest-hud__now-button') ?? card ?? hud.querySelector('.quest-hud__button');
     if (!button) return 'hud sem botão: ' + hud.textContent.slice(0, 100);
+    const name = button.getAttribute('aria-label') ?? button.textContent.trim();
+    if (button === card) window.__picked[name] = (window.__picked[name] ?? 0) + 1;
     button.click();
-    return 'anda: ' + button.textContent.trim() + ' | ' + hud.querySelector('.quest-hud__goal').textContent.slice(0, 60);
+    return 'anda: ' + name + ' | ' + hud.querySelector('.quest-hud__counter').textContent + ' | ' + hud.querySelector('.quest-hud__goal').textContent.slice(0, 60);
   }
   return 'FIM';
 })()`;

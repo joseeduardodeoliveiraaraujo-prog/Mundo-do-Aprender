@@ -102,6 +102,7 @@ h2[tabindex="-1"]:focus {
   --color-encourage-soft: #ffffff;
   --color-info-soft: #ffffff;
 
+  --color-pixel-highlight: #ffffff;
   --color-emotions-soft: #ffffff;
   --color-emotions-accent: #000000;
   --color-emotions-strong: #000000;
@@ -124,6 +125,7 @@ h2[tabindex="-1"]:focus {
 :root[data-contrast="high"] .quest-dialog,
 :root[data-contrast="high"] .quest-hud,
 :root[data-contrast="high"] .quest-option,
+:root[data-contrast="high"] .quest-card--todo,
 :root[data-contrast="high"] .world__actions,
 :root[data-contrast="high"] .world .companion,
 :root[data-contrast="high"] .world .app-dialog,
@@ -185,4 +187,18 @@ h2[tabindex="-1"]:focus {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/* Cartões do painel de objetivo: o estado vem do texto e também da borda. */
+:root[data-contrast="high"] .quest-card--holding {
+  border: 6px solid var(--color-text);
+}
+
+:root[data-contrast="high"] .quest-card--done {
+  border: var(--border-width) dashed var(--color-text);
+  color: var(--color-text);
+}
+
+:root[data-contrast="high"] .quest-hud__now {
+  border: var(--border-width) solid var(--color-text);
 }

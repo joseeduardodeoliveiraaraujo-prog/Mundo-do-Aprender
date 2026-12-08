@@ -14,32 +14,34 @@
   container: world-screen / inline-size;
 }
 
-/* Objetivo e mesa: por cima do mapa em telas a partir de 48rem. */
+/* Mesa: por cima do mapa em telas a partir de 48rem. */
 @media (min-width: 48rem) {
   .world__screen > .game-stage {
     grid-area: 1 / 1;
   }
 
-  .quest-hud,
   .world__board {
     grid-area: 1 / 1;
     z-index: 1;
+    align-self: stretch;
     margin: var(--space-3);
     max-height: calc(100% - 2 * var(--space-3));
     overflow: auto;
-  }
-
-  .quest-hud {
-    align-self: start;
-  }
-
-  .world__board {
-    align-self: stretch;
   }
 }
 
 /* Mapa com 32rem ou mais: a caixa de conversa vai para dentro dele. */
 @container world-screen (min-width: 32rem) {
+  /* O painel de objetivo fica no mesmo lugar da caixa de conversa (um ou outro aparece). */
+  .quest-hud {
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: end;
+    margin: var(--space-3);
+    max-height: 70%;
+    overflow: auto;
+  }
+
   .quest-dialog {
     grid-area: 1 / 1;
     z-index: 1;

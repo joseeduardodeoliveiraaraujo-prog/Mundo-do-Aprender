@@ -32,11 +32,6 @@
   --quest-panel-from: 0;
 }
 
-/* O objetivo fica no alto do mapa: desce em vez de subir. */
-.quest-hud {
-  --quest-panel-from: -1rem;
-}
-
 @keyframes quest-panel-in {
   from {
     opacity: 0;
@@ -177,6 +172,22 @@
   image-rendering: pixelated;
 }
 
+/* Foto que a pessoa mostra (ex.: o rosto de um amigo): moldura clara em volta, para não
+   parecer mais alguém falando. A moldura fica por fora, o desenho segue em pixels inteiros. */
+.quest-dialog__picture.quest-dialog__picture--photo {
+  box-sizing: content-box;
+  border: 4px solid var(--color-surface);
+  outline: 2px solid var(--color-text-muted);
+  border-radius: 0;
+  background-color: var(--color-surface-muted);
+}
+
+/* Resposta com ícone em traço (ex.: rosto simples da emoção): grande o bastante para ler a boca. */
+.quest-option > .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
 /* Cartões em pixel art (cenas de 48×40, assets/images/cards/): 2× nas opções, 3× na fala,
    1× na faixa dos cartões já escolhidos. */
 .quest-option__image[src*="images/cards/"] {
@@ -214,10 +225,8 @@
 }
 
 .quest-hud {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   /* Painel em pixel art (assets/images/world/ui/frame-panel.png, 2×; tools/draw_ui.py). */
@@ -229,27 +238,183 @@
   box-shadow: var(--shadow-sm);
 }
 
-.quest-hud__body {
-  display: grid;
-  gap: var(--space-1);
+/* 1. Objetivo, contador e "Parar o desafio". */
+.quest-hud__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.quest-hud__top > .icon {
+  color: var(--color-text-muted);
 }
 
 .quest-hud__goal,
 .quest-hud__note,
-.quest-hud__carrying {
+.quest-hud__counter,
+.quest-hud__now-text {
   margin: 0;
   font-weight: 700;
+}
+
+.quest-hud__goal {
+  flex: 1 1 12rem;
+}
+
+.quest-hud__counter {
+  padding: 0 var(--space-2);
+  border: 2px solid var(--color-text-muted);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.quest-hud__counter[hidden],
+.quest-hud__cards[hidden],
+.quest-hud__list[hidden],
+.quest-hud__note[hidden],
+.quest-hud__now[hidden] {
+  display: none;
+}
+
+/* 2. Um cartão por item: desenho ao lado do nome e do estado. Cada item aparece uma vez só. */
+.quest-hud__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quest-hud__cards > li {
+  display: grid;
+}
+
+.quest-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: var(--space-1);
+  border: 4px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.quest-card__image,
+.quest-card > .atlas-art {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background-color: transparent;
+}
+
+.quest-card__text {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.quest-card__name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.quest-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quest-card__status .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* No chão: é um botão, com a moldura dos botões do jogo (pixel-ui.css). */
+.quest-card--todo {
+  border: 8px solid transparent;
+  border-image: url("../assets/images/world/ui/frame-button.png") 4 fill / 8px stretch;
+  padding: 0 var(--space-1);
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.quest-card--todo .quest-card__status {
+  color: var(--color-primary);
+}
+
+.quest-card--todo:active {
+  translate: 0 2px;
+}
+
+@media (hover: hover) {
+  .quest-card--todo:hover {
+    filter: brightness(0.95);
+  }
+}
+
+/* Na mão do Noa: destaque dourado e contorno (não só a cor: o texto diz o estado). */
+.quest-card--holding {
+  border-color: var(--color-text-muted);
+  background-color: var(--color-pixel-highlight);
+}
+
+/* Já levado ou achado: apagado, não é mais botão. */
+.quest-card--done {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.quest-card--done .quest-card__image,
+.quest-card--done .atlas-art {
+  opacity: 0.55;
+}
+
+/* 3. Faixa "Agora": uma instrução só e, com item na mão, o botão de levar. */
+.quest-hud__now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-primary-soft);
+}
+
+.quest-hud__now-tag {
+  padding: 0 var(--space-1);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.quest-hud__now-text {
+  flex: 1 1 10rem;
+}
+
+.quest-hud__now-button {
+  min-height: 2.75rem;
+  font-size: var(--text-sm);
 }
 
 .quest-hud__note {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   background-color: var(--color-routine-soft);
-}
-
-.quest-hud__carrying {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
 }
 
 .quest-hud__list {

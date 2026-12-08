@@ -1,6 +1,7 @@
 /**
  * Caixa de diálogo das missões, no estilo dos jogos de RPG: rosto e nome de
- * quem fala, a fala, uma figura opcional e as respostas em cartões.
+ * quem fala, a fala, uma figura opcional e as respostas em cartões. A figura com
+ * `frame: 'photo'` ganha moldura de foto (é um retrato que a pessoa mostra, não quem fala).
  *
  * Fica sobre a parte de baixo do mapa (em telas estreitas, logo abaixo dele).
  * As falas são só escritas. Uma fala pode trazer um som gravado (`sound`, ex.: o som do
@@ -39,6 +40,7 @@ export function createDialogBox({ texts, onStop }) {
     name.textContent = speaker.name;
     text.textContent = line;
     picture.hidden = !image;
+    picture.classList.toggle('quest-dialog__picture--photo', image?.frame === 'photo');
     if (image) { picture.src = image.src; picture.alt = image.alt ?? ''; } else picture.removeAttribute('src');
     strip.hidden = picked.length === 0;
     strip.replaceChildren(...picked.map((card, index) => el('li', { className: 'quest-dialog__picked' }, [

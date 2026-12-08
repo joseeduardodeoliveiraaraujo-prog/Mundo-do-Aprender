@@ -71,11 +71,19 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
 
   async function find(step) {
     const found = new Set();
-    const showHud = () => hud.show({
+    // Um cartão por lugar: "Ir até" (botão) ou "Já achei". Com `hideList`, só o objetivo.
+    const showHud = () => hud.show(step.hideList ? { goal: step.goal } : {
       goal: step.goal,
-      items: step.hideList ? [] : step.targets.map((t) => ({ label: t.label, done: found.has(t.spotId) })),
-      actions: step.hideList ? [] : step.targets.filter((t) => !found.has(t.spotId))
-        .map((t) => ({ label: fillTemplate(texts.goTo, t), onClick: () => world.goToSpot(t.spotId) })),
+      counter: fillTemplate(texts.foundCount, { done: found.size, total: step.targets.length }),
+      cards: step.targets.map((t) => {
+        const done = found.has(t.spotId);
+        return {
+          label: t.label, art: t.art ?? world.spotById(t.spotId)?.art, state: done ? 'done' : 'todo',
+          status: done ? texts.foundShort : texts.goShort,
+          action: fillTemplate(texts.goTo, t), onClick: done ? undefined : () => world.goToSpot(t.spotId),
+        };
+      }),
+      now: { text: texts.nowFind },
     });
     dialog.hide();
     showHud();
@@ -103,7 +111,7 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     await world.quest.add(step.clues.map((clue, index) => ({ id: `quest-${clue.id}`, label: clue.label, art: 'clue', ...cells[index] })));
     await find({
       ...step,
-      targets: step.clues.map((clue) => ({ ...clue, spotId: `quest-${clue.id}`, onFound: () => world.quest.remove(`quest-${clue.id}`) })),
+      targets: step.clues.map((clue) => ({ ...clue, art: 'clue', spotId: `quest-${clue.id}`, onFound: () => world.quest.remove(`quest-${clue.id}`) })),
     });
   }
 
@@ -113,23 +121,30 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     const toSpot = (item) => ({ id: `quest-${item.id}`, label: item.label, art: item.art, image: item.image, ...origin.get(item.id) });
     await world.quest.add(step.items.map(toSpot));
     const delivered = new Set();
-    const tried = new Set(); // itens já levados e recusados vão para o fim da lista de botões
     let holding = null;
     const putBack = async () => {
       if (holding) await world.quest.add([toSpot(holding)]);
       holding = null;
       world.quest.carry(null);
     };
+    // Um cartão por item, sempre na mesma ordem (o que não serve aparece igual aos outros):
+    // "Pegar" (botão), "Na mão do Noa" ou "Já levei". Com item na mão, a faixa "Agora" leva até o lugar.
+    const cardOf = (item) => {
+      const state = delivered.has(item.id) ? 'done' : item === holding ? 'holding' : 'todo';
+      return {
+        label: item.label, image: item.image, art: item.art, state,
+        status: { done: texts.deliveredShort, holding: texts.inHand, todo: texts.pickShort }[state],
+        action: fillTemplate(texts.pick, item), onClick: state === 'todo' ? () => world.goToSpot(`quest-${item.id}`) : undefined,
+      };
+    };
     const showHud = () => hud.show({
       goal: step.goal,
-      items: step.required.map((id) => ({ label: step.items.find((item) => item.id === id).label, done: delivered.has(id) })),
-      carrying: holding ? fillTemplate(texts.carrying, holding) : texts.handsFree,
-      actions: [
-        ...step.items.filter((item) => !delivered.has(item.id) && item !== holding)
-          .sort((a, b) => Number(tried.has(a.id)) - Number(tried.has(b.id)))
-          .map((item) => ({ label: fillTemplate(texts.pick, item), onClick: () => world.goToSpot(`quest-${item.id}`) })),
-        ...(holding ? [{ label: fillTemplate(texts.bringTo, { label: world.spotById(step.to)?.label ?? '' }), onClick: () => world.goToSpot(step.to) }] : []),
-      ],
+      counter: fillTemplate(texts.deliveredCount, { done: step.required.filter((id) => delivered.has(id)).length, total: step.required.length }),
+      cards: step.items.map(cardOf),
+      now: holding ? {
+        text: fillTemplate(texts.carrying, holding),
+        action: { label: fillTemplate(texts.bringTo, { label: world.spotById(step.to)?.label ?? '' }), onClick: () => world.goToSpot(step.to) },
+      } : { text: texts.nowPick },
     });
     dialog.hide();
     showHud();
@@ -153,7 +168,6 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
           holding = null;
           world.quest.carry(null);
         } else {
-          tried.add(item.id);
           await putBack();
         }
       } else {

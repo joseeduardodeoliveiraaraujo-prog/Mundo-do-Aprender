@@ -239,8 +239,8 @@ export const neighborhoodMap = Object.freeze({
       art: 'bench',
       x: 13,
       y: 16,
-      prompt: 'Um banco calmo para sentar. Vamos pensar em jeitos de mostrar o que sentimos?',
-      challenge: { module: 'emotions', part: 'express' },
+      prompt: 'Um banco calmo para sentar. Aqui é um bom lugar para ficar calmo.',
+      challenge: { module: 'emotions', part: 'calm' },
     },
     {
       id: 'hood-play',

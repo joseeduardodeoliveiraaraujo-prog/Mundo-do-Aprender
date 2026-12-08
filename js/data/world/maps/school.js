@@ -90,7 +90,8 @@ export const schoolMap = Object.freeze({
       art: 'personTeo',
       x: 10,
       y: 5,
-      prompt: 'Oi, Noa! Eu sou o Téo. Eu gosto de desenhar carros.',
+      prompt: 'Oi, Noa! Eu sou o Téo. Às vezes a escola é difícil para mim. Você me ajuda a pensar no que fazer ou dizer?',
+      challenge: { module: 'emotions', part: 'express' },
     },
     {
       id: 'school-drawers',

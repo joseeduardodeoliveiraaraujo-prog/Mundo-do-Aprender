@@ -208,7 +208,7 @@ export function render(view) {
     isActive: () => !dialog.isOpen && board.hidden && !closeup.isOpen,
   });
   const unwatchInset = watchDialogInset({
-    stage: stage.element, dialog: dialog.element, gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),
+    stage: stage.element, panels: [dialog.element, hud.element], gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),
   });
   const save = () => saveWorldState(world.getState());
   window.addEventListener('pagehide', save);

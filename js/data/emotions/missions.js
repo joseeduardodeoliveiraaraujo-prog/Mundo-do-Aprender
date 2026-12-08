@@ -72,7 +72,7 @@ export const matchFeelingsMission = Object.freeze({
 export const calmCornerMission = Object.freeze({
   id: 'emotions-calm-corner',
   type: 'arrangeScene',
-  part: 'express',
+  part: 'calm',
   title: 'O cantinho da calma',
   instruction: 'Arrume o cantinho da calma. Toque em um objeto e depois em um lugar com +.',
   scene: {

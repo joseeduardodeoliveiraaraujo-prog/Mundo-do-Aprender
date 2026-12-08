@@ -56,7 +56,7 @@ export const worldData = Object.freeze({
    */
   journey: Object.freeze([
     Object.freeze({ title: 'Manhã em casa', steps: Object.freeze(['house-alarm', 'house-sink', 'house-table', 'house-backpack', 'house-gabi', 'house-cat']) }),
-    Object.freeze({ title: 'Na escola', steps: Object.freeze(['school-teacher']) }),
+    Object.freeze({ title: 'Na escola', steps: Object.freeze(['school-teacher', 'school-classmate']) }),
     Object.freeze({ title: 'Tarde no bairro', steps: Object.freeze(['hood-play', 'hood-friend', 'hood-detective', 'hood-bench', 'hood-neighbor']) }),
     Object.freeze({ title: 'Passeios', steps: Object.freeze(['hood-farm-gate', 'hood-farmer', 'hood-farm-sign', 'hood-zoo-gate', 'hood-zoo', 'hood-bridge', 'hood-river']) }),
     Object.freeze({ title: 'Noite em casa', steps: Object.freeze(['house-sofa', 'house-bed']) }),
@@ -67,7 +67,7 @@ export const worldData = Object.freeze({
    * no mapa (js/games/world/albumState.js). A imagem é a do próprio lugar (`art`).
    */
   album: Object.freeze([
-    Object.freeze({ title: 'Amigos', stickers: Object.freeze(['house-gabi', 'school-teacher', 'hood-play', 'hood-friend', 'hood-detective', 'hood-neighbor', 'hood-farmer', 'hood-zoo']) }),
+    Object.freeze({ title: 'Amigos', stickers: Object.freeze(['house-gabi', 'school-teacher', 'school-classmate', 'hood-play', 'hood-friend', 'hood-detective', 'hood-neighbor', 'hood-farmer', 'hood-zoo']) }),
     Object.freeze({ title: 'Coisas do dia', stickers: Object.freeze(['house-alarm', 'house-sink', 'house-table', 'house-backpack', 'house-sofa', 'house-bed', 'hood-bench', 'hood-farm-sign', 'hood-river']) }),
     Object.freeze({ title: 'Animais', stickers: Object.freeze(['house-dog', 'house-cat', 'hood-animal-cow', 'hood-animal-horse', 'hood-animal-chicken', 'hood-animal-duck', 'hood-animal-lion', 'hood-animal-elephant', 'hood-animal-giraffe', 'hood-animal-fish', 'hood-animal-turtle', 'hood-animal-monkey']) }),
   ]),
@@ -167,7 +167,16 @@ export const worldData = Object.freeze({
       pickOther: 'Escolher outra peça',
       holdingPiece: 'Você pegou: {label}. Agora escolha onde pôr.',
       bringTo: 'Levar até: {label}',
-      handsFree: 'Mãos livres: toque em um item no chão para pegar.',
+      now: 'Agora',
+      nowPick: 'Toque em um item para o Noa pegar.',
+      nowFind: 'Toque em um cartão para o Noa ir até lá.',
+      pickShort: 'Pegar',
+      inHand: 'Na mão',
+      deliveredShort: 'Já levei',
+      deliveredCount: 'Levados: {done} de {total}',
+      goShort: 'Ir até',
+      foundShort: 'Já achei',
+      foundCount: 'Achados: {done} de {total}',
       bringSomething: 'Primeiro, pegue um item no chão e traga até aqui.',
       bringFood: 'Primeiro, pegue uma comida no chão e traga até aqui.',
       whatNext: 'O que vem em {n}º lugar?',
@@ -178,6 +187,7 @@ export const worldData = Object.freeze({
       boardGoal: 'Monte o quadro da rotina: arraste os cartões até o quadro, na ordem.',
       cluesIntro: 'Ande pelo bairro e encontre as lupas: cada uma mostra uma pista.',
       findClues: 'Encontre as lupas com as pistas',
+      photoIntro: 'Esta é uma foto de {name}.',
       howFeels: '{name}: {situation} Como {name} se sente?',
       calmCorner: 'Vamos montar um cantinho da calma aqui no banco? Os objetos estão no chão.',
       calmCornerGoal: 'Leve até o banco o que ajuda a ficar calmo',

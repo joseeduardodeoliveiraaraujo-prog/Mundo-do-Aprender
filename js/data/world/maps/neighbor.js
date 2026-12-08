@@ -66,7 +66,7 @@ export const neighborMap = Object.freeze({
       art: 'personLia',
       x: 6,
       y: 4,
-      prompt: 'Oi, eu sou a Lia. Que bom que você veio! Você consegue ver o que o meu rosto mostra?',
+      prompt: 'Oi, eu sou a Lia. Eu tenho fotos dos meus amigos. Você me ajuda a ver o que cada rosto mostra?',
       challenge: { module: 'emotions', part: 'recognize' },
     },
     {

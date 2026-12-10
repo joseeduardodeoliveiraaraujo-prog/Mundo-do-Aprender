@@ -171,6 +171,14 @@ export function createMapView(scene, { map, model, used, removed, statusOf }) {
     celebrate(id) { if (markers.has(id)) celebrateStar(scene, markers.get(id)); },
     /** Movimento de ambiente (vento nas copas, pessoas olhando em volta); a cada quadro, pela cena. */
     animate: (time, reduced, quietId) => ambient.update(time, reduced, quietId),
+    /** Imagem principal do lugar (ex.: o brinquedo que troca de quadro em rides.js). */
+    pictureOf: (id) => spotImages.get(id)?.[0] ?? null,
+    /** Esconde ou mostra o desenho de um lugar, com a sombra e o marcador (ex.: o Caio na gangorra). */
+    setSpotVisible(id, visible) {
+      spotImages.get(id)?.forEach((item) => item.setVisible(visible));
+      if (!markers.has(id)) return;
+      if (visible) refreshMarkers(); else markers.get(id).setVisible(false);
+    },
     /** Apaga um lugar temporário da tela. */
     eraseSpot(id) {
       spotImages.get(id)?.forEach((item) => item.destroy());

@@ -168,8 +168,6 @@ from nature import draw_nature
 pieces.update(draw_nature())  # árvores grandes, pedras do caminho, canteiros (tools/atlas/nature.py)
 from props import draw_props
 pieces.update(draw_props())  # barril, caixote, vaso, poste, caixa de correio, feno (tools/atlas/props.py)
-from playground import draw_playground
-pieces.update(draw_playground(pieces))  # balanço, gangorra e chão de areia (tools/atlas/playground.py)
 from furniture import draw_furniture
 pieces.update(draw_furniture())  # móveis dos interiores (tools/atlas/furniture.py)
 # despertador tocando = relógio do Sprout com traços em cima
@@ -204,6 +202,10 @@ for name, path in [('personTeacher', 'Woman'), ('personLia', 'Villager4'), ('per
     pieces[name] = sheet.crop((0, 0, T, T))  # de frente (padrão)
     for col, direction in enumerate(DIRS[1:], start=1):  # virada para o Noa: '<nome>-up/left/right'
         pieces[f'{name}-{direction}'] = sheet.crop((col * T, 0, (col + 1) * T, T))
+
+# Parquinho: depois das pessoas, porque os quadros "brincando" têm o Noa e o Caio sentados.
+from playground import draw_playground
+pieces.update(draw_playground(pieces))  # balanço, gangorra e chão de areia (tools/atlas/playground.py)
 
 # ---------- Rostos para a caixa de diálogo (PNG separados, 38×38) ----------
 os.makedirs(f'{PROJECT}/assets/images/world/faces', exist_ok=True)

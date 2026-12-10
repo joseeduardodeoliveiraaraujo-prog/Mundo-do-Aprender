@@ -254,11 +254,15 @@ hood = {
          'prompt': 'Um banco calmo para sentar. Aqui é um bom lugar para ficar calmo.', 'challenge': {'module': 'emotions', 'part': 'calm'}},
         {'id': 'hood-play', 'label': 'Amigo Caio', 'name': 'Caio', 'art': 'personKid', 'x': 37, 'y': 21,
          'prompt': 'Oi, eu sou o Caio. Estou brincando. Vamos aprender a entrar na brincadeira?', 'challenge': {'module': 'communication', 'part': 'play'}},
-        # Parquinho da praça (tools/atlas/playground.py): brinquedos parados, só com a fala do Noa.
-        {'id': 'hood-swing', 'label': 'Balanço', 'art': 'swing', 'x': 32, 'y': 20,
-         'prompt': 'Um balanço. Ele vai para a frente e para trás.'},
-        {'id': 'hood-seesaw', 'label': 'Gangorra', 'art': 'seesaw', 'x': 34, 'y': 23,
-         'prompt': 'Uma gangorra. Um lado sobe e o outro lado desce.'},
+        # Parquinho da praça (tools/atlas/playground.py). Brinquedos parados; ao chegar, o Noa brinca uma vez
+        # (js/games/world/rides.js): `steps` se repete `times` vezes; com "Reduzir animações", só o quadro
+        # `still`. `partner`: quem brinca junto (o desenho dessa pessoa sai do mapa enquanto isso).
+        {'id': 'hood-swing', 'label': 'Balanço', 'art': 'swing', 'x': 32, 'y': 19,
+         'prompt': 'Vou balançar! O balanço vai para a frente e para trás.',
+         'ride': {'steps': ['swingRide1', 'swingRide2', 'swingRide1', 'swingRide0'], 'times': 3, 'still': 'swingRide1'}},
+        {'id': 'hood-seesaw', 'label': 'Gangorra', 'art': 'seesaw', 'x': 33, 'y': 23,
+         'prompt': 'O Caio sentou do outro lado. Quando o meu lado sobe, o lado dele desce!',
+         'ride': {'steps': ['seesawRide0', 'seesawRide1', 'seesawRide2', 'seesawRide1'], 'times': 3, 'still': 'seesawRide2', 'partner': 'hood-play'}},
         {'id': 'hood-friend', 'label': 'Amiga Bia', 'art': 'personBia', 'x': 30, 'y': 40,
          'prompt': 'Oi, eu sou a Bia. Vamos contar o que a gente sente?', 'challenge': {'module': 'communication', 'part': 'feelings'}},
         {'id': 'hood-farmer', 'label': 'Fazendeiro Zé', 'art': 'personFarmer', 'x': 12, 'y': 30,

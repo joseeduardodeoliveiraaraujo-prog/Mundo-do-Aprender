@@ -33,7 +33,7 @@ import { neighborMap } from './maps/neighbor.js';
 import { schoolMap } from './maps/school.js';
 
 export const worldData = Object.freeze({
-  version: 2, // muda quando um mapa é redesenhado: o lugar salvo do Noa volta ao começo (worldState.js)
+  version: 3, // muda quando um mapa é redesenhado: o lugar salvo do Noa volta ao começo (worldState.js)
   maps: Object.freeze({ house: houseMap, neighborhood: neighborhoodMap, neighbor: neighborMap, school: schoolMap }),
   start: Object.freeze({ map: 'house', x: 3, y: 5, facing: 'down' }),
   /**

@@ -3,7 +3,8 @@
 build_atlas.py monta o atlas inteiro, mas precisa do Sprout Lands e do Ninja Adventure, que não
 ficam no projeto (licença). Este script serve para quando só mudaram peças desenhadas em código:
 põe as peças novas em prateleiras no fim de atlas.png e grava o índice de novo. As peças que já
-existem não saem do lugar. Uma peça já existente com outro desenho só muda com build_atlas.py.
+existem não saem do lugar; uma peça desenhada em código que mudou (ex.: o balanço ficou maior) tem o
+lugar antigo apagado e vai para o fim, como uma peça nova.
 
 Uso, na pasta do projeto:  python tools/atlas/add_pieces.py .
 """
@@ -20,9 +21,13 @@ frames = {m.group(1): [int(v) for v in m.group(2).split(',')]
           for m in re.finditer(r'^\s+"?([\w-]+)"?: \[([\d, ]+)\]', index, re.M)}
 piece = lambda name: atlas.crop((frames[name][0], frames[name][1], frames[name][0] + frames[name][2], frames[name][1] + frames[name][3]))
 
-new = {name: im for name, im in draw_playground({n: piece(n) for n in frames if n.startswith('dirt')}).items() if name not in frames}
+drawn = draw_playground({n: piece(n) for n in frames if n.startswith(('dirt', 'noa-down', 'personKid'))})
+new = {name: im for name, im in drawn.items() if name not in frames or piece(name).tobytes() != im.tobytes() or piece(name).size != im.size}
 if not new:
     print('nada a acrescentar'); sys.exit(0)
+for name in [n for n in new if n in frames]:                     # desenho mudou: apaga o lugar antigo
+    fx, fy, fw, fh = frames.pop(name)
+    atlas.paste((0, 0, 0, 0), (fx, fy, fx + fw, fy + fh))
 
 x, y, shelf, placed = 0, atlas.height, 0, []
 for name, im in sorted(new.items(), key=lambda kv: (-kv[1].height, kv[0])):

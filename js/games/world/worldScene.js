@@ -14,6 +14,7 @@ import { createMapView, ATLAS_KEY } from './mapView.js';
 import { registerAtlasFrames, followWithCamera, slideCameraInset, fadeOutThen, trackHover } from './worldCamera.js';
 import { createQuestObjects } from './questObjects.js';
 import { isGateOpen } from './gates.js';
+import { createRides } from './rides.js';
 
 const MAX_STEP_MS = 100;  // evita saltos depois de uma pausa da aba
 const REACH = 10;         // pixels entre os pés de Noa e o lugar para valer "perto"
@@ -43,6 +44,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
   let lastTime = 0;
   let changingMap = false;
   let doorsLocked = false;
+  let rides = null;   // balanço e gangorra (rides.js)
   const questObjects = createQuestObjects({ scene: () => scene, model: () => model, view: () => view, walker: () => walker });
 
   const isReduced = () => scene?.registry.get('reduceMotion') === true;
@@ -133,6 +135,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
           isBlockedAt: (x, y) => !model.isWalkable(tileOf({ x, y })),
         });
         lastTile = tileOf(feetPoint(walker.position));
+        rides = createRides(this, { view, walker, isReduced });
 
         followWithCamera(this, { model, background: map().background, target: walker.sprite, reduced: isReduced(), inset: bottomInset });
         trackHover(this, model, (spot) => { hovered = spot; });
@@ -144,6 +147,7 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
         const now = performance.now();
         if (!changingMap) walker.update(Math.min(now - (lastTime || now), MAX_STEP_MS));
         lastTime = now;
+        if (rides.isPlaying && walker.isMoving) rides.stop(); // a criança mexeu o Noa: ele desce do brinquedo
         const tile = tileOf(feetPoint(walker.position));
         if (!changingMap && !sameTile(tile, lastTile)) {
           lastTile = tile;
@@ -169,6 +173,12 @@ export function createWorldScene({ data, state, statusOf, onMapChange, onNearCha
       if (door && model && !changingMap) walkTo((tile) => sameTile(tile, door), null, null);
     },
     setDirection(x, y) { walker?.hold(x, y); },
+    /** O Noa brinca no brinquedo do lugar (balanço, gangorra: rides.js). @returns {boolean} */
+    ride(id) {
+      const spot = spotOf(id);
+      return Boolean(spot && rides && !changingMap && rides.play(spot));
+    },
+    stopRide() { rides?.stop(); },
     /** Usa o lugar perto de Noa. @returns {boolean} false se nada estiver perto */
     useNearest() {
       if (near) arriveAt(near);

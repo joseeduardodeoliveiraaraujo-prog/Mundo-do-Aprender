@@ -97,6 +97,7 @@ export function render(view) {
       if (newAnimal) menu.refresh();
       if (runner.handleArrive(spot)) return;
       if (hasTask(spot) && selected === spot) { startChallenge(); return; }
+      if (spot.ride && !runner.isActive) world.ride(spot.id); // balanço e gangorra: o Noa brinca uma vez
       selected = spot;
       const firstUse = !world.isUsed(spot.id);
       world.markUsed(spot.id);
@@ -156,6 +157,7 @@ export function render(view) {
   });
   /** Durante a missão, o painel de objetivo fica sozinho na coluna ao lado do mapa (world.css). */
   const startQuest = (quest) => {
+    world.stopRide();
     explore.classList.add('world__explore--quest');
     runner.start(quest);
   };

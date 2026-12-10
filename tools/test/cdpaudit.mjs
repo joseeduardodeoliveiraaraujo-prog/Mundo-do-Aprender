@@ -13,7 +13,7 @@ const send = (method, params = {}) => new Promise((r) => { const i = ++id; pendi
 const ev = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result?.result?.value;
 await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/' }); await wait(1000);
-await ev(`localStorage.clear(); localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ layout: 2, ...JSON.parse(worldJson) }))}); ${settingsJson ? `localStorage.setItem('mundo-do-aprender:settings', ${JSON.stringify(settingsJson)});` : ''} true`);
+await ev(`localStorage.clear(); localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ layout: 3, ...JSON.parse(worldJson) }))}); ${settingsJson ? `localStorage.setItem('mundo-do-aprender:settings', ${JSON.stringify(settingsJson)});` : ''} true`);
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/' + route }); await wait(500);
 await send('Page.reload', {}); await wait(4500); // recarrega: as preferências só são aplicadas ao abrir a página
 const s = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); writeFileSync(`${outDir}/${name}.png`, Buffer.from(s.result.data, 'base64'));

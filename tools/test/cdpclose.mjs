@@ -34,7 +34,7 @@ await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceSca
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/' });
 await wait(1200);
 const start = startMap === 'neighborhood' ? { map: 'neighborhood', x: 22, y: 16, facing: 'down' } : startMap === 'school' ? { map: 'school', x: 8, y: 7, facing: 'up' } : { map: 'house', x: 6, y: 5, facing: 'down' };
-await evalJs(`localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ ...start, layout: 2 }))}); true`);
+await evalJs(`localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ ...start, layout: 3 }))}); true`);
 if (seedArg) {
   const seed = JSON.parse(seedArg);
   const progress = Object.fromEntries(Object.entries(seed).map(([m, ids]) => [m, { completed: ids, lastActivityId: null, updatedAt: new Date().toISOString() }]));

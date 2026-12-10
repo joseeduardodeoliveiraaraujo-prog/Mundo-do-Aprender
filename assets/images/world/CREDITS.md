@@ -41,7 +41,7 @@ Macaco (sentado, do tamanho dos animais pequenos, com a cauda enrolada), peixe (
 
 ## Parquinho
 
-Balanço e gangorra (`swing`, `seesaw` no atlas) foram desenhados em código para o Mundo do Aprender, na paleta do Sprout Lands (`tools/atlas/playground.py`). O chão de areia (`sand…`) são as peças de terra do Sprout Lands clareadas pelo mesmo script: valem para elas as condições do Sprout Lands, acima.
+Balanço e gangorra (`swing`, `seesaw` no atlas) foram desenhados em código para o Mundo do Aprender, na paleta do Sprout Lands (`tools/atlas/playground.py`). Os quadros com o Noa e o Caio brincando (`swingRide…`, `seesawRide…`) usam os sprites deles do Ninja Adventure (CC0), sentados nos brinquedos pelo mesmo script. O chão de areia (`sand…`) são as peças de terra do Sprout Lands clareadas pelo mesmo script: valem para elas as condições do Sprout Lands, acima.
 
 ## Pisos e molduras próprios
 

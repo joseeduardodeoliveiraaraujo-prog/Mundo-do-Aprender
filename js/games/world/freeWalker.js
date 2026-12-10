@@ -128,5 +128,10 @@ export function createFreeWalker(scene, { position, facing = 'down', isBlockedAt
       currentFacing = direction;
       draw(false);
     },
+    /** Esconde o Noa (ex.: sentado num brinquedo, desenhado no próprio brinquedo) ou mostra de novo. */
+    setVisible(visible) {
+      sprite.setVisible(visible);
+      shadow.setVisible(visible);
+    },
   };
 }

@@ -1,17 +1,16 @@
 /**
- * Mede quanto da parte de baixo do mapa a caixa de conversa ou o painel de objetivo
- * cobrem e avisa a cena, para a câmera subir e o Noa continuar à vista
+ * Mede quanto da parte de baixo do mapa a caixa de conversa cobre e avisa a cena, para a câmera subir e o Noa continuar à vista
  * (worldCamera.js → setCameraInset).
  *
- * Em telas largas os dois ficam por cima do mapa (css/quest-overlay.css); no celular
- * ficam embaixo dele e o valor é zero. Mede de novo quando um deles abre, fecha
- * ou muda de tamanho (outra fala, tamanho do texto, giro do tablet).
+ * Em telas largas ela fica por cima do mapa (css/quest-overlay.css); no celular fica
+ * embaixo dele e o valor é zero. O painel de objetivo não entra aqui: fica na coluna ao
+ * lado do mapa (ou embaixo dele). Mede de novo quando a caixa abre, fecha ou muda de tamanho (outra fala, tamanho do texto, giro do tablet).
  */
 
 /**
  * @param {Object} options
  * @param {HTMLElement} options.stage    palco do mapa
- * @param {HTMLElement[]} options.panels  caixa de conversa e painel de objetivo
+ * @param {HTMLElement[]} options.panels  caixa de conversa (irmã do palco)
  * @param {number} options.gameHeight    altura interna da cena, em pixels do jogo
  * @param {(inset: number) => void} options.onChange  recebe a altura coberta, em pixels do jogo
  * @returns {() => void} para de medir

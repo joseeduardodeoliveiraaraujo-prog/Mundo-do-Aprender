@@ -270,6 +270,12 @@
   gap: var(--space-3);
 }
 
+/* Durante uma missão, o painel de objetivo (quest.css) fica sozinho na coluna: a fala, o
+   "Perto de você" e o menu voltam quando a missão acaba. O mapa fica inteiro à vista. */
+.world__explore--quest .world__side > :not(.quest-hud) {
+  display: none;
+}
+
 /* O que fazer agora: painel em pixel art, como a caixa de fala das missões (quest.css). */
 .world__actions {
   display: grid;

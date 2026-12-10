@@ -467,8 +467,8 @@
   }
 }
 
-/* Mapa largo: a foto à esquerda e os cartões, um embaixo do outro, à direita. */
-@container world-screen (min-width: 32rem) {
+/* Painel embaixo do mapa (tablet em pé): a foto à esquerda e os cartões à direita. */
+@media (min-width: 36rem) and (max-width: 63.99rem) {
   .quest-hud--photo {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -477,9 +477,17 @@
   .quest-hud--photo > :not(.quest-hud__photo, .quest-hud__cards) {
     grid-column: 1 / -1;
   }
+}
 
-  .quest-hud--photo .quest-hud__cards {
+/* Painel na coluna ao lado do mapa (64rem ou mais): um embaixo do outro, foto em 4×. */
+@media (min-width: 64rem) {
+  .world__side .quest-hud__cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .world__side .quest-hud__photo {
+    width: 192px;
+    height: 160px;
   }
 }
 
@@ -557,7 +565,8 @@
   background-color: var(--color-bg);
 }
 
-/* Telas maiores: conversa e objetivo por cima do mapa (quest-overlay.css). */
+/* Telas maiores: a conversa fica por cima do mapa (quest-overlay.css); o objetivo, na
+   coluna ao lado do mapa (world.css). */
 
 .quest-hud__buttons {
   display: flex;

@@ -30,18 +30,9 @@
   }
 }
 
-/* Mapa com 32rem ou mais: a caixa de conversa vai para dentro dele. */
+/* Mapa com 32rem ou mais: a caixa de conversa vai para dentro dele. (O painel de objetivo
+   não: fica na coluna ao lado do mapa, ou embaixo dele; ver world.css.) */
 @container world-screen (min-width: 32rem) {
-  /* O painel de objetivo fica no mesmo lugar da caixa de conversa (um ou outro aparece). */
-  .quest-hud {
-    grid-area: 1 / 1;
-    z-index: 1;
-    align-self: end;
-    margin: var(--space-3);
-    max-height: 70%;
-    overflow: auto;
-  }
-
   .quest-dialog {
     grid-area: 1 / 1;
     z-index: 1;

@@ -149,8 +149,16 @@ export function render(view) {
   });
   const runner = createQuestRunner({
     world, dialog, hud, closeup, texts: texts.quest,
-    onEnd: (completed) => afterChallenge(completed ? texts.quest.finished : texts.quest.stopped),
+    onEnd: (completed) => {
+      explore.classList.remove('world__explore--quest');
+      afterChallenge(completed ? texts.quest.finished : texts.quest.stopped);
+    },
   });
+  /** Durante a missão, o painel de objetivo fica sozinho na coluna ao lado do mapa (world.css). */
+  const startQuest = (quest) => {
+    explore.classList.add('world__explore--quest');
+    runner.start(quest);
+  };
 
   /** Começa o desafio do lugar: missão no mapa ou, se não houver tradução, a mesa sobre o mapa. */
   async function startChallenge() {
@@ -163,7 +171,7 @@ export function render(view) {
     nextButton.hidden = true; // no desafio, o botão não teria o que fazer: some e volta no fim
     if (spot.gate) {
       const gate = buildGateQuest(spot, world);
-      if (gate) runner.start(gate); else nextButton.hidden = false;
+      if (gate) startQuest(gate); else nextButton.hidden = false;
       return;
     }
     const pick = nextActivity(spot.challenge);
@@ -172,7 +180,7 @@ export function render(view) {
       bindings: worldData.questBindings[pick.activity.id] ?? {},
       closeup: closeups[pick.activity.id],
     });
-    if (quest) { runner.start(quest); return; }
+    if (quest) { startQuest(quest); return; }
     world.pause();
     board.hidden = false;
     await openChallenge({
@@ -186,13 +194,15 @@ export function render(view) {
   }
 
   // O mapa vem primeiro (no celular ele aparece logo no topo); em telas largas
-  // a fala do Noa e os botões ficam numa coluna ao lado (world.css).
+  // a fala do Noa e os botões ficam numa coluna ao lado (world.css). O painel de
+  // objetivo das missões fica nessa coluna, para não cobrir o mapa.
   const explore = el('div', { className: 'world__explore' }, [
     el('div', { className: 'world__play' }, [
-      el('div', { className: 'world__screen' }, [stage.element, closeupHost, hud.element, dialog.element, board]),
+      el('div', { className: 'world__screen' }, [stage.element, closeupHost, dialog.element, board]),
       el('p', { className: 'world__how-to', text: texts.howTo }),
     ]),
     el('div', { className: 'world__side' }, [
+      hud.element,
       companion.element,
       el('div', { className: 'world__actions' }, [nearText, el('div', { className: 'world__buttons' }, [startButton, nextButton])]),
       menu.element,
@@ -208,7 +218,7 @@ export function render(view) {
     isActive: () => !dialog.isOpen && board.hidden && !closeup.isOpen,
   });
   const unwatchInset = watchDialogInset({
-    stage: stage.element, panels: [dialog.element, hud.element], gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),
+    stage: stage.element, panels: [dialog.element], gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),
   });
   const save = () => saveWorldState(world.getState(), worldData.version);
   window.addEventListener('pagehide', save);

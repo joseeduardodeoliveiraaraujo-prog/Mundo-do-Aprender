@@ -1,7 +1,7 @@
 /**
- * Painel de objetivo das missões de procurar e de pegar e levar: fica sobre a parte
- * de baixo do mapa, no lugar da caixa de conversa, enquanto Noa anda (a câmera sobe o
- * quanto ele cobre: ../dialogInset.js). Tem três partes, sempre na mesma ordem:
+ * Painel de objetivo das missões de procurar e de pegar e levar: fica na coluna ao lado
+ * do mapa (no celular, embaixo dele), sozinho durante a missão, para o mapa ficar
+ * inteiro à vista enquanto Noa anda (world.js, world.css). Tem três partes, sempre na mesma ordem:
  *   1. o objetivo, um contador curto e "Parar o desafio";
  *   2. um cartão por item (desenho, nome e estado). O cartão é o próprio botão:
  *      cada item aparece uma vez só. Nas pistas, a foto da história vem antes dos

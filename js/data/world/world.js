@@ -75,6 +75,13 @@ export const worldData = Object.freeze({
   questBindings: Object.freeze({
     'routine-scene-wake': { alarm: 'house-alarm', curtain: 'house-window', getUp: 'house-bed' },
     'routine-scene-bedtime': { toys: 'house-toys', curtain: 'house-window', bed: 'house-bed', lamp: 'house-lamp' },
+    // Pistas do Davi: onde fica a lupa de cada pista (bloco do bairro, na ordem das pistas) e o
+    // nome do lugar no cartão. Lugares que a criança já conhece, longe do Davi; se o bloco estiver
+    // ocupado, a lupa fica no bloco livre mais perto.
+    'emotions-investigate-lost-toy': { clues: [{ x: 22, y: 24, where: 'Na praça' }, { x: 47, y: 9, where: 'Na escola' }, { x: 16, y: 12, where: 'Na casa da Lia' }] },
+    'emotions-investigate-loud-noise': { clues: [{ x: 8, y: 12, where: 'Na casa do Noa' }, { x: 36, y: 25, where: 'No parquinho' }, { x: 14, y: 27, where: 'Perto da fazendinha' }] },
+    'emotions-investigate-surprise-party': { clues: [{ x: 35, y: 10, where: 'Perto da escola' }, { x: 31, y: 24, where: 'No parquinho' }, { x: 28, y: 36, where: 'Perto da Bia' }] },
+    'emotions-investigate-music': { clues: [{ x: 9, y: 12, where: 'Na casa do Noa' }, { x: 24, y: 20, where: 'Na praça' }, { x: 44, y: 27, where: 'Perto do zoológico' }] },
   }),
   /** Noa no balão ao lado do mapa: o mesmo rosto em pixel art da caixa de fala (38×38). */
   companion: Object.freeze({
@@ -185,8 +192,19 @@ export const worldData = Object.freeze({
       putOnBoard: 'Pôr no quadro: {label}',
       onBoard: '{n}º: {label}.',
       boardGoal: 'Monte o quadro da rotina: arraste os cartões até o quadro, na ordem.',
-      cluesIntro: 'Ande pelo bairro e encontre as lupas: cada uma mostra uma pista.',
-      findClues: 'Encontre as lupas com as pistas',
+      cluesIntro: 'As lupas estão em lugares diferentes do bairro. Cada lupa tira uma tampa da foto.',
+      findClues: 'Ache as lupas pelo bairro',
+      clueCard: 'Lupa {n} · {where}',
+      clueCardShort: 'Lupa {n}',
+      clueZoom: 'De perto: {label}',
+      clueFound: 'Pista {n}! {text}',
+      cluesCount: 'Pistas: {done} de {total}',
+      nowClues: 'Toque em uma lupa para o Noa ir até ela.',
+      nowReturn: 'Volte até {label} para contar o que você descobriu.',
+      cluesDone: 'Você achou as pistas!',
+      cluePhoto: 'Foto da história. Partes cobertas: {left}.',
+      cluePhotoDone: 'Foto da história, inteira.',
+      clueCover: 'Tampa {n}',
       photoIntro: 'Esta é uma foto de {name}.',
       howFeels: '{name}: {situation} Como {name} se sente?',
       calmCorner: 'Vamos montar um cantinho da calma aqui no banco? Os objetos estão no chão.',

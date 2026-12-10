@@ -26,8 +26,8 @@ import { createDetectiveChallenge } from './detectiveChallenge.js';
 const { messages } = emotionsData;
 const texts = messages.investigate;
 
-const SCENE_WIDTH = 240;
-const SCENE_HEIGHT = 160;
+const SCENE_WIDTH = 48; // cenas em pixel art (tools/art/draw_investigate48.py)
+const SCENE_HEIGHT = 40;
 const RATIO = SCENE_HEIGHT / SCENE_WIDTH;
 
 const placeIn = (node, { x, y, w, h }) => {

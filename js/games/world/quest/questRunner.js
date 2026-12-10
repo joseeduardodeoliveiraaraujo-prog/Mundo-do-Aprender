@@ -7,7 +7,8 @@
  *   order   montar uma sequência escolhendo cartões      { speaker, text ({n}), cards, check(ids, id) → { ok, reply? } }
  *   find    Noa anda até os alvos no mapa                { goal, targets: [{ spotId, label, reply, image?, needs?, wait? }], others? }
  *   carry   pegar itens no chão e levar até um lugar     { goal, near, to, items: [{ id, label, art|image, ok, reply }], required }
- *   clues   lupas espalhadas perto de `near`; cada uma conta uma pista e some { goal, near, clues: [{ id, label, reply, image? }] }
+ *   clues   lupas pelo bairro; cada uma destampa um pedaço da foto { goal, image, near, returnTo?,
+ *           clues: [{ id, n, label, text, area, place?: { x, y, where } }] } (sem `place`, perto de `near`)
  *   closeup cena de perto: a criança faz a atividade com as mãos { def, tasks, ordered?, goal?, actions?, checklist? } (ver closeup/closeup.js)
  *
  * Efeitos (soundEffects.js): pegar, entregar e achar. Resposta que não serve não tem efeito.
@@ -20,6 +21,7 @@
 import { fillTemplate } from '../../../components/text.js';
 import { markActivityCompleted } from '../../../progress.js';
 import { playEffect } from '../../../soundEffects.js';
+import { cropScene } from './sceneCrop.js';
 
 const STOPPED = Symbol('missão parada');
 /** Textos podem ser calculados na hora (ex.: a frase que está sendo montada). */
@@ -111,13 +113,65 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     hud.hide();
   }
 
+  // Pistas: cada lupa fica num lugar do bairro (`place`) e destampa um pedaço da foto no painel.
+  // Achada, o Noa conta a pista com o pedaço "de perto"; com todas, volta até `returnTo`.
   async function clues(step) {
-    const cells = world.freeCellsNear(step.near, step.clues.length);
-    await world.quest.add(step.clues.map((clue, index) => ({ id: `quest-${clue.id}`, label: clue.label, art: 'clue', ...cells[index] })));
-    await find({
-      ...step,
-      targets: step.clues.map((clue) => ({ ...clue, art: 'clue', spotId: `quest-${clue.id}`, onFound: () => world.quest.remove(`quest-${clue.id}`) })),
-    });
+    const total = step.clues.length;
+    const spotIdOf = (clue) => `quest-${clue.id}`;
+    const nameOf = (clue) => fillTemplate(clue.place ? texts.clueCard : texts.clueCardShort, { n: clue.n, where: clue.place?.where });
+    const spread = world.freeCellsNear(step.near, total);
+    const cells = step.clues.map((clue, index) => (clue.place && world.freeCellsNear(clue.place, 1)[0]) || spread[index] || step.near);
+    await world.quest.add(step.clues.map((clue, index) => ({ id: spotIdOf(clue), label: nameOf(clue), art: 'clue', ...cells[index] })));
+    const zooms = await Promise.all(step.clues.map((clue) => cropScene(step.image.src, clue.area)));
+    const back = step.returnTo ? world.spotById(step.returnTo) : null;
+    const found = new Set();
+    let opening = null; // a tampa que acabou de sair (some devagar, uma vez)
+    const cardOf = (clue, index) => (found.has(clue.id)
+      ? { label: clue.label, image: zooms[index] ?? undefined, art: zooms[index] ? undefined : 'clue', state: 'done', status: texts.foundShort }
+      : {
+        label: nameOf(clue), art: 'clue', state: 'todo', status: texts.goShort,
+        action: fillTemplate(texts.goTo, { label: nameOf(clue) }), onClick: () => world.goToSpot(spotIdOf(clue)),
+      });
+    const showHud = () => {
+      const all = found.size === total;
+      hud.show({
+        goal: step.goal,
+        counter: fillTemplate(texts.cluesCount, { done: found.size, total }),
+        photo: {
+          src: step.image.src,
+          alt: all ? texts.cluePhotoDone : fillTemplate(texts.cluePhoto, { left: total - found.size }),
+          covers: step.clues.map((clue) => ({ area: clue.area, label: String(clue.n), open: found.has(clue.id), opening: clue.id === opening })),
+        },
+        cards: step.clues.map(cardOf),
+        now: all && back
+          ? { text: fillTemplate(texts.nowReturn, back), action: { label: fillTemplate(texts.goTo, back), onClick: () => world.goToSpot(back.id) } }
+          : { text: texts.nowClues },
+      });
+      opening = null;
+    };
+    dialog.hide();
+    showHud();
+    while (found.size < total || back) {
+      const spot = await waitArrive();
+      const index = step.clues.findIndex((clue) => spotIdOf(clue) === spot.id);
+      const clue = step.clues[index];
+      if (clue && !found.has(clue.id)) {
+        found.add(clue.id);
+        opening = clue.id;
+        world.quest.remove(spot.id);
+        playEffect('found');
+        const zoom = zooms[index] && { src: zooms[index], alt: fillTemplate(texts.clueZoom, clue), frame: 'zoom' };
+        await say(step.speaker, fillTemplate(texts.clueFound, clue), zoom || undefined);
+        if (found.size === total && !back) break;
+      } else if (found.size === total && spot.id === back?.id) {
+        break;
+      } else {
+        await say(step.speaker, found.size === total ? fillTemplate(texts.nowReturn, back) : texts.notThis);
+      }
+      dialog.hide();
+      showHud();
+    }
+    hud.hide();
   }
 
   async function carry(step) {

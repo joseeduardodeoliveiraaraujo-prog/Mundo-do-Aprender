@@ -4,7 +4,8 @@
  * quanto ele cobre: ../dialogInset.js). Tem três partes, sempre na mesma ordem:
  *   1. o objetivo, um contador curto e "Parar o desafio";
  *   2. um cartão por item (desenho, nome e estado). O cartão é o próprio botão:
- *      cada item aparece uma vez só;
+ *      cada item aparece uma vez só. Nas pistas, a foto da história vem antes dos
+ *      cartões, com uma tampa numerada por pista que ainda falta;
  *   3. a faixa "Agora", com uma instrução e, se for o caso, um botão.
  * As cenas de perto usam o mesmo painel com a lista do que foi feito, o que acabou
  * de acontecer e botões de ação (`items`, `note`, `actions`).
@@ -17,6 +18,17 @@ import { createAtlasArt } from '../atlasArt.js';
 
 const CARD_ART = 40; // lado do desenho do cartão, em px
 const STATE_ICONS = { todo: 'hand', holding: 'arrowRight', done: 'check' };
+const COVER_ART = 16; // lupa da tampa (peça de 16 px do atlas, 1×)
+
+/** Tampa sobre uma parte da foto: número e lupa. `opening`: acabou de sair (some devagar, uma vez). */
+function createCover({ area, label, opening }) {
+  const cover = el('span', { className: `quest-hud__cover${opening ? ' is-opening' : ''}` }, [
+    el('span', { className: 'quest-hud__cover-number', text: label }),
+    createAtlasArt('clue', COVER_ART),
+  ]);
+  Object.assign(cover.style, { left: `${area.x}%`, top: `${area.y}%`, width: `${area.w}%`, height: `${area.h}%` });
+  return cover;
+}
 
 /** Um cartão de item. Só o que ainda pode ser escolhido (`onClick`) é botão. */
 function createCard({ label, image, art, state = 'todo', status, action, onClick }) {
@@ -40,6 +52,9 @@ function createCard({ label, image, art, state = 'todo', status, action, onClick
  */
 export function createQuestHud({ texts, onStop }) {
   const goal = el('p', { className: 'quest-hud__goal' });
+  const photoImage = el('img', { className: 'quest-hud__photo-image', attrs: { alt: '' } });
+  const covers = el('span', { className: 'quest-hud__covers', attrs: { 'aria-hidden': 'true' } });
+  const photo = el('figure', { className: 'quest-hud__photo', attrs: { hidden: true } }, [photoImage, covers]);
   const counter = el('p', { className: 'quest-hud__counter', attrs: { hidden: true } });
   const cards = el('ul', { className: 'quest-hud__cards', attrs: { role: 'list', hidden: true } });
   const list = el('ul', { className: 'quest-hud__list', attrs: { role: 'list', 'aria-label': texts.checklist } });
@@ -57,7 +72,7 @@ export function createQuestHud({ texts, onStop }) {
       counter,
       createButton({ label: texts.stop, variant: 'ghost', icon: 'pause', className: 'quest-hud__stop', onClick: onStop }),
     ]),
-    cards, list, note, buttons, now,
+    photo, cards, list, note, buttons, now,
   ]);
 
   return {
@@ -69,17 +84,26 @@ export function createQuestHud({ texts, onStop }) {
      * @param {Array<{ label: string, image?: string, art?: string, state?: 'todo'|'holding'|'done', status: string,
      *   action?: string, onClick?: () => void }>} [state.cards]  `action`: nome do botão para leitores de tela
      * @param {{ text: string, action?: { label: string, onClick: () => void } }} [state.now]
+     * @param {{ src: string, alt: string, covers: Array<{ area: { x: number, y: number, w: number, h: number },
+     *   label: string, open: boolean, opening?: boolean }> }} [state.photo]  pistas: a foto e as tampas
      * @param {Array<{ label: string, done: boolean }>} [state.items]  cenas de perto: lista do que foi feito
      * @param {string} [state.note]  cenas de perto: o que acabou de acontecer
      * @param {Array<{ label: string, onClick: () => void }>} [state.actions]  cenas de perto: botões
      */
-    show({ goal: text, counter: count, cards: cardList = [], now: nowState, items = [], note: noteText, actions = [] }) {
+    show({ goal: text, counter: count, photo: photoState, cards: cardList = [], now: nowState, items = [], note: noteText, actions = [] }) {
       // O teclado continua no mesmo cartão (ou no botão da faixa) depois de redesenhar.
       const focused = element.contains(document.activeElement) && !document.activeElement.closest('.quest-hud__stop');
       element.hidden = false;
       goal.textContent = text;
       counter.hidden = !count;
       counter.textContent = count ?? '';
+      photo.hidden = !photoState;
+      element.classList.toggle('quest-hud--photo', Boolean(photoState));
+      if (photoState) {
+        if (photoImage.getAttribute('src') !== photoState.src) photoImage.src = photoState.src;
+        photoImage.alt = photoState.alt;
+        covers.replaceChildren(...photoState.covers.filter((cover) => !cover.open || cover.opening).map(createCover));
+      }
       cards.hidden = cardList.length === 0;
       cards.replaceChildren(...cardList.map(createCard));
       list.hidden = items.length === 0;

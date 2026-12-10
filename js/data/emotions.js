@@ -15,7 +15,7 @@
  *   investigate  liga a lupa, toca nos elementos da cena para achar pistas e,
  *                no desafio final, coloca um rosto no balão do personagem e
  *                mostra qual pista ajudou
- *                character: { name, clue }; clues: [{ label, area, focus?, text, hint }]
+ *                character: { name, clue }; clues: [{ label, area, text, hint }]
  *                question; options: [{ emotion, fit: 'likely'|'possible'|'unlikely', message }]
  *   express      quem pergunta conta o que está acontecendo com ele, em primeira pessoa
  *                (no mapa, o colega Téo, na escola); options: ids de `expressions` (todas válidas)
@@ -125,7 +125,8 @@ const activities = Object.freeze([
 
   // ---------- Parte 2: Detetive das emoções ----------
   // area: retângulo do elemento investigável, em % da cena (x, y = canto superior esquerdo).
-  // focus (opcional): parte do elemento mostrada ampliada na lupa (padrão: a própria área).
+  // As cenas são pixel art de 48×40 (tools/art/draw_investigate48.py, que mostra as áreas em %);
+  // no mapa, cada área fica coberta por uma tampa até o Noa achar a lupa daquela pista.
   // character.clue: índice da pista que é o personagem (aparece no desafio final).
   {
     id: 'emotions-investigate-lost-toy',
@@ -134,27 +135,26 @@ const activities = Object.freeze([
     title: 'O brinquedo de Marina',
     instruction: 'Use a lupa para investigar a cena. Encontre 3 pistas sobre o que aconteceu com Marina.',
     image: {
-      src: `${SCENES}/lost-toy.svg`,
+      src: `${SCENES}/lost-toy.png`,
       alt: 'Marina está em pé perto de uma caixa de brinquedos aberta e vazia. Acima da caixa, o contorno de um ursinho e um ponto de interrogação.',
     },
     character: { name: 'Marina', clue: 0 },
     clues: [
       {
         label: 'Marina',
-        area: { x: 22, y: 16, w: 21, h: 68 },
-        focus: { x: 23, y: 21, w: 19, h: 30 },
+        area: { x: 6.25, y: 27.5, w: 39.58, h: 72.5 },
         text: 'Marina está olhando para a caixa. A boca dela está reta: ela não está sorrindo.',
         hint: 'Olhe para a menina.',
       },
       {
         label: 'A caixa de brinquedos',
-        area: { x: 57, y: 45, w: 31, h: 38 },
+        area: { x: 54.17, y: 47.5, w: 45.83, h: 52.5 },
         text: 'A caixa de brinquedos está aberta e vazia.',
         hint: 'Olhe para a caixa roxa.',
       },
       {
         label: 'O lugar do ursinho',
-        area: { x: 63, y: 6, w: 30, h: 32 },
+        area: { x: 58.33, y: 0, w: 41.67, h: 47.5 },
         text: 'O ursinho aparece só em pontilhado: ele sumiu. Era o brinquedo favorito de Marina.',
         hint: 'Olhe em cima da caixa, perto do ponto de interrogação.',
       },
@@ -173,27 +173,26 @@ const activities = Object.freeze([
     title: 'O barulho da noite',
     instruction: 'Use a lupa para investigar a cena. Encontre 3 pistas sobre o que aconteceu com Tom.',
     image: {
-      src: `${SCENES}/loud-noise.svg`,
-      alt: 'À noite, Tom está sentado na cama. Perto da porta aparecem ondas de som e a palavra BUM.',
+      src: `${SCENES}/loud-noise.png`,
+      alt: 'À noite, Tom está sentado na cama, encolhido. Pela janela aparece a lua. Perto da porta aparecem ondas de som e a palavra BUM.',
     },
     character: { name: 'Tom', clue: 2 },
     clues: [
       {
         label: 'A janela',
-        area: { x: 8, y: 10, w: 24, h: 30 },
+        area: { x: 0, y: 0, w: 29.17, h: 42.5 },
         text: 'Pela janela, dá para ver a lua. É de noite.',
         hint: 'Olhe para a janela, no alto, à esquerda.',
       },
       {
         label: 'O barulho',
-        area: { x: 56, y: 11, w: 24, h: 50 },
+        area: { x: 68.75, y: 0, w: 31.25, h: 75 },
         text: 'As ondas e a palavra BUM mostram um barulho muito alto, que veio de repente.',
         hint: 'Olhe para a palavra BUM.',
       },
       {
         label: 'Tom',
-        area: { x: 33, y: 14, w: 21, h: 62 },
-        focus: { x: 34, y: 14, w: 19, h: 30 },
+        area: { x: 29.17, y: 25, w: 39.58, h: 75 },
         text: 'Tom acordou e se sentou na cama, no meio da noite.',
         hint: 'Olhe para o menino na cama.',
       },
@@ -212,27 +211,26 @@ const activities = Object.freeze([
     title: 'A festa de Nina',
     instruction: 'Use a lupa para investigar a cena. Encontre 3 pistas sobre o que aconteceu com Nina.',
     image: {
-      src: `${SCENES}/surprise-party.svg`,
-      alt: 'Uma sala com bandeirinhas e balões. Nina está em pé e dois amigos estão ao lado dela.',
+      src: `${SCENES}/surprise-party.png`,
+      alt: 'Uma sala com bandeirinhas e balões. Nina está com a boca aberta e as mãos abertas. Dois amigos sorriem ao lado dela.',
     },
     character: { name: 'Nina', clue: 2 },
     clues: [
       {
         label: 'Os enfeites',
-        area: { x: 8, y: 6, w: 84, h: 22 },
+        area: { x: 0, y: 0, w: 100, h: 27.5 },
         text: 'A sala está enfeitada com bandeirinhas e balões.',
         hint: 'Olhe para o alto da sala.',
       },
       {
         label: 'Os amigos',
-        area: { x: 48, y: 36, w: 38, h: 53 },
+        area: { x: 50, y: 27.5, w: 50, h: 72.5 },
         text: 'Os amigos de Nina prepararam a festa para ela, em segredo.',
         hint: 'Olhe para as duas crianças à direita.',
       },
       {
         label: 'Nina',
-        area: { x: 20, y: 35, w: 22, h: 54 },
-        focus: { x: 21, y: 34, w: 20, h: 28 },
+        area: { x: 0, y: 27.5, w: 50, h: 72.5 },
         text: 'Nina acabou de entrar na sala. Ela não sabia da festa.',
         hint: 'Olhe para a menina de cabelo amarelo.',
       },
@@ -251,26 +249,26 @@ const activities = Object.freeze([
     title: 'A música de Pedro',
     instruction: 'Use a lupa para investigar a cena. Encontre 3 pistas sobre o que Pedro está fazendo.',
     image: {
-      src: `${SCENES}/calm-music.svg`,
-      alt: 'Pedro está deitado no sofá com fones de ouvido. Ao lado, notas musicais.',
+      src: `${SCENES}/calm-music.png`,
+      alt: 'Pedro está deitado no sofá, de olhos fechados e com fones de ouvido. No alto, notas musicais.',
     },
     character: { name: 'Pedro', clue: 0 },
     clues: [
       {
         label: 'Pedro',
-        area: { x: 17, y: 40, w: 22, h: 30 },
+        area: { x: 0, y: 22.5, w: 39.58, h: 77.5 },
         text: 'Pedro está usando fones de ouvido.',
         hint: 'Olhe para o menino deitado, à esquerda.',
       },
       {
         label: 'As notas musicais',
-        area: { x: 57, y: 10, w: 30, h: 34 },
+        area: { x: 39.58, y: 0, w: 60.42, h: 42.5 },
         text: 'As notas mostram que está tocando a música preferida dele, bem baixinho.',
         hint: 'Olhe para o alto, à direita.',
       },
       {
         label: 'O sofá',
-        area: { x: 41, y: 50, w: 48, h: 34 },
+        area: { x: 39.58, y: 42.5, w: 60.42, h: 57.5 },
         text: 'Pedro está deitado no sofá, descansando.',
         hint: 'Olhe para o sofá verde.',
       },
@@ -424,7 +422,7 @@ const messages = Object.freeze({
 
 export const emotionsData = Object.freeze({
   moduleId: 'emotions',
-  version: 8,
+  version: 9,
   emotions,
   expressions,
   parts,

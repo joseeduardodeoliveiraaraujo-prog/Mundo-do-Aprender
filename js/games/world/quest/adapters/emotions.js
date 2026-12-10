@@ -3,7 +3,8 @@
  *   recognize      a pessoa mostra a foto de alguém; depois, que emoção o rosto mostra?
  *                  (respostas com rosto em traço: o desenho da foto não se repete nos cartões)
  *   express        conversa: o que você poderia fazer ou dizer? (todas valem)
- *   investigate    procurar pistas (lupas) no mapa; depois, como a pessoa se sente?
+ *   investigate    achar as lupas pelo bairro (cada uma destampa um pedaço da foto); de volta
+ *                  a quem pediu, como a pessoa se sente?
  *   matchEmotions  conversa com cada amigo: como ele se sente?
  *   arrangeScene   levar objetos que acalmam até o banco (o tambor volta)
  */
@@ -42,20 +43,22 @@ export const emotionsAdapters = {
     })),
   }],
 
-  investigate: (activity, { speaker, spot, texts }) => {
-    const ids = activity.clues.map((_, index) => `clue-${index}`);
-    return [
-      { kind: 'say', speaker, text: activity.instruction.replace('Use a lupa para investigar a cena.', texts.cluesIntro), image: activity.image },
-      {
-        kind: 'clues', speaker, near: spot.cells[0], goal: texts.findClues,
-        clues: activity.clues.map((clue, index) => ({ id: ids[index], label: clue.label, reply: clue.text, image: activity.image })),
-      },
-      {
-        kind: 'choose', speaker, text: activity.question,
-        options: activity.options.map((o) => ({ ...emotionCard(o.emotion), ok: fits(o.fit), reply: o.message })),
-      },
-    ];
-  },
+  // As lupas ficam nos lugares de `bindings.clues` (js/data/world/world.js). O painel mostra a foto
+  // da história com uma tampa por pista; o Noa conta cada pista e, no fim, volta até quem pediu.
+  investigate: (activity, { speaker, spot, texts, bindings }) => [
+    { kind: 'say', speaker, text: activity.instruction.replace('Use a lupa para investigar a cena.', texts.cluesIntro) },
+    {
+      kind: 'clues', speaker: NOA, goal: texts.findClues, image: activity.image, near: spot.cells[0], returnTo: spot.id,
+      clues: activity.clues.map((clue, index) => ({
+        id: `clue-${index}`, n: index + 1, label: clue.label, area: clue.area, text: clue.text,
+        place: bindings.clues?.[index],
+      })),
+    },
+    {
+      kind: 'choose', speaker, text: `${texts.cluesDone} ${activity.question}`, image: activity.image,
+      options: activity.options.map((o) => ({ ...emotionCard(o.emotion), ok: fits(o.fit), reply: o.message })),
+    },
+  ],
 
   matchEmotions: (activity, { speaker, texts }) => activity.cards.map((friend) => ({
     kind: 'choose', speaker, image: { src: friend.image, alt: friend.situation },

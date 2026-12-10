@@ -99,6 +99,7 @@ FACES = {
     'thinking': ('side', 'side', 'one'),     # pensando
     'angry': ('narrow', 'grumpy', 'cross'),  # bravo, frustrado
     'scared': ('open', 'wavy', 'worried'),   # com medo
+    'glum': ('side', 'flat', 'worried'),     # olhando para o lado, boca reta (não está sorrindo)
 }
 
 

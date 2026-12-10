@@ -12,6 +12,7 @@
   --color-surface-muted: #efebe3;
   --color-pixel-panel: #fffaf0; /* fundo das molduras em pixel art (frame-panel.png) */
   --color-pixel-highlight: #f6ce74; /* destaque dourado do jogo (ex.: item na mão do Noa) */
+  --color-pixel-outline: #6b4b5b; /* contorno da pixel art (assets/images/world/PALETTE.md) */
   --color-text: #24263a;
   --color-text-muted: #51546b;
   --color-border: #e1dbcf;

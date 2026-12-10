@@ -16,7 +16,7 @@ import { createIcon } from '../../../components/icons.js';
 import { playEffect, playClip, stopClip } from '../../../soundEffects.js';
 
 /**
- * @param {{ texts: { continue: string, stop: string, conversation: string, answers: string }, onStop: () => void }} options
+ * @param {{ texts: { continue: string, stop: string, stopTalk: string, conversation: string, answers: string }, onStop: () => void }} options
  */
 export function createDialogBox({ texts, onStop }) {
   const face = el('img', { className: 'quest-dialog__face', attrs: { alt: '', width: 64, height: 64 } });
@@ -26,10 +26,11 @@ export function createDialogBox({ texts, onStop }) {
   const strip = el('ol', { className: 'quest-dialog__strip', attrs: { role: 'list', hidden: true } });
   const options = el('div', { className: 'quest-dialog__options', attrs: { role: 'group', 'aria-label': texts.answers } });
   const actions = el('div', { className: 'quest-dialog__actions' });
+  const stopButton = createButton({ label: texts.stop, variant: 'ghost', icon: 'pause', className: 'quest-dialog__stop', onClick: onStop });
   const element = el('section', { className: 'quest-dialog', attrs: { hidden: true, 'aria-label': texts.conversation } }, [
     face,
     el('div', { className: 'quest-dialog__body' }, [name, text, picture, strip, options, actions]),
-    createButton({ label: texts.stop, variant: 'ghost', icon: 'pause', className: 'quest-dialog__stop', onClick: onStop }),
+    stopButton,
   ]);
 
   let pending = null; // resolve da pergunta em aberto
@@ -97,8 +98,13 @@ export function createDialogBox({ texts, onStop }) {
       focusFirst();
       return new Promise((resolve) => { pending = resolve; });
     },
+    /** Texto do botão de sair: "Parar o desafio" na missão; `talk` numa conversa fora dela. */
+    setStopLabel(talk) {
+      stopButton.querySelector('.button__label').textContent = talk ? texts.stopTalk : texts.stop;
+    },
     hide() {
       element.hidden = true;
+      this.setStopLabel(false);
       stopClip();
     },
     /** Interrompe uma pergunta em aberto (missão parada). */

@@ -97,7 +97,6 @@ export function render(view) {
       if (newAnimal) menu.refresh();
       if (runner.handleArrive(spot)) return;
       if (hasTask(spot) && selected === spot) { startChallenge(); return; }
-      if (spot.ride && !runner.isActive) world.ride(spot.id); // balanço e gangorra: o Noa brinca uma vez
       selected = spot;
       const firstUse = !world.isUsed(spot.id);
       world.markUsed(spot.id);
@@ -105,12 +104,13 @@ export function render(view) {
       const who = speakerOf(spot);
       const sound = spot.animal && !spot.challenge ? animalSound(spot.animal) : null;
       const line = promptOf(spot, firstUse);
+      if (spot.ride && !runner.isActive) { startRide(spot, line); return; } // balanço e gangorra
       companion.say(newAnimal ? `${line} ${fillTemplate(texts.album.newSticker, spot)}` : line, 'happy', who === NOA ? null : { name: who.name, image: who.face }, sound);
     },
   });
 
   const nextButton = createNextStepButton({
-    data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || !board.hidden || closeup.isOpen,
+    data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || dialog.isOpen || !board.hidden || closeup.isOpen,
   });
   const menu = createWorldMenu({ data: worldData, world, texts });
   // Pausa a qualquer momento; ao fechar, o mapa só volta se nenhuma cena ou mesa estiver aberta.
@@ -142,7 +142,8 @@ export function render(view) {
     companion.show(sticker ? `${message} ${fillTemplate(texts.album.newSticker, playing)}` : message, 'happy');
     stage.surface.focus({ preventScroll: true });
   };
-  const dialog = createDialogBox({ texts: texts.quest, onStop: () => runner.stop() });
+  // Fora de uma missão, a caixa de conversa só abre no parquinho (startRide): "Parar" fecha a conversa.
+  const dialog = createDialogBox({ texts: texts.quest, onStop: () => (runner.isActive ? runner.stop() : dialog.cancel()) });
   const hud = createQuestHud({ texts: texts.quest, onStop: () => runner.stop() });
   const closeupHost = createCloseupHost();
   const closeup = createCloseup({
@@ -161,6 +162,26 @@ export function render(view) {
     explore.classList.add('world__explore--quest');
     runner.start(quest);
   };
+
+  /**
+   * O Noa brinca no brinquedo (rides.js). Com alguém para brincar junto, ele pergunta antes,
+   * na caixa de conversa, e a pessoa responde; cada fala espera "Continuar".
+   */
+  async function startRide(spot, line) {
+    const { ask, answer, partner } = spot.ride;
+    const friend = partner ? world.spotById(partner) : null;
+    if (ask && friend) {
+      world.pause();
+      dialog.setStopLabel(true);
+      const agreed = await dialog.say({ speaker: NOA, text: ask }) && await dialog.say({ speaker: speakerOf(friend), text: answer });
+      dialog.hide();
+      world.resume();
+      stage.surface.focus({ preventScroll: true });
+      if (!agreed) return;
+    }
+    world.ride(spot.id);
+    companion.say(line, 'happy');
+  }
 
   /** Começa o desafio do lugar: missão no mapa ou, se não houver tradução, a mesa sobre o mapa. */
   async function startChallenge() {

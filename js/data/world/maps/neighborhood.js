@@ -412,6 +412,8 @@ export const neighborhoodMap = Object.freeze({
         times: 3,
         still: 'seesawRide2',
         partner: 'hood-play',
+        ask: 'Caio, você quer brincar de gangorra comigo?',
+        answer: 'Quero! Eu sento do outro lado.',
       },
     },
     {

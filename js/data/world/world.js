@@ -160,6 +160,7 @@ export const worldData = Object.freeze({
       answers: 'Respostas',
       continue: 'Continuar',
       stop: 'Parar o desafio',
+      stopTalk: 'Sair da conversa', // conversa fora de missão (no parquinho)
       goal: 'Objetivo do desafio',
       checklist: 'O que falta',
       done: 'Conseguimos! Você ganhou uma estrela.',

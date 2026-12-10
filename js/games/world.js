@@ -84,7 +84,7 @@ export function render(view) {
       place.textContent = map.name;
       stage.surface.setAttribute('aria-label', fillTemplate(texts.stageLabel, { place: map.name }));
       menu.showPlaces(map);
-      saveWorldState(world.getState());
+      saveWorldState(world.getState(), worldData.version);
     },
     onNearChange: (spot) => {
       near = spot;
@@ -157,7 +157,7 @@ export function render(view) {
     const spot = hasTask(near) ? near : selected;
     playing = spot;
     if (!hasTask(spot) || runner.isActive || !board.hidden) return;
-    saveWorldState(world.getState());
+    saveWorldState(world.getState(), worldData.version);
     startButton.hidden = true;
     hadSticker = hasSticker(spot);
     nextButton.hidden = true; // no desafio, o botão não teria o que fazer: some e volta no fim
@@ -210,7 +210,7 @@ export function render(view) {
   const unwatchInset = watchDialogInset({
     stage: stage.element, panels: [dialog.element, hud.element], gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),
   });
-  const save = () => saveWorldState(world.getState());
+  const save = () => saveWorldState(world.getState(), worldData.version);
   window.addEventListener('pagehide', save);
 
   view.append(el('section', { className: 'world', dataset: { module: 'routine' } }, [

@@ -62,7 +62,7 @@ export const schoolMap = Object.freeze({
       x: 8,
       y: 9,
       to: 'neighborhood',
-      spawn: { x: 27, y: 7 },
+      spawn: { x: 40, y: 11 },
       facing: 'down',
       label: 'Sair para o bairro',
     },

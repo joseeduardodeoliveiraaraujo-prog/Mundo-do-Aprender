@@ -61,7 +61,7 @@ house = {
         {'art': 'wallShelf', 'x': 4, 'y': 0, 'solid': 'none'}, {'art': 'bookshelf', 'x': 1, 'y': 6},
         {'art': 'armchair', 'x': 14, 'y': 7},
     ],
-    'doors': [{'x': 8, 'y': 10, 'to': 'neighborhood', 'spawn': {'x': 6, 'y': 7}, 'facing': 'down', 'label': 'Sair para o bairro'}],
+    'doors': [{'x': 8, 'y': 10, 'to': 'neighborhood', 'spawn': {'x': 7, 'y': 11}, 'facing': 'down', 'label': 'Sair para o bairro'}],
     'spots': [
         {'id': 'house-alarm', 'label': 'Despertador', 'art': 'alarmRinging', 'usedArt': 'alarmQuiet', 'x': 2, 'y': 1, 'lift': 7,
          'prompt': 'Desliguei o despertador. Bom dia! Vamos começar a manhã?', 'challenge': {'module': 'routine', 'part': 'wake'}},
@@ -92,117 +92,132 @@ house = {
 }
 
 # =====================================================================
-# Bairro (40 × 28): ilha de grama com ruas de pedra, praça de terra, rio à direita
+# Bairro (64 × 44): ilha de grama com ruas de pedra, praça de terra com parquinho, rio à direita.
+# Os lugares ficam na mesma posição uns em relação aos outros desde o mapa de 40 × 28:
+# casas e escola no alto, praça no meio, fazendinha embaixo à esquerda, zoológico embaixo à
+# direita e o rio do lado direito. Planta em design/mundo-aprender.pen (seção 11).
+# As ruas principais têm 3 blocos; os caminhos das porteiras e a ponte têm 2 (largura das peças).
 # =====================================================================
 random.seed(11)
-W, H = 40, 28
+W, H = 64, 44
 g = [['~'] * W for _ in range(H)]
 def fill(x0, y0, x1, y1, ch):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1): g[y][x] = ch
-# ilha principal e margem do rio, com contorno irregular
-fill(1, 1, 32, 26, 'g'); fill(35, 1, 38, 26, 'g')
-for y in range(1, 27):
-    for x in list(range(1, 3)) + list(range(31, 33)) + list(range(35, 37)) + list(range(37, 39)):
-        if random.random() < 0.18 and g[y][x] == 'g' and x in (1, 32, 35, 38): g[y][x] = '~'
-for x in range(1, 39):
-    for y in (1, 26):
+# ilha principal e margem do rio (o rio fica nas colunas 53 e 54), com contorno irregular
+fill(1, 1, 52, 42, 'g'); fill(55, 1, 62, 42, 'g')
+for y in range(1, 43):
+    for x in (1, 52, 55, 62):
+        if random.random() < 0.18: g[y][x] = '~'
+for x in range(1, 63):
+    for y in (1, 42):
         if random.random() < 0.2 and g[y][x] == 'g': g[y][x] = '~'
-# ponte sobre o rio
-for x in range(33, 35):
-    g[8][x] = g[9][x] = 'B'      # ponte da largura da rua (2 linhas)
-# ruas de pedra (a grama aparece entre as pedras) e praça de terra
-fill(3, 8, 32, 9, 's')               # rua principal até a ponte
-fill(35, 8, 37, 9, 's')              # chegada do outro lado da ponte
-fill(6, 7, 6, 7, 's')                # porta da casa do Noa
-fill(27, 7, 27, 7, 's')              # porta da escola
-fill(11, 7, 11, 7, 's')              # porta da casa da Lia
-fill(17, 10, 18, 25, 's')            # rua para o sul
-fill(7, 10, 8, 15, 's')              # caminho da fazendinha
-fill(26, 10, 27, 17, 's')            # caminho do zoológico
-fill(12, 12, 23, 17, 'p')            # praça
+fill(55, 18, 55, 22, 'g')            # margem inteira onde fica a tartaruga
+# ponte sobre o rio (2 colunas × 2 linhas, o tamanho da peça)
+fill(53, 14, 54, 15, 'B')
+# ruas de pedra (a grama aparece entre as pedras)
+fill(3, 13, 52, 15, 's')             # rua principal até a ponte
+fill(55, 14, 60, 15, 's')            # chegada do outro lado da ponte
+fill(7, 11, 7, 12, 's')              # porta da casa do Noa
+fill(14, 11, 14, 12, 's')            # porta da casa da Lia
+fill(40, 11, 40, 12, 's')            # porta da escola
+fill(27, 16, 29, 40, 's')            # rua para o sul
+fill(9, 16, 10, 28, 's')             # caminho da fazendinha
+fill(41, 16, 42, 28, 's')            # caminho do zoológico
+# praça de terra (cobre a rua sul), parquinho de areia, pátio da escola e trilha do rio
+fill(17, 18, 39, 27, 'p')
+fill(31, 19, 38, 26, 'a')
+fill(45, 6, 50, 11, 'p')
+fill(58, 16, 59, 36, 'p')
+# fazendinha (cercado de x 2 a 23, y 29 a 41, a mesma linha do zoológico): lago dos patos
+FARM = (2, 29, 23, 41)
+fill(12, 37, 16, 39, '~')
+# zoológico (cercado de x 33 a 51, y 29 a 41): corredor de pedra até o fundo e um recinto por animal
+ZOO = (33, 29, 51, 41)
+fill(41, 30, 42, 40, 's')            # corredor
+fill(34, 30, 39, 34, 'p')            # recinto do leão: terra, pedra e capim seco
+fill(44, 30, 50, 34, 'p')            # recinto do elefante: terra, feno e laguinho
+fill(48, 33, 50, 34, '~')            # laguinho do elefante
 ground = [''.join(r) for r in g]
 
 trees = []
 def tree(art, x, y): trees.append({'art': art, 'x': x, 'y': y})
-# fileira no topo (atrás): árvores grandes; em cima da escola, menores (a escola começa na linha 2)
-for x in range(1, 20, 3):
+# fileira no topo (atrás das casas) e no alto da outra margem
+for x in range(1, 50, 3):
     tree('treeOakFruit' if x % 2 else 'treeOak', x, 0)
-for (x, a) in [(22, 'treePine'), (24, 'treeBig'), (27, 'treeApple'), (30, 'treePine')]:
+for (x, a) in [(56, 'treePine'), (59, 'treeOak')]:
     tree(a, x, 0)
-for (x, y, a) in [(1, 10, 'treeTall'), (1, 13, 'treeBig'), (21, 3, 'treeApple'), (15, 3, 'treeTall'), (29, 10, 'treeOak'),
-                  (10, 11, 'treeTall'), (24, 11, 'treeTall'), (13, 18, 'treeOak'), (19, 20, 'treeOakFruit'), (14, 23, 'treeTall'),
-                  (36, 3, 'treeBig'), (38, 6, 'treeTall'), (35, 16, 'treeOakFruit'), (37, 21, 'treeBig'), (35, 23, 'treePine'),
-                  (30, 24, 'treeTall'), (19, 4, 'bush')]:
+for (x, y, a) in [
+    (2, 9, 'treeBig'), (11, 5, 'treeTall'), (19, 7, 'treeTall'),                           # entre as casas
+    (22, 5, 'treeApple'), (30, 6, 'treeTall'), (26, 9, 'bush'), (33, 9, 'bush'),           # jardim
+    (2, 17, 'treeOak'), (5, 19, 'treePine'), (2, 22, 'treeBig'), (6, 24, 'treeTall'), (3, 25, 'treePine'),  # bosque
+    (13, 19, 'treeOak'), (14, 24, 'treeTall'),                                             # lado da praça
+    (24, 30, 'treeOak'), (25, 35, 'treeTall'), (31, 31, 'treeTall'),                       # rua sul
+    (48, 18, 'treeOakFruit'), (45, 24, 'treeBig'), (50, 25, 'treeTall'),                   # gramado do rio
+    (58, 6, 'treeBig'), (61, 10, 'treeTall'), (61, 18, 'treeTall'), (56, 24, 'treeApple'), # outra margem
+    (56, 27, 'treePine'), (60, 28, 'treeBig'), (56, 32, 'treeBig'), (60, 33, 'treePine'),  # mata do rio
+    (56, 37, 'treePine'), (60, 38, 'treeOakFruit'), (57, 40, 'treeTall'),
+]:
     tree(a, x, y)
 decor = []
 def d(art, x, y, solid='none'): decor.append({'art': art, 'x': x, 'y': y, 'solid': solid})
-for (x, y, a) in [(4, 11, 'flowerPink'), (5, 12, 'flowersYellow'), (11, 7, 'flowerBlue'), (13, 6, 'flowersPink'), (20, 6, 'flowerYellow'),
-                  (23, 10, 'mushroom'), (29, 6, 'flowersYellow'), (3, 6, 'sprouts'), (31, 15, 'flowerPink'), (12, 18, 'flowersYellow'),
-                  (22, 18, 'flowerBlue'), (16, 21, 'mushroomBig'), (16, 22, 'flowersPink'), (24, 15, 'leaves'), (10, 9, 'leaves'),
-                  (37, 11, 'mushroomPurple'), (36, 19, 'flowersPink'), (38, 15, 'flowerBlue'),
-                  # canteiros nos gramados vazios (entre as casas e dos lados da praça)
-                  (16, 5, 'flowersYellow'), (19, 5, 'flowerPink'), (17, 6, 'flowerBlue'),
-                  (3, 9, 'flowersYellow'), (6, 10, 'flowerBlue'), (9, 12, 'flowersPink'), (11, 12, 'flowersPink'),
-                  (25, 9, 'flowersPink'), (28, 12, 'flowersYellow'), (29, 9, 'flowerBlue'), (24, 12, 'flowersYellow')]:
+# flores em canteiros (grupos)
+for (x, y, a) in [
+    (4, 12, 'flowerPatchYellow'), (9, 12, 'flowerPatchBlue'), (12, 12, 'flowerPatchMix'), (16, 12, 'flowerPatchPink'),   # frente das casas
+    (21, 8, 'flowerPatchYellow'), (24, 10, 'flowerPatchMix'), (28, 7, 'flowerPatchBlue'), (29, 11, 'flowerPatchPink'),   # jardim
+    (25, 6, 'flowerPatchPink'), (32, 6, 'flowerPatchYellow'), (35, 12, 'flowerPatchMix'), (44, 12, 'flowerPatchYellow'),
+    (5, 16, 'flowerPatchPink'), (12, 17, 'flowerPatchYellow'), (15, 17, 'flowerPatchBlue'), (15, 28, 'flowerPatchMix'), (20, 28, 'flowerPatchPink'),  # em volta da praça
+    (24, 17, 'flowerPatchMix'), (33, 17, 'flowerPatchYellow'), (40, 20, 'flowerPatchPink'), (44, 17, 'flowerPatchBlue'),
+    (46, 21, 'flowerPatchMix'), (49, 23, 'flowerPatchYellow'), (47, 27, 'flowerPatchPink'),                              # gramado do rio
+    (25, 38, 'flowerPatchPink'), (26, 41, 'flowerPatchYellow'), (31, 38, 'flowerPatchBlue'), (32, 41, 'flowerPatchMix'), # cantinho da Bia
+    (31, 35, 'flowerPatchYellow'), (25, 31, 'flowerPatchBlue'),
+    (57, 12, 'flowerPatchPink'), (61, 16, 'flowerPatchBlue'), (56, 22, 'flowerPatchMix'), (61, 25, 'flowerPatchYellow'), # outra margem
+    (4, 5, 'sprouts'), (36, 17, 'leaves'), (13, 16, 'leaves'), (30, 28, 'mushroom'), (24, 33, 'mushroomBig'),
+    (4, 23, 'mushroomPurple'), (57, 31, 'mushroom'), (61, 36, 'mushroomPurple'), (47, 20, 'leaves'),
+]:
     d(a, x, y)
 # objetos do bairro (tools/atlas/props.py): bloqueiam só o bloco de baixo
 props = [{'art': a, 'x': x, 'y': y} for (a, x, y) in [
-    ('mailbox', 5, 7), ('barrel', 3, 5), ('crate', 9, 6), ('barrel', 14, 6), ('pot', 14, 5),   # casas
-    ('pot', 26, 7), ('pot', 28, 7),                                                            # porta da escola
-    ('lampPost', 16, 6), ('lampPost', 30, 6), ('lampPost', 12, 11), ('lampPost', 23, 11),      # rua e praça
-    ('barrel', 31, 7), ('hayBale', 4, 24), ('hayBale', 5, 24),                                  # ponte e fazendinha
+    ('mailbox', 6, 11), ('barrel', 4, 9), ('crate', 10, 10), ('barrel', 17, 10), ('pot', 17, 9),   # casas
+    ('pot', 39, 11), ('pot', 41, 11),                                                              # porta da escola
+    ('lampPost', 20, 10), ('lampPost', 35, 10), ('lampPost', 16, 16), ('lampPost', 40, 17),        # rua e praça
+    ('lampPost', 26, 35), ('barrel', 51, 12), ('crate', 44, 10),                                   # rua sul, ponte e pátio
 ]]
-# flores em canteiros (grupos), no lugar das flores soltas
-PATCHES = {'flowerPink': 'flowerPatchPink', 'flowersPink': 'flowerPatchMix', 'flowerYellow': 'flowerPatchYellow',
-           'flowersYellow': 'flowerPatchYellow', 'flowerBlue': 'flowerPatchBlue'}
-for item in decor:
-    item['art'] = PATCHES.get(item['art'], item['art'])
 # tufos de grama e pedrinhas espalhados na grama livre (sorteio fixo: o mapa é sempre igual)
 taken = {(o['x'], o['y']) for o in decor + trees + props} | {(o['x'], o['y'] + 1) for o in props}
-for y in range(2, 26):
-    for x in range(2, 32):
+for y in range(2, 42):
+    for x in range(2, 62):
         if g[y][x] == 'g' and (x, y) not in taken and random.random() < 0.06:
             d(random.choice(['grassTuft0', 'grassTuft1', 'grassTuft0', 'pebbles']), x, y)
-decor[:] = [o for o in decor if g[o['y']][o['x']] != 's']   # nada de flor em cima das pedras da rua
-for (x, y, a) in [(20, 23, 'rockBig'), (31, 20, 'rockSmall'), (2, 23, 'rock'), (11, 23, 'stump'), (33, 4, 'lily'), (34, 20, 'lilyBig'),
-                  (33, 23, 'lily')]:
+for (x, y, a) in [(22, 36, 'rockBig'), (51, 28, 'rockSmall'), (7, 27, 'rock'), (12, 21, 'stump'), (32, 36, 'stump'), (61, 21, 'rockBig'),
+                  (53, 6, 'lily'), (54, 22, 'lilyBig'), (53, 33, 'lily'), (54, 39, 'lilyBig'), (13, 38, 'lily'), (15, 37, 'lilyBig'), (50, 34, 'lily')]:
     d(a, x, y, 'base' if a in ('rockBig', 'stump') else 'none')
-d('bridge', 33, 8)   # tools/atlas/props.py: cobre só a água (colunas 33 e 34)
+d('bridge', 53, 14)   # tools/atlas/props.py: cobre só a água (colunas 53 e 54)
 farm_objects = [
-    {'art': 'gardenBed', 'x': 9, 'y': 18, 'solid': 'none'},   # canteiro embaixo das plantas
-    {'art': 'chickenHouse', 'x': 3, 'y': 21},
-    {'art': 'cropWheat', 'x': 9, 'y': 18}, {'art': 'cropWheat', 'x': 10, 'y': 18}, {'art': 'cropCorn', 'x': 11, 'y': 18},
-    {'art': 'cropCorn', 'x': 9, 'y': 19}, {'art': 'cropSprout', 'x': 10, 'y': 19}, {'art': 'cropSprout', 'x': 11, 'y': 19},
-    {'art': 'cropSprout', 'x': 9, 'y': 20}, {'art': 'cropWheat', 'x': 10, 'y': 20}, {'art': 'cropCorn', 'x': 11, 'y': 20},
-    {'art': 'sunflower', 'x': 11, 'y': 22},
+    {'art': 'gardenBed', 'x': 14, 'y': 31, 'solid': 'none'}, {'art': 'gardenBed', 'x': 18, 'y': 31, 'solid': 'none'},   # canteiros embaixo das plantas
+    {'art': 'chickenHouse', 'x': 4, 'y': 36},
+    {'art': 'sunflower', 'x': 13, 'y': 34}, {'art': 'sunflower', 'x': 21, 'y': 34},
+    {'art': 'hayBale', 'x': 20, 'y': 39}, {'art': 'hayBale', 'x': 21, 'y': 39}, {'art': 'hayBale', 'x': 7, 'y': 34},
+] + [
+    {'art': crop, 'x': x0 + i, 'y': 31 + row}
+    for x0, rows in [(14, ['cropWheat cropWheat cropCorn', 'cropCorn cropSprout cropSprout', 'cropSprout cropWheat cropCorn']),
+                     (18, ['cropCorn cropSprout cropWheat', 'cropWheat cropCorn cropSprout', 'cropSprout cropCorn cropWheat'])]
+    for row, line in enumerate(rows) for i, crop in enumerate(line.split())
 ]
-# Zoológico (cercado de x 20 a 32, y 18 a 25): portal na entrada, corredor de pedra até o fundo
-# e um recinto por animal, cada um com a plaquinha do animal virada para o corredor.
-# Feito depois do sorteio dos tufos, para não mudar a grama do resto do mapa.
-ZOO = (20, 18, 32, 25)
-inside_zoo = lambda o: ZOO[0] <= o['x'] <= ZOO[2] and ZOO[1] <= o['y'] <= ZOO[3]
-trees[:] = [o for o in trees if not (o['x'], o['y']) == (19, 20)] + [{'art': 'treeTall', 'x': 19, 'y': 20}]
-decor[:] = [o for o in decor if not inside_zoo(o)]
-fill(21, 19, 31, 24, 'g')            # chão do cercado
-fill(26, 19, 27, 24, 's')            # corredor do zoológico
-fill(21, 19, 25, 21, 'p')            # recinto do leão: terra, pedra e capim seco
-fill(28, 19, 31, 21, 'p')            # recinto do elefante: terra, feno e laguinho
-fill(30, 22, 31, 23, '~')            # laguinho do elefante
-ground = [''.join(r) for r in g]
-for (x, y) in [(21, 19), (24, 19), (21, 21), (22, 24), (21, 24)]:
-    d('savannaGrass', x, y)
-d('lily', 31, 23)
 zoo_objects = [
-    {'art': 'zooArch', 'x': 25, 'y': 15, 'solid': 'pass'},       # portal sobre o portão (não bloqueia; o Noa passa por trás)
-    {'art': 'rockLarge', 'x': 24, 'y': 20},                       # pedra do leão
-    {'art': 'acacia', 'x': 21, 'y': 22},                          # árvore da savana, da girafa
-    {'art': 'hayBale', 'x': 30, 'y': 19},                         # feno do elefante
-    {'art': 'bush', 'x': 29, 'y': 24},
-    {'art': 'plaqueLion', 'x': 25, 'y': 21},                      # plaquinhas viradas para o corredor
-    {'art': 'plaqueGiraffe', 'x': 25, 'y': 24},
-    {'art': 'plaqueElephant', 'x': 28, 'y': 21},
+    {'art': 'zooArch', 'x': 40, 'y': 26, 'solid': 'pass'},       # portal sobre o portão (não bloqueia; o Noa passa por trás)
+    {'art': 'rockLarge', 'x': 38, 'y': 33},                       # pedra do leão
+    {'art': 'acacia', 'x': 34, 'y': 36},                          # árvore da savana, da girafa
+    {'art': 'hayBale', 'x': 48, 'y': 30},                         # feno do elefante
+    {'art': 'bush', 'x': 47, 'y': 39}, {'art': 'bush', 'x': 50, 'y': 37},   # recinto livre
+    {'art': 'plaqueLion', 'x': 40, 'y': 33},                      # plaquinhas viradas para o corredor
+    {'art': 'plaqueGiraffe', 'x': 40, 'y': 39},
+    {'art': 'plaqueElephant', 'x': 43, 'y': 33},
 ]
+inside = lambda box, o: box[0] <= o['x'] <= box[2] and box[1] <= o['y'] <= box[3]
+decor[:] = [o for o in decor if g[o['y']][o['x']] not in 'sa' and not (inside(ZOO, o) and o['art'] != 'lily')]   # nada em cima das pedras, da areia e dos recintos
+for (x, y) in [(34, 30), (39, 30), (34, 34), (35, 40), (38, 40), (34, 39), (39, 36)]:
+    d('savannaGrass', x, y)
 
 hood = {
     'id': 'neighborhood', 'name': 'Bairro do Noa',
@@ -214,62 +229,68 @@ hood = {
         'B': {},
         'g': {'terrains': ['grass']},
         'p': {'terrains': ['grass', 'dirt']},
+        'a': {'terrains': ['grass', 'dirt', 'sand']},
         's': {'terrains': ['grass'], 'tile': ['pathStone0', 'pathStone1', 'pathStone2']},
     },
     'buildings': [
-        {'x': 4, 'y': 3, 'w': 5, 'h': 4, 'door': 2, 'art': 'houseNoa'},     # casa do Noa: porta em (6, 6)
-        {'x': 10, 'y': 3, 'w': 4, 'h': 4, 'door': 1, 'art': 'houseNeighbor'},    # casa do vizinho
-        {'x': 24, 'y': 2, 'w': 6, 'h': 5, 'door': 3, 'art': 'school'},    # escola: porta em (27, 6)
+        {'x': 5, 'y': 7, 'w': 5, 'h': 4, 'door': 2, 'art': 'houseNoa'},          # casa do Noa: porta em (7, 10)
+        {'x': 13, 'y': 7, 'w': 4, 'h': 4, 'door': 1, 'art': 'houseNeighbor'},    # casa da Lia: porta em (14, 10)
+        {'x': 37, 'y': 6, 'w': 6, 'h': 5, 'door': 3, 'art': 'school'},           # escola: porta em (40, 10)
     ],
     'fences': [
-        {'x': 2, 'y': 16, 'w': 11, 'h': 10, 'gaps': [[7, 16], [8, 16]]},
-        {'x': 20, 'y': 18, 'w': 13, 'h': 8, 'gaps': [[26, 18], [27, 18]]},
+        {'x': 2, 'y': 29, 'w': 22, 'h': 13, 'gaps': [[9, 29], [10, 29]]},
+        {'x': 33, 'y': 29, 'w': 19, 'h': 13, 'gaps': [[41, 29], [42, 29]]},
     ],
     'objects': trees + decor + props + farm_objects + zoo_objects,
     'doors': [
-        {'x': 6, 'y': 6, 'to': 'house', 'spawn': {'x': 8, 'y': 9}, 'facing': 'up', 'label': 'Entrar em casa'},
-        {'x': 11, 'y': 6, 'to': 'neighbor', 'spawn': {'x': 6, 'y': 7}, 'facing': 'up', 'label': 'Entrar na casa da Lia'},
-        {'x': 27, 'y': 6, 'to': 'school', 'spawn': {'x': 8, 'y': 8}, 'facing': 'up', 'label': 'Entrar na escola'},
+        {'x': 7, 'y': 10, 'to': 'house', 'spawn': {'x': 8, 'y': 9}, 'facing': 'up', 'label': 'Entrar em casa'},
+        {'x': 14, 'y': 10, 'to': 'neighbor', 'spawn': {'x': 6, 'y': 7}, 'facing': 'up', 'label': 'Entrar na casa da Lia'},
+        {'x': 40, 'y': 10, 'to': 'school', 'spawn': {'x': 8, 'y': 8}, 'facing': 'up', 'label': 'Entrar na escola'},
     ],
     'spots': [
-        {'id': 'hood-detective', 'label': 'Amigo Davi', 'art': 'personDavi', 'x': 37, 'y': 14,
+        {'id': 'hood-detective', 'label': 'Amigo Davi', 'art': 'personDavi', 'x': 60, 'y': 22,
          'prompt': 'Oi, eu sou o Davi. Vamos ser detetives e descobrir como as pessoas se sentem?', 'challenge': {'module': 'emotions', 'part': 'situation'}},
-        {'id': 'hood-bench', 'label': 'Banco da praça', 'art': 'bench', 'x': 13, 'y': 16,
+        {'id': 'hood-bench', 'label': 'Banco da praça', 'art': 'bench', 'x': 19, 'y': 26,
          'prompt': 'Um banco calmo para sentar. Aqui é um bom lugar para ficar calmo.', 'challenge': {'module': 'emotions', 'part': 'calm'}},
-        {'id': 'hood-play', 'label': 'Amigo Caio', 'name': 'Caio', 'art': 'personKid', 'x': 15, 'y': 15,
+        {'id': 'hood-play', 'label': 'Amigo Caio', 'name': 'Caio', 'art': 'personKid', 'x': 37, 'y': 21,
          'prompt': 'Oi, eu sou o Caio. Estou brincando. Vamos aprender a entrar na brincadeira?', 'challenge': {'module': 'communication', 'part': 'play'}},
-        {'id': 'hood-friend', 'label': 'Amiga Bia', 'art': 'personBia', 'x': 19, 'y': 24,
+        # Parquinho da praça (tools/atlas/playground.py): brinquedos parados, só com a fala do Noa.
+        {'id': 'hood-swing', 'label': 'Balanço', 'art': 'swing', 'x': 32, 'y': 20,
+         'prompt': 'Um balanço. Ele vai para a frente e para trás.'},
+        {'id': 'hood-seesaw', 'label': 'Gangorra', 'art': 'seesaw', 'x': 34, 'y': 23,
+         'prompt': 'Uma gangorra. Um lado sobe e o outro lado desce.'},
+        {'id': 'hood-friend', 'label': 'Amiga Bia', 'art': 'personBia', 'x': 30, 'y': 40,
          'prompt': 'Oi, eu sou a Bia. Vamos contar o que a gente sente?', 'challenge': {'module': 'communication', 'part': 'feelings'}},
-        {'id': 'hood-farmer', 'label': 'Fazendeiro Zé', 'art': 'personFarmer', 'x': 10, 'y': 17,
+        {'id': 'hood-farmer', 'label': 'Fazendeiro Zé', 'art': 'personFarmer', 'x': 12, 'y': 30,
          'prompt': 'Bem-vindo à fazendinha! Vamos conhecer os animais daqui?', 'challenge': {'module': 'animals', 'part': 'farm'}},
-        {'id': 'hood-farm-sign', 'label': 'Placa dos animais', 'art': 'sign', 'x': 10, 'y': 15,
+        {'id': 'hood-farm-sign', 'label': 'Placa dos animais', 'art': 'sign', 'x': 12, 'y': 28,
          'prompt': 'A placa mostra onde cada animal vive. Vamos ajudar os animais?', 'challenge': {'module': 'animals', 'part': 'homes'}},
-        {'id': 'hood-zoo', 'label': 'Tratador Rui', 'name': 'Rui', 'art': 'personKeeper', 'x': 25, 'y': 19,
+        {'id': 'hood-zoo', 'label': 'Tratador Rui', 'name': 'Rui', 'art': 'personKeeper', 'x': 40, 'y': 30,
          'prompt': 'Oi, eu sou o Rui, tratador do zoológico. Vamos ver os animais da savana?', 'challenge': {'module': 'animals', 'part': 'savanna'}},
         # Caminho fechado: a ponte quebrada (quebra-cabeça em js/data/world/closeups/bridge.js).
         # Fica por cima da ponte inteira e bloqueia a passagem até ser consertada.
         # Porteiras trancadas (quebra-cabeças em js/data/world/gates.js): o Zé e o Rui ficam do lado de dentro,
         # porque as atividades deles levam o Noa até os animais cercados.
-        {'id': 'hood-farm-gate', 'label': 'Porteira da fazendinha', 'art': 'farmGate', 'x': 7, 'y': 16, 'solid': 'all', 'gate': 'farm',
+        {'id': 'hood-farm-gate', 'label': 'Porteira da fazendinha', 'art': 'farmGate', 'x': 9, 'y': 29, 'solid': 'all', 'gate': 'farm',
          'prompt': 'A porteira da fazendinha está trancada com um cadeado.'},
-        {'id': 'hood-zoo-gate', 'label': 'Portão do zoológico', 'art': 'zooGate', 'x': 26, 'y': 18, 'solid': 'all', 'gate': 'zoo',
+        {'id': 'hood-zoo-gate', 'label': 'Portão do zoológico', 'art': 'zooGate', 'x': 41, 'y': 29, 'solid': 'all', 'gate': 'zoo',
          'prompt': 'O portão do zoológico tem um cadeado diferente: tem sombras de animais.'},
-        {'id': 'hood-bridge', 'label': 'Ponte quebrada', 'art': 'bridgeBroken', 'x': 33, 'y': 8, 'solid': 'all', 'gate': 'bridge',
+        {'id': 'hood-bridge', 'label': 'Ponte quebrada', 'art': 'bridgeBroken', 'x': 53, 'y': 14, 'solid': 'all', 'gate': 'bridge',
          'prompt': 'A ponte quebrou. Faltam tábuas. Não dá para atravessar o rio.'},
-        {'id': 'hood-river', 'label': 'Placa do rio', 'art': 'sign', 'x': 36, 'y': 10,
+        {'id': 'hood-river', 'label': 'Placa do rio', 'art': 'sign', 'x': 57, 'y': 17,
          'prompt': 'O rio e as árvores. Vamos procurar os animais que vivem aqui?', 'challenge': {'module': 'animals', 'part': 'river'}},
         # Animais: tocar mostra o nome, o som e uma curiosidade (dados do módulo de animais).
-        {'id': 'hood-animal-cow', 'label': 'Vaca', 'art': 'cow', 'x': 4, 'y': 17, 'animal': 'cow'},
-        {'id': 'hood-animal-horse', 'label': 'Cavalo', 'art': 'horse', 'x': 7, 'y': 19, 'animal': 'horse'},
-        {'id': 'hood-animal-chicken', 'label': 'Galinha', 'art': 'chicken', 'x': 7, 'y': 23, 'animal': 'chicken'},
-        {'id': 'hood-animal-duck', 'label': 'Pato', 'art': 'duck', 'x': 10, 'y': 23, 'animal': 'duck'},
-        {'id': 'hood-animal-lion', 'label': 'Leão', 'art': 'lion', 'x': 22, 'y': 20, 'animal': 'lion'},
-        {'id': 'hood-animal-elephant', 'label': 'Elefante', 'art': 'elephant', 'x': 28, 'y': 19, 'animal': 'elephant'},
-        {'id': 'hood-animal-giraffe', 'label': 'Girafa', 'art': 'giraffe', 'x': 23, 'y': 22, 'animal': 'giraffe'},
-        {'id': 'hood-animal-fish', 'label': 'Peixe', 'art': 'fish', 'x': 34, 'y': 5, 'animal': 'fish'},
-        {'id': 'hood-animal-turtle', 'label': 'Tartaruga', 'art': 'turtle', 'x': 36, 'y': 12, 'animal': 'turtle'},
-        {'id': 'hood-animal-monkey', 'label': 'Macaco', 'art': 'monkey', 'x': 37, 'y': 5, 'animal': 'monkey'},
-        {'id': 'hood-animal-dog', 'label': 'Cachorro', 'art': 'dog', 'x': 9, 'y': 7, 'animal': 'dog'},
+        {'id': 'hood-animal-cow', 'label': 'Vaca', 'art': 'cow', 'x': 4, 'y': 31, 'animal': 'cow'},
+        {'id': 'hood-animal-horse', 'label': 'Cavalo', 'art': 'horse', 'x': 9, 'y': 34, 'animal': 'horse'},
+        {'id': 'hood-animal-chicken', 'label': 'Galinha', 'art': 'chicken', 'x': 8, 'y': 39, 'animal': 'chicken'},
+        {'id': 'hood-animal-duck', 'label': 'Pato', 'art': 'duck', 'x': 14, 'y': 40, 'animal': 'duck'},
+        {'id': 'hood-animal-lion', 'label': 'Leão', 'art': 'lion', 'x': 36, 'y': 31, 'animal': 'lion'},
+        {'id': 'hood-animal-elephant', 'label': 'Elefante', 'art': 'elephant', 'x': 45, 'y': 31, 'animal': 'elephant'},
+        {'id': 'hood-animal-giraffe', 'label': 'Girafa', 'art': 'giraffe', 'x': 37, 'y': 36, 'animal': 'giraffe'},
+        {'id': 'hood-animal-fish', 'label': 'Peixe', 'art': 'fish', 'x': 54, 'y': 9, 'animal': 'fish'},
+        {'id': 'hood-animal-turtle', 'label': 'Tartaruga', 'art': 'turtle', 'x': 56, 'y': 20, 'animal': 'turtle'},
+        {'id': 'hood-animal-monkey', 'label': 'Macaco', 'art': 'monkey', 'x': 60, 'y': 7, 'animal': 'monkey'},
+        {'id': 'hood-animal-dog', 'label': 'Cachorro', 'art': 'dog', 'x': 10, 'y': 12, 'animal': 'dog'},
     ],
 }
 
@@ -304,7 +325,7 @@ school = {
         {'art': 'posterAbc', 'x': 4, 'y': 0, 'solid': 'none'}, {'art': 'wallClock', 'x': 12, 'y': 0, 'solid': 'none'},
         {'art': 'bookshelf', 'x': 1, 'y': 5},
     ],
-    'doors': [{'x': 8, 'y': 9, 'to': 'neighborhood', 'spawn': {'x': 27, 'y': 7}, 'facing': 'down', 'label': 'Sair para o bairro'}],
+    'doors': [{'x': 8, 'y': 9, 'to': 'neighborhood', 'spawn': {'x': 40, 'y': 11}, 'facing': 'down', 'label': 'Sair para o bairro'}],
     'spots': [
         {'id': 'school-teacher', 'label': 'Professora Ana', 'art': 'personTeacher', 'x': 8, 'y': 2,
          'prompt': 'Bom dia! Eu sou a professora Ana. Vamos treinar como falar na sala de aula?', 'challenge': {'module': 'communication', 'part': 'school'}},
@@ -341,7 +362,7 @@ neighbor = {
         {'art': 'plantSmall', 'x': 10, 'y': 7},
         {'art': 'rugGreen', 'x': 8, 'y': 6, 'solid': 'none'},
     ],
-    'doors': [{'x': 6, 'y': 8, 'to': 'neighborhood', 'spawn': {'x': 11, 'y': 7}, 'facing': 'down', 'label': 'Sair para o bairro'}],
+    'doors': [{'x': 6, 'y': 8, 'to': 'neighborhood', 'spawn': {'x': 14, 'y': 11}, 'facing': 'down', 'label': 'Sair para o bairro'}],
     'spots': [
         {'id': 'hood-neighbor', 'label': 'Vizinha Lia', 'art': 'personLia', 'x': 6, 'y': 4,
          'prompt': 'Oi, eu sou a Lia. Eu tenho fotos dos meus amigos. Você me ajuda a ver o que cada rosto mostra?',

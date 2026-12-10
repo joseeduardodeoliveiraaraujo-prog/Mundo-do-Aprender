@@ -5,9 +5,7 @@
  */
 
 import { el } from '../../components/dom.js';
-import { ATLAS_FRAMES, ATLAS_SRC } from '../../data/world/atlas.js';
-
-const ATLAS_SIZE = [512, 318]; // tamanho de assets/images/world/atlas.png
+import { ATLAS_FRAMES, ATLAS_SIZE, ATLAS_SRC } from '../../data/world/atlas.js';
 
 /**
  * @param {string} name  nome da imagem em ATLAS_FRAMES (ex.: spot.art)

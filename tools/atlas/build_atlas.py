@@ -168,6 +168,8 @@ from nature import draw_nature
 pieces.update(draw_nature())  # árvores grandes, pedras do caminho, canteiros (tools/atlas/nature.py)
 from props import draw_props
 pieces.update(draw_props())  # barril, caixote, vaso, poste, caixa de correio, feno (tools/atlas/props.py)
+from playground import draw_playground
+pieces.update(draw_playground(pieces))  # balanço, gangorra e chão de areia (tools/atlas/playground.py)
 from furniture import draw_furniture
 pieces.update(draw_furniture())  # móveis dos interiores (tools/atlas/furniture.py)
 # despertador tocando = relógio do Sprout com traços em cima
@@ -267,24 +269,6 @@ for im, px, py in placed:
     atlas.alpha_composite(im, (px, py))
 atlas.save(f'{PROJECT}/assets/images/world/atlas.png', optimize=True)
 
-lines = ',\n'.join(f"  {json.dumps(n) if not n.isidentifier() else n}: [{', '.join(map(str, frames[n]))}]" for n in sorted(frames))
-js = f"""/**
- * Atlas de imagens do Bairro do Noa (somente dados): nome → [x, y, largura, altura]
- * em pixels dentro de assets/images/world/atlas.png.
- *
- * Gerado por script a partir de Sprout Lands (Cup Nooble), Ninja Adventure
- * (CC0) e peças próprias; origem e licenças em assets/images/world/CREDITS.md.
- * Não edite à mão: gere de novo o atlas.
- */
-
-/** Tamanho de um bloco do mapa, em pixels. */
-export const TILE_SIZE = 16;
-
-export const ATLAS_SRC = 'assets/images/world/atlas.png';
-
-export const ATLAS_FRAMES = Object.freeze({{
-{lines},
-}});
-"""
-open(f'{PROJECT}/js/data/world/atlas.js', 'w', encoding='utf-8').write(js)
+from atlas_io import write_index
+write_index(PROJECT, frames, (WIDTH, height))
 print('atlas', WIDTH, height, len(frames), 'peças')

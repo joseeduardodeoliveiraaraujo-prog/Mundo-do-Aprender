@@ -12,6 +12,9 @@ export const TILE_SIZE = 16;
 
 export const ATLAS_SRC = 'assets/images/world/atlas.png';
 
+/** Largura e altura de assets/images/world/atlas.png, em pixels. */
+export const ATLAS_SIZE = Object.freeze([512, 350]);
+
 export const ATLAS_FRAMES = Object.freeze({
   acacia: [208, 94, 32, 32],
   acaciaWind: [240, 94, 32, 32],
@@ -273,9 +276,26 @@ export const ATLAS_FRAMES = Object.freeze({
   rugWideBlue: [64, 286, 32, 16],
   rugWideGreen: [96, 286, 32, 16],
   rugWidePink: [128, 286, 32, 16],
+  sand9B: [64, 318, 16, 16],
+  sand9BL: [80, 318, 16, 16],
+  sand9BR: [96, 318, 16, 16],
+  sand9C: [112, 318, 16, 16],
+  sand9L: [128, 318, 16, 16],
+  sand9R: [144, 318, 16, 16],
+  sand9T: [160, 318, 16, 16],
+  sand9TL: [176, 318, 16, 16],
+  sand9TR: [192, 318, 16, 16],
+  sandDot: [208, 318, 16, 16],
+  sandHLeft: [224, 318, 16, 16],
+  sandHMid: [240, 318, 16, 16],
+  sandHRight: [256, 318, 16, 16],
+  sandVBottom: [272, 318, 16, 16],
+  sandVMid: [288, 318, 16, 16],
+  sandVTop: [304, 318, 16, 16],
   savannaGrass: [160, 286, 16, 16],
   school: [0, 0, 96, 94],
   schoolDesk: [176, 286, 16, 16],
+  seesaw: [32, 318, 32, 18],
   shadow: [32, 302, 12, 7],
   sign: [192, 286, 16, 16],
   sink: [208, 286, 16, 16],
@@ -286,6 +306,7 @@ export const ATLAS_FRAMES = Object.freeze({
   stove: [288, 286, 16, 16],
   stump: [304, 286, 16, 16],
   sunflower: [480, 94, 16, 32],
+  swing: [0, 318, 32, 32],
   table: [320, 286, 16, 16],
   teacherDesk: [336, 286, 32, 16],
   toilet: [368, 286, 16, 16],

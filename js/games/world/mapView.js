@@ -19,6 +19,7 @@ const TERRAINS = ['grass', 'dirt'];
 const CENTER_VARIANTS = Object.freeze({
   grass: ['grass9C', 'grass9C', 'grass9C', 'grass9C', 'grassVar0', 'grassVar1', 'grassVar2', 'grassVar3', 'grassVar4', 'grassVar5', 'grassVar6', 'grassVar7', 'grassVar8'],
   dirt: ['dirt9C', 'dirt9C', 'dirt9C', 'dirtVar0', 'dirtVar1', 'dirtVar2', 'dirtVar3', 'dirtVar4', 'dirtVar5'],
+  sand: ['sand9C'],
 });
 const DEPTH = Object.freeze({ base: 0, terrain: 1, flat: 3, marker: 100000, highlight: 100001 });
 const MARKER_OFFSET = 11;

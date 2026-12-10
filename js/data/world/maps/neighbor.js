@@ -54,7 +54,7 @@ export const neighborMap = Object.freeze({
       x: 6,
       y: 8,
       to: 'neighborhood',
-      spawn: { x: 11, y: 7 },
+      spawn: { x: 14, y: 11 },
       facing: 'down',
       label: 'Sair para o bairro',
     },

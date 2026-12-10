@@ -24,7 +24,7 @@ logs.push('sem jogo salvo: ' + await menu() + ' | h1=' + await ev(`document.quer
 await shot('1-novo');
 logs.push('clica Novo jogo: ' + await click('Novo jogo')); await wait(2500);
 logs.push('  rota=' + await ev('location.hash') + ' lugar=' + await ev(`document.querySelector('.world__place')?.textContent`));
-await ev(`localStorage.setItem('mundo-do-aprender:progress', JSON.stringify({ routine: { completed: ['routine-steps-handwash'], lastActivityId: null, updatedAt: '' } })); localStorage.setItem('mundo-do-aprender:world', JSON.stringify({ map: 'neighborhood', x: 17, y: 11, facing: 'down' })); true`);
+await ev(`localStorage.setItem('mundo-do-aprender:progress', JSON.stringify({ routine: { completed: ['routine-steps-handwash'], lastActivityId: null, updatedAt: '' } })); localStorage.setItem('mundo-do-aprender:world', JSON.stringify({ map: 'neighborhood', x: 22, y: 16, facing: 'down', layout: 2 })); true`);
 logs.push('clica Tela inicial: ' + await ev(`(() => { const a = document.querySelector('.world__menu'); a?.click(); return !!a; })()`)); await wait(1500);
 logs.push('com jogo salvo: ' + await menu());
 await shot('2-continuar');

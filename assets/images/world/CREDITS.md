@@ -39,6 +39,10 @@ Desenhadas para o Mundo do Aprender e suavizadas na paleta do Sprout Lands: pia,
 
 Macaco (sentado, do tamanho dos animais pequenos, com a cauda enrolada), peixe (dourado, debaixo da água), pato, tartaruga, TV e sofá foram redesenhados no estilo do Sprout Lands (contorno, luz e 3 tons por material) em `tools/atlas/own_art.py`, no lugar das versões antigas de `home.png`. Os animais do zoológico (leão, elefante e girafa), maiores e vistos de lado, são desenhados em `tools/atlas/zoo_animals.py` (o leão antes vinha do Ninja Adventure). O portal do zoológico, as plaquinhas dos recintos, a acácia e o capim seco (`zooArch`, `plaqueLion`, `plaqueElephant`, `plaqueGiraffe`, `acacia`, `savannaGrass`) estão em `tools/atlas/zoo_props.py`. A sombra dos personagens (Ninja Adventure, CC0) foi trocada por uma sombra translúcida na cor das sombras do Sprout Lands.
 
+## Parquinho
+
+Balanço e gangorra (`swing`, `seesaw` no atlas) foram desenhados em código para o Mundo do Aprender, na paleta do Sprout Lands (`tools/atlas/playground.py`). O chão de areia (`sand…`) são as peças de terra do Sprout Lands clareadas pelo mesmo script: valem para elas as condições do Sprout Lands, acima.
+
 ## Pisos e molduras próprios
 
 Desenhados para o Mundo do Aprender na paleta do Sprout Lands: os pisos de madeira, da cozinha e da escola (`floorWood`, `floorKitchen`, `floorSchool` no atlas; `tools/atlas/build_atlas.py`) as casas do bairro vistas de fora (`houseNoa`, `houseNeighbor`, `school`; `tools/atlas/buildings.py`), a natureza do bairro (`treeOak`, `treeOakFruit`, `treePine`, `pathStone0-2`, `flowerPatch*`, `grassTuft0-1`, `pebbles`; `tools/atlas/nature.py`), os objetos do bairro (`barrel`, `crate`, `pot`, `lampPost`, `mailbox`, `hayBale`, `gardenBed`, `bridge`, `bridgeBroken`, `farmGate`, `zooGate`, `key`; `tools/atlas/props.py`), os móveis dos interiores (`bookshelf`, `kitchenCounter`, `stove`, `toilet`, `bathtub`, `wallShelf`, `aquarium`, `armchair`, `schoolDesk`, `teacherDesk`, `posterAbc`; `tools/atlas/furniture.py`) e as molduras da interface em `ui/` (`frame-wood.png`, `frame-panel.png`; `tools/art/draw_ui.py`).

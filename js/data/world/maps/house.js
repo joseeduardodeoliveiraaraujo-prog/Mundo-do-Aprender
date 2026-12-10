@@ -64,7 +64,7 @@ export const houseMap = Object.freeze({
       x: 8,
       y: 10,
       to: 'neighborhood',
-      spawn: { x: 6, y: 7 },
+      spawn: { x: 7, y: 11 },
       facing: 'down',
       label: 'Sair para o bairro',
     },

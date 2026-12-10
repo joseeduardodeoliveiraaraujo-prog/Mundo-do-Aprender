@@ -19,7 +19,7 @@ const send = (method, params = {}) => new Promise((r) => { const i = ++id; pendi
 const ev = async (e) => (await send('Runtime.evaluate', { expression: e, returnByValue: true })).result?.result?.value;
 await send('Runtime.enable'); await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/' }); await wait(800);
-await ev(`localStorage.clear(); localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ map, x: Number(x), y: Number(y), facing: 'down' }))}); ${saved} true`);
+await ev(`localStorage.clear(); localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ map, x: Number(x), y: Number(y), facing: 'down', layout: 2 }))}); ${saved} true`);
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/#/jogo' }); await wait(500); await send('Page.reload', {}); await wait(3500);
 const labels = await ev(`[...document.querySelectorAll('.world__places-list button')].map((b) => b.textContent).filter((t) => t.startsWith('Ir até: ')).map((t) => t.slice(8))`);
 const failed = [];

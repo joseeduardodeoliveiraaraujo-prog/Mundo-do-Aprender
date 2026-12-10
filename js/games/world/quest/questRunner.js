@@ -41,7 +41,12 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     if (value === null || !active || active.stopped) throw STOPPED;
     return value;
   };
-  const say = async (speaker, text, image, sound) => check(await dialog.say({ speaker, text: textOf(text), image, sound }));
+  // A conversa e o painel de objetivo ocupam o mesmo lugar: enquanto alguém fala, o painel sai
+  // (procurar e levar mostram o painel de novo depois da fala).
+  const say = async (speaker, text, image, sound) => {
+    hud.hide();
+    return check(await dialog.say({ speaker, text: textOf(text), image, sound }));
+  };
   const waitArrive = () => new Promise((resolve) => { active.waiter = resolve; }).then(check);
 
   async function choose(step) {

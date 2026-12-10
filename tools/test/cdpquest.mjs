@@ -51,9 +51,9 @@ if (process.env.LOG_SOUND) {
 await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
 await send('Page.navigate', { url: 'http://127.0.0.1:8123/' });
 await wait(1200);
-const STARTS = { neighborhood: { x: 17, y: 11, facing: 'down' }, school: { x: 8, y: 7, facing: 'up' }, neighbor: { x: 6, y: 7, facing: 'up' }, house: { x: 6, y: 5, facing: 'down' } };
+const STARTS = { neighborhood: { x: 22, y: 16, facing: 'down' }, school: { x: 8, y: 7, facing: 'up' }, neighbor: { x: 6, y: 7, facing: 'up' }, house: { x: 6, y: 5, facing: 'down' } };
 const start = { map: STARTS[startMap] ? startMap : 'house', ...(STARTS[startMap] ?? STARTS.house) };
-await evalJs(`localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify(start))}); true`);
+await evalJs(`localStorage.setItem('mundo-do-aprender:world', ${JSON.stringify(JSON.stringify({ ...start, layout: 2 }))}); true`);
 // salvos-json: chaves extras do localStorage, sem o prefixo (ex.: '{"gates":["farm","zoo"]}').
 for (const [key, value] of Object.entries(JSON.parse(savedArg))) {
   await evalJs(`localStorage.setItem('mundo-do-aprender:${key}', ${JSON.stringify(JSON.stringify(value))}); true`);

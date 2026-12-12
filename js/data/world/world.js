@@ -170,13 +170,8 @@ export const worldData = Object.freeze({
       confirmYes: 'Sim, começar do zero',
       confirmNo: 'Não, voltar',
     },
-    challenge: {
-      progress: 'Atividades feitas aqui: {completed} de {total}',
-      back: 'Voltar a explorar',
-      finish: 'Voltar a explorar',
-      allDone: 'Você já fez tudo aqui! Esta é para fazer de novo, se quiser.',
-    },
     quest: {
+      unavailable: 'Este desafio ainda não está pronto. Vamos explorar outro lugar?',
       conversation: 'Conversa',
       answers: 'Respostas',
       continue: 'Continuar',

@@ -13,8 +13,8 @@
 import { el } from './dom.js';
 import { createIcon } from './icons.js';
 
-function buildClassName({ variant = 'primary', size, className }) {
-  return ['button', `button--${variant}`, size && `button--${size}`, className]
+function buildClassName({ variant = 'primary', className }) {
+  return ['button', `button--${variant}`, className]
     .filter(Boolean)
     .join(' ');
 }
@@ -29,7 +29,6 @@ function buildContent({ label, icon, iconPosition = 'start' }) {
  * @typedef {Object} ButtonOptions
  * @property {string} label
  * @property {'primary'|'secondary'|'ghost'|'module'} [variant='primary']
- * @property {'lg'} [size]
  * @property {string} [icon]                     nome de um ícone de icons.js
  * @property {'start'|'end'} [iconPosition='start']
  * @property {string} [className]

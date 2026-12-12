@@ -26,7 +26,7 @@ import { closeups } from '../data/world/closeups/index.js';
 import { TILE_SIZE } from '../data/world/atlas.js';
 import { createWorldScene } from './world/worldScene.js';
 import { createStarCounter } from './world/starCounter.js';
-import { openChallenge, challengeProgress, nextActivity } from './world/challengePanel.js';
+import { challengeProgress, nextActivity } from './world/challengePanel.js';
 import { bindWorldKeys } from './world/keyboard.js';
 import { loadWorldState, saveWorldState } from './world/worldState.js';
 import { createDialogBox } from './world/quest/dialogBox.js';
@@ -60,7 +60,6 @@ export function render(view) {
   const companion = createCompanion({ character: worldData.companion, mood: 'happy' });
   const nearText = el('p', { className: 'world__near', text: texts.nearNothing });
   const startButton = createButton({ label: texts.start, variant: 'module', icon: 'arrowRight', iconPosition: 'end', onClick: () => startChallenge() });
-  const board = el('div', { className: 'world__board', attrs: { hidden: true } });
   let near = null;
   let selected = null;
   let playing = null; // lugar do desafio aberto (para a estrela subir dele)
@@ -110,12 +109,12 @@ export function render(view) {
   });
 
   const nextButton = createNextStepButton({
-    data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || dialog.isOpen || !board.hidden || closeup.isOpen,
+    data: worldData, world, companion, texts: texts.next, isBusy: () => runner.isActive || dialog.isOpen || closeup.isOpen,
   });
   const menu = createWorldMenu({ data: worldData, world, texts });
   // Pausa a qualquer momento; ao fechar, o mapa só volta se nenhuma cena ou mesa estiver aberta.
   const calm = createCalmCorner({
-    texts: calmCornerData, onOpen: () => world.pause(), onClose: () => { if (!closeup.isOpen && board.hidden) world.resume(); },
+    texts: calmCornerData, onOpen: () => world.pause(), onClose: () => { if (!closeup.isOpen) world.resume(); },
   });
 
   // Câmera mais longe em telas largas (worldData.views).
@@ -183,11 +182,11 @@ export function render(view) {
     companion.say(line, 'happy');
   }
 
-  /** Começa o desafio do lugar: missão no mapa ou, se não houver tradução, a mesa sobre o mapa. */
-  async function startChallenge() {
+  /** Começa o desafio do lugar: a missão no mapa (quest/adapters/) ou a cena de perto. */
+  function startChallenge() {
     const spot = hasTask(near) ? near : selected;
     playing = spot;
-    if (!hasTask(spot) || runner.isActive || !board.hidden) return;
+    if (!hasTask(spot) || runner.isActive) return;
     saveWorldState(world.getState(), worldData.version);
     startButton.hidden = true;
     hadSticker = hasSticker(spot);
@@ -204,16 +203,11 @@ export function render(view) {
       closeup: closeups[pick.activity.id],
     });
     if (quest) { startQuest(quest); return; }
-    world.pause();
-    board.hidden = false;
-    await openChallenge({
-      container: board, challenge: spot.challenge, pick, texts: texts.challenge,
-      onClose: () => {
-        board.hidden = true;
-        world.resume();
-        afterChallenge(texts.quest.finished);
-      },
-    });
+    // Atividade sem tradutor de missão: problema dos dados, nunca da criança. O Noa avisa com calma.
+    console.warn(`Atividade sem missão no mapa: ${pick.activity.id} (${pick.activity.type})`);
+    startButton.hidden = !hasTask(near);
+    nextButton.hidden = false;
+    companion.show(texts.quest.unavailable, 'thinking');
   }
 
   // O mapa vem primeiro (no celular ele aparece logo no topo); em telas largas
@@ -221,7 +215,7 @@ export function render(view) {
   // objetivo das missões fica nessa coluna, para não cobrir o mapa.
   const explore = el('div', { className: 'world__explore' }, [
     el('div', { className: 'world__play' }, [
-      el('div', { className: 'world__screen' }, [stage.element, closeupHost, dialog.element, board]),
+      el('div', { className: 'world__screen' }, [stage.element, closeupHost, dialog.element]),
       el('p', { className: 'world__how-to', text: texts.howTo }),
     ]),
     el('div', { className: 'world__side' }, [
@@ -238,7 +232,7 @@ export function render(view) {
       if (!runner.isActive && hasTask(near) && selected === near) startChallenge();
       else if (!world.useNearest()) companion.say(texts.notNear, 'thinking');
     },
-    isActive: () => !dialog.isOpen && board.hidden && !closeup.isOpen,
+    isActive: () => !dialog.isOpen && !closeup.isOpen,
   });
   const unwatchInset = watchDialogInset({
     stage: stage.element, panels: [dialog.element], gameHeight: camera.rows * TILE_SIZE, onChange: (inset) => world.setBottomInset(inset),

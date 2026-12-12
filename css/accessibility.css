@@ -177,11 +177,6 @@ h2[tabindex="-1"]:focus {
 }
 
 /* Fundos claros somem no alto contraste; separa as áreas com borda. */
-:root[data-contrast="high"] .activity__media,
-:root[data-contrast="high"] .routine-bag,
-:root[data-contrast="high"] .animal-fact,
-:root[data-contrast="high"] .sound-player__written,
-:root[data-contrast="high"] .sortable__handle,
 :root[data-contrast="high"] .help-adults {
   border: var(--border-thin) solid var(--color-border);
 }

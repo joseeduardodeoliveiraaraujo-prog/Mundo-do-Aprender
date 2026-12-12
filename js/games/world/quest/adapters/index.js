@@ -1,7 +1,7 @@
 /**
  * Monta a missão de uma atividade: escolhe o tradutor pelo módulo e pelo tipo.
- * Sem tradutor (ou sem o que precisa no mapa), devolve null e a atividade abre
- * na mesa sobre o mapa (challengePanel.js).
+ * Sem tradutor (ou sem o que precisa no mapa), devolve null: o Noa avisa que o
+ * desafio ainda não está pronto (world.js). Toda atividade nova precisa de tradutor.
  */
 
 import { routineAdapters } from './routine.js';

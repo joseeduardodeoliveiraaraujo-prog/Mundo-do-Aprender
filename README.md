@@ -75,50 +75,35 @@ Mundo do Aprender/
 ├── AGENTS.md               # Regras permanentes do projeto
 ├── css/
 │   ├── global.css          # Tokens de design (cores, tipografia, espaços), reset, layout do app
-│   ├── components.css      # Botão, painel, cartão, cabeçalho de tela, progresso, feedback, diálogos
-│   ├── games.css           # Estrutura comum: atividade, alternativas, lista reordenável, fluxo
-│   ├── emotions-detective.css  # Mundo das Emoções: Detetive (lupa, pistas, desafio)
-│   ├── emotions-missions.css   # Mundo das Emoções: missões com peças
+│   ├── components.css      # Botão, painel, diálogos, botão de som, palco do jogo
+│   ├── games.css           # Telas de aviso (página não encontrada, erro)
 │   ├── quest-overlay.css   # Missões: caixa de fala por cima do mapa (o objetivo fica na coluna ao lado)
 │   ├── pixel-ui.css        # Botões e janelas em pixel art do jogo e da tela inicial
 │   ├── companion.css       # Personagem com balão de fala (Noa)
-│   ├── routine-missions.css # Minha Rotina: mecânicas (trilha, mochila, cenas)
-│   ├── world.css           # Jogo "Bairro do Noa" e painel de desafio
-│   ├── animals.css         # Estilos específicos de Explorando os Animais e do painel de som
-│   ├── communication.css   # Eu Me Comunico: cenário, balão e frase
-│   ├── communication-talk.css # Eu Me Comunico: conversa e associação
+│   ├── world.css           # Jogo "Bairro do Noa": tela, mapa e coluna ao lado
 │   └── accessibility.css   # Foco, contraste, tamanho de texto, animações (sempre por último)
 ├── js/
 │   ├── main.js             # Ponto de entrada: liga configurações, diálogos, ícones e rotas
 │   ├── navigation.js       # Roteador por hash (#/rota)
 │   ├── settings.js         # Preferências de acessibilidade
 │   ├── storage.js          # Acesso centralizado ao localStorage
-│   ├── progress.js         # Progresso real e última atividade aberta
-│   ├── audio.js            # Sons curtos de arquivo local (painel "Ouvir o som")
+│   ├── progress.js         # Progresso real das atividades
 │   ├── soundEffects.js     # Efeitos do jogo e sons gravados dos animais (Web Audio)
-│   ├── undoHistory.js      # Histórico para Desfazer/Recomeçar
 │   ├── modules.js          # Catálogo dos quatro módulos
 │   ├── components/         # Peças de interface reutilizáveis
 │   │   ├── dom.js              # el(): cria elementos com segurança
 │   │   ├── icons.js            # Ícones de interface (SVG embutido)
 │   │   ├── button.js           # createButton / createLinkButton
-│   │   ├── activityFrame.js    # Moldura padrão de atividade (instrução, repetir, navegação)
-│   │   ├── choiceButton.js     # Alternativas de resposta
-│   │   ├── sortableList.js     # Cartões reordenáveis (arrastar e soltar + setas)
-│   │   ├── placementBoard.js   # Quebra-cabeça peça → lugar (tocar e tocar, arrastar, teclado)
-│   │   ├── activityControls.js # Desfazer · Recomeçar · Conferir
-│   │   ├── soundPlayer.js      # "Ouvir o som" / "Ver o som escrito"
 │   │   ├── companion.js        # Personagem com balão de fala
-│   │   ├── sceneLayers.js      # Cena em camadas
 │   │   ├── gameStage.js        # Palco de jogo 2D (Phaser) dentro da tela
-│   │   ├── feedback.js         # Mensagens de feedback (sucesso, incentivo, aviso)
+│   │   ├── soundToggle.js      # Botão "Sons ligados/desligados"
 │   │   ├── dialog.js           # Abre/fecha diálogos
 │   │   ├── settingsPanel.js    # Formulário de configurações
 │   │   └── text.js             # fillTemplate: textos com valores
 │   ├── views/              # Telas que não são jogos
 │   │   └── messages.js
 │   ├── vendor/             # Bibliotecas de terceiros, sem alteração (Phaser; ver CREDITS.md)
-│   ├── games/              # Um ponto de entrada por módulo
+│   ├── games/              # O jogo (os módulos são conteúdo, em data/)
 │   │   ├── world.js        # Tela principal: o jogo "Bairro do Noa"
 │   │   └── world/          # Motor do jogo (cena, Noa andando, portas, missões em quest/, cenas de perto em closeup/)
 │   └── data/               # Conteúdo das atividades (somente dados)
@@ -136,7 +121,7 @@ Mundo do Aprender/
 ```
 
 Ajustes em relação à estrutura sugerida:
-- **`js/modules.js`**: catálogo único dos módulos (título, dados, carregamento). O jogo e o roteador leem dele, sem repetir títulos e rotas.
+- **`js/modules.js`**: catálogo único dos módulos (id, título e dados). O jogo e o roteador leem dele, sem repetir títulos e rotas.
 - **`js/progress.js`** e **`css/components.css`** (Etapa 2): progresso separado do armazenamento genérico; estilos de componentes separados do `global.css`.
 - **`js/views/`**: telas que não são jogos (avisos de erro) ficam separadas de `games/` e `components/`.
 - **Projeto na raiz da pasta atual**: a pasta "Mundo do Aprender" já é a raiz, então não foi criada uma subpasta `mundo-do-aprender/`.
@@ -149,7 +134,7 @@ Ajustes em relação à estrutura sugerida:
 - **Visual do jogo:** botões, painéis e janelas do jogo e da tela inicial são em pixel art, de cantos retos (`css/pixel-ui.css`); o cabeçalho do app e as janelas de Ajuda e Configurações seguem o estilo arredondado.
 - **Responsivo:** de 320px a 1920px; o mapa cabe na altura da janela.
 
-> As seções abaixo descrevem as atividades de cada módulo. Elas abrem como desafios dentro do jogo.
+> As seções abaixo descrevem o conteúdo de cada módulo. No jogo, cada atividade vira uma missão no mapa (`js/games/world/quest/adapters/`) ou uma cena de perto (`js/data/world/closeups/`). A coluna "Como funciona" ainda descreve parte das telas antigas dos módulos e precisa de revisão.
 
 ## Mundo das Emoções (Etapa 3, gameplay revisado)
 
@@ -159,8 +144,7 @@ Três partes, com ilustração, alternativas e "Repetir instrução":
 | --- | --- | --- |
 | Reconhecendo expressões | 2 de olhar (felicidade, tristeza) + 2 de **montar o rosto** (surpresa, raiva) | Olhar: uma resposta esperada, com pista gentil. Montar: a criança escolhe sobrancelhas, olhos e boca, vê o rosto mudar e aperta "Conferir o rosto". Mais de uma peça pode combinar; a pista fala só da peça a trocar. Desfazer/Recomeçar. |
 | Detetive das emoções (no mapa, com o Davi) | 4 cenas em pixel art (48×40) | As 3 lupas ficam em lugares diferentes do bairro (praça, escola, casa da Lia…; cada história tem os seus, em `questBindings` de `js/data/world/world.js`). O painel mostra a foto da história com uma tampa numerada por pista; o cartão de cada lupa diz o lugar e leva o Noa até lá, em qualquer ordem. Achada a lupa, o Noa conta a pista e mostra de perto o pedaço da foto que estava embaixo da tampa; a tampa some devagar, uma vez. Com as 3, o Noa volta até o Davi, que pergunta como a pessoa pode estar se sentindo (mais de uma resposta aceita). |
-| Detetive das emoções (tela antiga, sem o mapa) | as mesmas 4 cenas | **Usar a lupa** liga o modo de investigação: pessoas e objetos da cena ganham borda tracejada. Tocar neles revela a pista, mostrada aumentada pela lupa logo abaixo da cena (borda contínua + ✓ nos já encontrados; caderno para ver de novo). **Preciso de uma dica** mostra onde olhar. Com as 3 pistas, o **Desafio do detetive**: pôr um rosto no balão de pensamento do personagem (mais de uma emoção aceita) e mostrar qual pista ajudou. |
-| Detetive das emoções (cont.) | Missão **Cada um com seu sentimento** | **Arrastar e soltar** (mouse ou dedo): segurar um rosto e levar até o balão de Marina, Davi ou Pedro. O balão sob o rosto fica destacado ("Solte aqui"). Rosto que combina encaixa e o amigo diz "É isso…"; o que não combina volta para a caixa e o amigo responde com gentileza ("Hum… acho que não"). No celular a página rola sozinha perto da borda. Teclado: Enter no rosto e no balão. Pedro aceita calma ou felicidade; sobra um rosto. Dica, Desfazer, Recomeçar. |
+| Detetive das emoções (cont.) | Missão **Cada um com seu sentimento** | Escolher o rosto que combina com cada amigo (Marina, Davi e Pedro). Mais de uma emoção pode ser aceita: Pedro aceita calma ou felicidade. |
 | Como posso me expressar? | Missão **O cantinho da calma** + 3 | Cantinho: cena maior (480×300) com 4 lugares. Cada objeto responde ao ser colocado; o tambor convida a trocar por algo mais silencioso. Pronto quando os 4 lugares têm objetos que acalmam. Depois, 3 situações em que todas as formas de se expressar são válidas. |
 
 - Uma atividade conta como feita quando recebe uma resposta válida.
@@ -244,7 +228,7 @@ Tudo fica no `localStorage` do navegador, com o prefixo `mundo-do-aprender:`:
 | Chave | Conteúdo |
 | --- | --- |
 | `mundo-do-aprender:settings` | Preferências de acessibilidade |
-| `mundo-do-aprender:progress` | Por módulo: atividades concluídas e última atividade aberta (`js/progress.js`) |
+| `mundo-do-aprender:progress` | Por módulo: atividades concluídas (`js/progress.js`) |
 | `mundo-do-aprender:world` | Onde o Noa está no jogo: mapa, bloco e direção (`js/games/world/worldState.js`) |
 | `mundo-do-aprender:gates` | Caminhos já abertos por quebra-cabeça: ponte, zoológico e fazendinha (`js/games/world/gates.js`) |
 | `mundo-do-aprender:album` | Figurinhas dos animais encontrados no mapa (`js/games/world/albumState.js`) |

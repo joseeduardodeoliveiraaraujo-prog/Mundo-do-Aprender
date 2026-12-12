@@ -10,7 +10,7 @@
  *   contraste" em `scene.registry.get('highContrast')`; os dois são atualizados
  *   quando a preferência muda (eventos 'changedata-reduceMotion' e
  *   'changedata-highContrast' em `scene.registry.events`).
- * - O Phaser não toca sons (os sons passam por js/audio.js) e não captura o
+ * - O Phaser não toca sons (os sons passam por js/soundEffects.js) e não captura o
  *   teclado da página.
  * - O jogo se destrói sozinho quando o palco sai da tela, porque o fluxo
  *   dos módulos troca as atividades sem avisar. Chamar `destroy()` também funciona.

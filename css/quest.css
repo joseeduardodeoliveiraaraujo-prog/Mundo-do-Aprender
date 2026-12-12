@@ -1,6 +1,6 @@
 /* ==========================================================================
    quest.css — missões no mapa (js/games/world/quest/): caixa de diálogo,
-   painel de objetivo, cartões de resposta e a mesa sobre o mapa.
+   painel de objetivo e cartões de resposta.
    ========================================================================== */
 
 .quest-dialog {
@@ -16,18 +16,16 @@
   image-rendering: pixelated;
 }
 
-/* A caixa de conversa, o objetivo, a mesa e a cena de perto entram devagar, uma vez:
+/* A caixa de conversa, o objetivo e a cena de perto entram devagar, uma vez:
    a caixa sobe um pouco e aparece.
    Com "Reduzir animações" aparecem direto (accessibility.css). */
 .quest-dialog,
 .quest-hud,
-.world__board,
 .world__closeup {
   animation: quest-panel-in 400ms ease-out 1 both;
 }
 
-/* A mesa e a cena de perto só aparecem (sem sair do lugar). */
-.world__board,
+/* A cena de perto só aparece (sem sair do lugar). */
 .world__closeup {
   --quest-panel-from: 0;
 }
@@ -46,8 +44,7 @@
 
 .quest-dialog[hidden],
 .quest-hud[hidden],
-.quest-dialog__picture[hidden],
-.world__board[hidden] {
+.quest-dialog__picture[hidden] {
   display: none;
 }
 
@@ -557,12 +554,6 @@
 
 .quest-hud__stop {
   font-size: var(--text-sm);
-}
-
-.world__board {
-  padding: var(--space-3);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg);
 }
 
 /* Telas maiores: a conversa fica por cima do mapa (quest-overlay.css); o objetivo, na

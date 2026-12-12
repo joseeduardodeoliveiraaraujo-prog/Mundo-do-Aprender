@@ -85,30 +85,3 @@
 .companion--stage .companion__bubble {
   flex: 1 1 12rem;
 }
-
-.companion--stage .placement-slot {
-  flex: 1 1 100%;
-  min-height: 7.5rem;
-}
-
-.companion--stage .placement-slot__empty {
-  width: 100%;
-  min-height: 7.5rem;
-}
-
-@media (min-width: 48rem) {
-  .companion--stage .placement-slot {
-    flex: 0 0 12rem;
-  }
-}
-
-.companion--stage .placement-slot__dock,
-.companion--stage .placement-piece {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.companion--stage .placement-piece {
-  border-width: 0;
-  background-color: transparent;
-}

@@ -123,8 +123,7 @@ Mundo do Aprender/
 │   │   └── world/          # Motor do jogo (cena, Noa andando, portas, missões em quest/, cenas de perto em closeup/)
 │   └── data/               # Conteúdo das atividades (somente dados)
 └── assets/
-    ├── icons/              # logo.svg + ícones dos módulos
-    ├── images/modules/     # Ilustrações dos cartões dos módulos
+    ├── icons/              # logo.svg
     ├── images/emotions/    # Rostos em pixel art (faces/), cenas (scenes/) e objetos (objects/)
     ├── images/routine/     # Minha Rotina: Noa (noa/) e cenas em camadas (scenes/)
     ├── images/cards/       # Cartões em pixel art (cenas 48×40) da rotina e da comunicação (tools/art/build_cards48.py)

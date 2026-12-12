@@ -86,7 +86,7 @@ export const communicationAdapters = {
 };
 
 /** Resposta final de "montar a frase": a peça de começo traz o modelo ("Entendi: você quer {food}"). */
-export function sentenceReply({ activity, chosen }) {
+function sentenceReply({ activity, chosen }) {
   const start = Object.values(chosen).find((piece) => piece.reply) ?? activity.pieces.find((piece) => piece.reply);
   const values = Object.fromEntries(Object.entries(chosen).map(([slot, piece]) => [slot, cards[piece.card].label.toLowerCase()]));
   return fillTemplate(start?.reply ?? activity.reply ?? activity.success, values);

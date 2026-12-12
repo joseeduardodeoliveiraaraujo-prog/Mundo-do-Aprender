@@ -40,7 +40,7 @@ export function registerRoute(path, handler) {
 }
 
 /** @returns {string} rota atual, ex.: '/emocoes' */
-export function getCurrentPath() {
+function getCurrentPath() {
   const { hash } = window.location;
   return hash.startsWith('#/') ? normalizePath(hash.slice(1)) : '/';
 }

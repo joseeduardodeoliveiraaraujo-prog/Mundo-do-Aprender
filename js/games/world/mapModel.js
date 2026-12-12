@@ -51,7 +51,7 @@ export function sizeOf(art) {
  * solid: 'base' (só a última linha: árvores, pessoas), 'all' (cama), 'none' (tapete, flor: no chão)
  * ou 'pass' (portal: não bloqueia; como as árvores, quem anda atrás dele fica escondido).
  */
-export function footprintOf({ art, x, y, solid = 'base' }) {
+function footprintOf({ art, x, y, solid = 'base' }) {
   if (solid === 'none' || solid === 'pass') return [];
   const { cols, rows } = sizeOf(art);
   const cells = [];
@@ -70,7 +70,7 @@ export function fenceCells({ x, y, w, h, gaps = [] }) {
 }
 
 /** Blocos de uma casa vista de fora (telhado + parede), menos a porta. */
-export function buildingCells({ x, y, w, h, door }) {
+function buildingCells({ x, y, w, h, door }) {
   const cells = [];
   for (let row = y; row < y + h; row += 1) {
     for (let col = x; col < x + w; col += 1) {

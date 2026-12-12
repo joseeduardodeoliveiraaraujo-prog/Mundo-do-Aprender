@@ -25,7 +25,7 @@ function systemPrefersReducedMotion() {
  */
 
 /** @type {Readonly<Settings>} */
-export const DEFAULT_SETTINGS = Object.freeze({
+const DEFAULT_SETTINGS = Object.freeze({
   fontSize: 'normal',
   highContrast: false,
   reduceMotion: systemPrefersReducedMotion(),

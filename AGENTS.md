@@ -30,7 +30,7 @@ Este arquivo orienta qualquer pessoa ou agente de IA que trabalhe no projeto. **
 | `js/navigation.js` | Roteamento por hash. Não conhece telas específicas. |
 | `js/settings.js` | Estado das preferências e aplicação no `<html>`. |
 | `js/storage.js` | **Único** ponto de acesso ao `localStorage`. |
-| `js/progress.js` | Progresso das atividades (`markActivityCompleted`, `getModuleProgress`, `getCompletedActivityIds`, `getLastActivityId`, `saveLastActivity`). |
+| `js/progress.js` | Progresso das atividades (`markActivityCompleted`, `getModuleProgress`, `getCompletedActivityIds`, `resetProgress`). |
 | `js/audio.js` | Sons curtos (`playSound({ file })`, `stopSound`). Volume 60%, um som por vez; sem arquivo, nada toca (a forma escrita fica na tela). |
 | `js/soundEffects.js` | Efeitos do jogo e sons gravados dos animais (Web Audio): `playEffect(nome)` (select, pick, place, found, star, unlock, door; arquivos de `tools/audio/make_effects.py`) e `playClip(arquivo)` (um por vez, toca junto com a fala escrita). Só com "Sons ligados"; os efeitos também respeitam "Efeitos do jogo". Nunca som de erro. |
 | `js/undoHistory.js` | `createHistory(inicial)` para Desfazer/Recomeçar. |
@@ -88,9 +88,8 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 ### Adicionar um novo módulo
 
 1. Criar `js/data/<id>.js` e `js/games/<id>.js`.
-2. Adicionar a entrada em `js/modules.js` (incluindo `illustration` e `data`).
+2. Adicionar a entrada em `js/modules.js` (`id`, `route`, `title`, `data` e `load`).
 3. Adicionar `--color-<id>-soft`, `-accent`, `-strong` e o seletor `[data-module="<id>"]` em `css/global.css` (e a versão em alto contraste em `css/accessibility.css`).
-4. Adicionar o ícone em `assets/icons/<id>.svg` e a ilustração em `assets/images/modules/<id>.svg`.
 
 ## 5. Convenções de código
 
@@ -132,7 +131,6 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 - Cores só por tokens. Cada módulo tem `--color-<id>-soft` (fundos), `-accent` (detalhes) e `-strong` (botões/preenchimentos, texto branco ≥ 4.5:1). Dentro de `[data-module]`, use `--module-soft / --module-accent / --module-strong`.
 - Cartões e painéis: cantos `--radius-xl`, borda fina, sombra `--shadow-sm`. Botões: formato pílula. **No jogo e na tela inicial** (`.world`, `.title-screen`) vale a pixel art: cantos retos e molduras de `css/pixel-ui.css` (fundo `--color-pixel-panel`); não misture cantos arredondados ali. O cabeçalho do app e as janelas de Ajuda/Configurações seguem o estilo arredondado.
 - Sem gradientes, sem sombras pesadas, sem animações decorativas.
-- Ilustrações em `assets/images/modules/` (SVG, estilo chapado, poucas cores da paleta, sem contorno grosso).
 - **Pixel art do jogo:** siga `assets/images/world/PALETTE.md` (tamanho do pixel por cena, contorno `#6b4b5b`, luz de cima/esquerda, 3 tons por material, sombras translúcidas). Desenhe pelos geradores de `tools/` (ver `tools/README.md`).
 - **Media queries:** `1rem` = 16px (padrão do navegador), não 18px. Pontos de quebra atuais: 36rem (576px), 40rem (640px), 48rem (768px), 64rem (1024px, tela inicial), 72rem (1152px), 80rem e 96rem (1280px e 1536px, só a imagem da tela inicial).
 - **Cartão clicável:** a área de toque usa `.card__action::after`. Nunca aplique `transform`, `translate`, `filter` ou `position` em `.card__action` ou nos estados dele (`:hover`, `:active`) — isso encolhe a área clicável. Para "pressionado", use `box-shadow`; para hover, mude a cor.
@@ -209,7 +207,7 @@ Campos base sugeridos para cada atividade (ajustar e documentar na etapa de cada
 
 ## 9. Armazenamento
 
-- Use apenas `readValue`, `writeValue`, `removeValue`, `clearAppData` de `js/storage.js`.
+- Use apenas `readValue`, `writeValue`, `removeValue` de `js/storage.js`.
 - Registre novas chaves em `STORAGE_KEYS`. Todas recebem o prefixo `mundo-do-aprender:`.
 - Sempre trate dados ausentes ou corrompidos com valores padrão (ver `sanitize` em `settings.js`).
 - Progresso exibido deve vir de `getModuleProgress`; nunca mostrar números fictícios.

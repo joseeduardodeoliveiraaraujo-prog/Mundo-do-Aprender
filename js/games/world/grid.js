@@ -12,7 +12,7 @@ export const tileOf = ({ x, y }) => ({ x: Math.floor(x / TILE_SIZE), y: Math.flo
 /** Ponto onde o Noa fica de pé dentro de um bloco. */
 export const centerOf = ({ x, y }) => ({ x: x * TILE_SIZE + TILE_SIZE / 2, y: y * TILE_SIZE + 12 });
 
-export const DIRECTIONS = Object.freeze({
+const DIRECTIONS = Object.freeze({
   up: { x: 0, y: -1 },
   down: { x: 0, y: 1 },
   left: { x: -1, y: 0 },

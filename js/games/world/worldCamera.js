@@ -8,7 +8,7 @@ import { ATLAS_FRAMES, TILE_SIZE } from '../../data/world/atlas.js';
 import { ATLAS_KEY } from './mapView.js';
 import { tileOf } from './grid.js';
 
-export const FADE_MS = 200;
+const FADE_MS = 200;
 
 /** Registra cada peça do atlas pelo nome (uma vez por jogo). */
 export function registerAtlasFrames(scene) {
@@ -25,7 +25,7 @@ const MAX_INSET = 0.6;
  * A caixa de conversa cobre `inset` pixels (do jogo) da parte de baixo da cena: a câmera
  * centra o Noa no espaço que sobra em cima e pode passar da borda de baixo do mapa.
  */
-export function setCameraInset(scene, model, inset) {
+function setCameraInset(scene, model, inset) {
   const camera = scene.cameras.main;
   const covered = Math.min(Math.max(0, inset), Math.floor(camera.height * MAX_INSET));
   const mapWidth = model.cols * TILE_SIZE;

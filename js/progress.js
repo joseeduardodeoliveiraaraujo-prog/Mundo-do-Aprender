@@ -2,7 +2,8 @@
  * progress.js — progresso real da criança nas atividades.
  *
  * Formato salvo (chave STORAGE_KEYS.PROGRESS):
- *   { [moduleId]: { completed: string[], lastActivityId: string|null, updatedAt: string } }
+ *   { [moduleId]: { completed: string[], updatedAt: string } }
+ *   (progresso salvo por versões antigas pode ter também `lastActivityId`, que não é mais usado)
  *
  * O progresso é sempre calculado a partir das atividades que EXISTEM nos
  * dados do módulo: ids antigos/removidos não contam, e um módulo sem
@@ -63,25 +64,6 @@ export function getModuleProgress(moduleId, activities) {
   const existingIds = new Set(activities.map((activity) => activity.id));
   const completed = getCompletedActivityIds(moduleId).filter((id) => existingIds.has(id)).length;
   return { completed, total: activities.length };
-}
-
-/**
- * Última atividade aberta (para "Continuar de onde parei").
- * @param {string} moduleId
- * @returns {string|null}
- */
-export function getLastActivityId(moduleId) {
-  const { lastActivityId } = readModuleEntry(moduleId);
-  return typeof lastActivityId === 'string' ? lastActivityId : null;
-}
-
-/**
- * Guarda a atividade aberta. Use null ao concluir o módulo.
- * @param {string} moduleId
- * @param {string|null} activityId
- */
-export function saveLastActivity(moduleId, activityId) {
-  updateModuleEntry(moduleId, { lastActivityId: activityId ?? null });
 }
 
 /** Apaga todo o progresso (novo jogo). As preferências não mudam. */

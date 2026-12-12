@@ -15,7 +15,7 @@
 import { getSettings, onSettingsChange } from './settings.js';
 
 const EFFECTS_DIR = 'assets/sounds/effects';
-export const EFFECTS = Object.freeze(['select', 'pick', 'place', 'found', 'star', 'unlock', 'door']);
+const EFFECTS = Object.freeze(['select', 'pick', 'place', 'found', 'star', 'unlock', 'door']);
 const EFFECT_VOLUME = 0.5;
 const CLIP_VOLUME = 0.6;
 

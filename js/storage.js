@@ -94,15 +94,3 @@ export function removeValue(key) {
     memoryFallback.delete(fullKey);
   }
 }
-
-/** Remove todos os dados do Mundo do Aprender (somente chaves com o prefixo do app). */
-export function clearAppData() {
-  if (!isStorageAvailable) {
-    memoryFallback.clear();
-    return;
-  }
-
-  Object.keys(window.localStorage)
-    .filter((key) => key.startsWith(KEY_PREFIX))
-    .forEach((key) => window.localStorage.removeItem(key));
-}

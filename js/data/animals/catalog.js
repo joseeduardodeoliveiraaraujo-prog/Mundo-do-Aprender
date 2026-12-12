@@ -12,8 +12,8 @@
 
 const IMG = 'assets/images/animals';
 const SND = 'assets/sounds/animals';
-export const animalImage = (id) => `${IMG}/animals/${id}.svg`;
-export const habitatImage = (id) => `${IMG}/habitats/${id}.svg`;
+const animalImage = (id) => `${IMG}/animals/${id}.svg`;
+const habitatImage = (id) => `${IMG}/habitats/${id}.svg`;
 export const foodImage = (id) => `${IMG}/foods/${id}.svg`;
 const sceneImage = (id) => `${IMG}/scenes/${id}.svg`;
 

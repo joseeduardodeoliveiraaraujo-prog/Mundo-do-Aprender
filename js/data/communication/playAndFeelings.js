@@ -1,6 +1,6 @@
 /** Atividades das partes "Brincando" e "O que eu sinto". Tipos descritos em activities.js. */
 
-import { layer, situationImages } from './catalog.js';
+import { situationImages } from './catalog.js';
 
 export const playAndFeelings = [
   // ---------- Brincando ----------
@@ -8,14 +8,10 @@ export const playAndFeelings = [
     id: 'communication-play-join',
     type: 'talkCard',
     part: 'play',
-    prize: 'canPlay',
     title: 'Quero jogar também',
     instruction: 'Arraste um cartão até o balão de Noa.',
     greeting: 'Caio está com a bola. Eu quero jogar também. Como eu mostro isso?',
-    scene: 'playground',
     listener: 'caio',
-    before: [layer('ball-far')],
-    after: [layer('ball-near')],
     options: [
       { card: 'canPlay', fit: 'likely', reply: 'Pode sim! Vem jogar comigo.' },
       { card: 'showBall', fit: 'possible', reply: 'Você quer jogar? Legal! Toma a bola.' },
@@ -27,11 +23,9 @@ export const playAndFeelings = [
     id: 'communication-play-choose',
     type: 'sentence',
     part: 'play',
-    prize: 'ball',
     title: 'Do que vamos brincar?',
     instruction: 'Arraste uma peça para completar a frase.',
     greeting: 'Caio perguntou do que eu quero brincar. Você escolhe para mim?',
-    scene: 'playground',
     listener: 'caio',
     lines: [[{ text: 'Eu quero brincar de' }, { slot: 'game', label: 'Brincadeira' }]],
     pieces: [
@@ -46,12 +40,9 @@ export const playAndFeelings = [
     id: 'communication-play-toy',
     type: 'dialogue',
     part: 'play',
-    prize: 'callAdult',
     title: 'O carrinho de Noa',
     instruction: 'Toque em um cartão para Noa responder.',
     greeting: 'Caio pegou o meu carrinho. O que eu faço?',
-    mood: 'worried',
-    scene: 'playground',
     listener: 'caio',
     turns: [
       {
@@ -80,11 +71,9 @@ export const playAndFeelings = [
     id: 'communication-feelings-tell',
     type: 'sentence',
     part: 'feelings',
-    prize: 'hug',
     title: 'Hoje eu sinto',
     instruction: 'Arraste as peças para montar as frases.',
     greeting: 'Eu quero contar o que eu sinto. Você me ajuda?',
-    scene: 'livingRoom',
     listener: 'bia',
     lines: [
       [{ text: 'Eu sinto' }, { slot: 'feeling', label: 'Sentimento' }],
@@ -106,11 +95,9 @@ export const playAndFeelings = [
     id: 'communication-feelings-limit',
     type: 'dialogue',
     part: 'feelings',
-    prize: 'notNow',
     title: 'Eu posso dizer não',
     instruction: 'Toque em um cartão para Noa responder.',
     greeting: 'Eu posso dizer sim ou não. As duas respostas valem.',
-    scene: 'playground',
     listener: 'bia',
     turns: [
       {
@@ -135,7 +122,6 @@ export const playAndFeelings = [
     id: 'communication-feelings-match',
     type: 'match',
     part: 'feelings',
-    prize: 'silence',
     title: 'O que eu posso mostrar?',
     instruction: 'Leve cada cartão até a situação em que ele ajuda.',
     greeting: 'Qual cartão ajuda em cada situação?',

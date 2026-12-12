@@ -1,25 +1,12 @@
 /**
- * Catálogo do módulo "Minha Rotina" (somente dados): imagens, cartões, objetos,
- * poses da Noa e momentos do dia. Caminhos relativos ao index.html.
+ * Catálogo do módulo "Minha Rotina" (somente dados): cartões e objetos.
+ * Caminhos relativos ao index.html.
  */
 
 import { cardImage } from '../cards.js';
 
-const IMG = 'assets/images/routine';
 /** Cartões em pixel art (js/data/cards.js, assets/images/cards/). */
 export const image = cardImage;
-export const scene = (name) => `${IMG}/scenes/${name}.svg`;
-
-/** Noa acompanha a criança: cada pose mostra como Noa está se sentindo. */
-export const companion = Object.freeze({
-  name: 'Noa',
-  poses: Object.freeze({
-    neutral: `${IMG}/noa/neutral.svg`,
-    happy: `${IMG}/noa/happy.svg`,
-    thinking: `${IMG}/noa/thinking.svg`,
-    sleepy: `${IMG}/noa/sleepy.svg`,
-  }),
-});
 
 /** Cartões de atividades do dia. */
 export const cards = Object.freeze({
@@ -53,13 +40,3 @@ export const objects = Object.freeze({
   towel: { label: 'Toalhinha', image: image('towel') },
   cap: { label: 'Boné', image: image('cap') },
 });
-
-/** Momentos do dia. Terminar todas as atividades de um momento dá a figurinha. */
-export const parts = Object.freeze([
-  { id: 'wake', title: 'Acordar', description: 'Comece o dia com Noa.', sticker: { label: 'Bom dia', image: image('wake-up') } },
-  { id: 'hygiene', title: 'Higiene', description: 'Cuide do corpo, passo a passo.', sticker: { label: 'Mãos limpas', image: image('wash') } },
-  { id: 'food', title: 'Alimentação', description: 'Prepare-se para comer.', sticker: { label: 'Hora de comer', image: image('breakfast') } },
-  { id: 'school', title: 'Escola', description: 'Arrume a mochila e tire dúvidas.', sticker: { label: 'Mochila pronta', image: image('school') } },
-  { id: 'leisure', title: 'Lazer', description: 'Descanse e escolha o que fazer.', sticker: { label: 'Hora de brincar', image: image('play') } },
-  { id: 'sleep', title: 'Hora de dormir', description: 'Prepare o quarto e a noite.', sticker: { label: 'Boa noite', image: image('sleep') } },
-]);

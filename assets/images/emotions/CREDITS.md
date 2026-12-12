@@ -7,4 +7,4 @@ Todas as imagens desta pasta são próprias do Mundo do Aprender.
 - `scenes/*.png`: cenas das pistas do Davi em pixel art (48×40), no estilo dos cartões do jogo.
   Desenhadas por `tools/art/draw_investigate48.py`.
 - `scenes/*.svg`, `objects/`: ilustrações lisas (SVG) das cenas (ainda usadas nos amigos da missão
-  "Cada um com seu sentimento" e nas cenas de expressar) e dos objetos do cantinho da calma.
+  "Cada um com seu sentimento" e nas cenas de expressar) e dos objetos do cantinho da calma (`objects/`).

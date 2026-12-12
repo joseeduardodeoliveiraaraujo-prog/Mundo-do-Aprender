@@ -1,5 +1,6 @@
 /**
- * Atividades de "Explorando os Animais" (somente dados). Lógica em js/games/animals/.
+ * Atividades de "Explorando os Animais" (somente dados). Viram missões no mapa
+ * pelo tradutor js/games/world/quest/adapters/animals.js.
  *
  * Tipos de atividade (campos comuns: id, type, part, title, instruction):
  *   explore   tocar em cada animal da região e ver sua ficha. region; success

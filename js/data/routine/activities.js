@@ -1,5 +1,6 @@
 /**
- * Atividades do módulo "Minha Rotina" (somente dados). Lógica em js/games/routine/.
+ * Atividades do módulo "Minha Rotina" (somente dados). Viram missões no mapa
+ * (js/games/world/quest/adapters/routine.js) ou cenas de perto (js/data/world/closeups/).
  *
  * Cuidados pedagógicos refletidos no conteúdo:
  * - Sequências são EXEMPLOS flexíveis: poucas regras em vez de uma única ordem
@@ -9,23 +10,19 @@
  * - Nenhuma mensagem diz "errado"; sempre há uma pista e um convite.
  *
  * Tipos de atividade (campos comuns: id, type, part, title, instruction, greeting, success):
- *   sceneTasks  tocar nos elementos de uma cena; cada um muda ao ser tocado.
- *               scene: { src, alt, width, height }, fixedLayers: [src],
- *               tasks: [{ id, label, area: {x,y,w,h} em %, before, after, reaction, needs?, wait? }]
- *   stepByStep  arrastar cada passo, na ordem, e ver a cena mudar.
- *               steps: [{ id, label, image, reaction, hint }], trayOrder: [ids],
- *               scene: { src, alt, width, height }, layers: [{ src, atSteps: [números] }]
- *   sequence    arrastar cartões até os números. cards: ids; rules: first | last | before
- *   pack        arrastar objetos até a mochila. items: [{ id, need, hint? }]
- *   choice      arrastar até Noa o que pode ajudar.
+ *   sceneTasks  fazer cada tarefa de um lugar.
+ *               tasks: [{ id, label, reaction, needs?, wait? }]
+ *   stepByStep  fazer cada passo, na ordem.
+ *               steps: [{ id, label, image, reaction, hint }], trayOrder: [ids]
+ *   sequence    pôr os cartões em ordem. cards: ids; rules: first | last | before
+ *   pack        pôr objetos na mochila. items: [{ id, need, hint? }]
+ *   choice      levar até Noa o que pode ajudar.
  *               options: [{ id, label, image, fit: likely|possible|unlikely, message }]
  *
  * Nunca mude o id de uma atividade publicada: o progresso salvo depende dele.
  */
 
-import { image, scene } from './catalog.js';
-
-const BEDROOM = { src: scene('bedroom'), width: 480, height: 300 };
+import { image } from './catalog.js';
 
 export const activities = Object.freeze([
   // ---------- Acordar ----------
@@ -36,13 +33,10 @@ export const activities = Object.freeze([
     title: 'Bom dia, Noa!',
     instruction: 'Toque nos três círculos para ajudar Noa a acordar.',
     greeting: 'Estou com sono. Você me ajuda a acordar?',
-    mood: 'sleepy',
-    scene: { ...BEDROOM, alt: 'Quarto de manhã, com janela, cama e mesa de cabeceira.' },
-    fixedLayers: [scene('bed-made')],
     tasks: [
-      { id: 'alarm', label: 'Desligar o despertador', area: { x: 84, y: 44, w: 14, h: 18 }, before: scene('alarm-ringing'), after: scene('alarm-off'), reaction: 'Pronto, o barulho parou.' },
-      { id: 'curtain', label: 'Abrir a cortina', area: { x: 10, y: 9, w: 26, h: 38 }, before: scene('curtain-closed'), after: scene('curtain-open-day'), reaction: 'Agora entrou luz no quarto.' },
-      { id: 'getUp', label: 'Levantar da cama', area: { x: 58, y: 46, w: 22, h: 26 }, before: scene('noa-in-bed'), after: scene('noa-standing'), reaction: 'Levantei. Bom dia!', needs: ['alarm'], wait: 'Antes de levantar, vamos desligar o despertador.' },
+      { id: 'alarm', label: 'Desligar o despertador', reaction: 'Pronto, o barulho parou.' },
+      { id: 'curtain', label: 'Abrir a cortina', reaction: 'Agora entrou luz no quarto.' },
+      { id: 'getUp', label: 'Levantar da cama', reaction: 'Levantei. Bom dia!', needs: ['alarm'], wait: 'Antes de levantar, vamos desligar o despertador.' },
     ],
     success: 'Noa acordou. Cada pessoa acorda de um jeito. Isto é só um exemplo.',
   },
@@ -69,14 +63,6 @@ export const activities = Object.freeze([
     title: 'Lavar as mãos',
     instruction: 'Arraste o cartão de cada passo até o número destacado.',
     greeting: 'Minhas mãos estão sujas. O que eu faço primeiro?',
-    scene: { src: scene('sink'), alt: 'Duas mãos em cima de uma pia.', width: 240, height: 160 },
-    layers: [
-      { src: scene('sink-dirt'), atSteps: [0, 1, 2] },
-      { src: scene('sink-water'), atSteps: [1, 4] },
-      { src: scene('sink-foam-small'), atSteps: [2] },
-      { src: scene('sink-foam-big'), atSteps: [3] },
-      { src: scene('sink-clean'), atSteps: [5] },
-    ],
     trayOrder: ['soap', 'towel', 'faucet', 'rinse', 'scrub'],
     steps: [
       { id: 'faucet', label: 'Abrir a torneira', image: image('faucet'), reaction: 'A água molhou minhas mãos.', hint: 'Primeiro, abrimos a torneira.' },
@@ -96,7 +82,6 @@ export const activities = Object.freeze([
     title: 'Hora do lanche',
     instruction: 'As mãos de Noa estão sujas. Arraste até Noa o que pode ajudar.',
     greeting: 'Quero lanchar, mas minhas mãos estão sujas.',
-    mood: 'thinking',
     options: [
       { id: 'eat', label: 'Comer assim mesmo', image: image('snack'), fit: 'unlikely', message: 'Com as mãos sujas, a sujeira pode ir para a comida. Você pode escolher outro cartão.' },
       { id: 'washHands', label: 'Lavar as mãos', image: image('wash-hands'), fit: 'likely', message: 'Lavar as mãos com água e sabão deixa as mãos limpas para comer.' },
@@ -146,7 +131,6 @@ export const activities = Object.freeze([
     title: 'E agora?',
     instruction: 'Noa não lembra qual é a próxima atividade. Arraste até Noa o que pode ajudar.',
     greeting: 'O que vem agora? Eu não lembro.',
-    mood: 'thinking',
     options: [
       { id: 'wait', label: 'Esperar e observar', image: image('hourglass'), fit: 'possible', message: 'Esperar e observar também pode ajudar. Se a dúvida continuar, dá para perguntar.' },
       { id: 'board', label: 'Olhar o quadro da rotina', image: image('board'), fit: 'likely', message: 'O quadro da rotina mostra o que vem depois. Ele está ali para ajudar.' },
@@ -162,7 +146,6 @@ export const activities = Object.freeze([
     title: 'Depois da escola',
     instruction: 'Noa chegou da escola sem energia. Arraste até Noa o que pode ajudar.',
     greeting: 'Cheguei da escola e estou sem energia.',
-    mood: 'sleepy',
     options: [
       { id: 'rest', label: 'Descansar um pouco', image: image('rest'), fit: 'likely', message: 'Descansar um pouco ajuda o corpo a recuperar a energia.' },
       { id: 'water', label: 'Beber água', image: image('water-bottle'), fit: 'possible', message: 'Beber água também pode ajudar quando sentimos cansaço.' },
@@ -202,7 +185,6 @@ export const activities = Object.freeze([
     title: 'Minha noite',
     instruction: 'Arraste cada cartão até um número para organizar a noite.',
     greeting: 'O que eu faço antes de dormir?',
-    mood: 'sleepy',
     cards: ['sleep', 'brushTeeth', 'shower', 'backpack'],
     rules: [
       { type: 'last', card: 'sleep', hint: 'Pense no fim da noite: o que a gente faz depois de tudo?' },
@@ -216,14 +198,11 @@ export const activities = Object.freeze([
     title: 'Boa noite, Noa!',
     instruction: 'Toque nos quatro círculos para preparar o quarto para dormir.',
     greeting: 'Estou com sono. Vamos arrumar o quarto?',
-    mood: 'sleepy',
-    scene: { ...BEDROOM, alt: 'Quarto à noite, com janela, cama e abajur.' },
-    fixedLayers: [scene('bed-made')],
     tasks: [
-      { id: 'toys', label: 'Guardar os brinquedos', area: { x: 25, y: 78, w: 16, h: 17 }, before: scene('toys-floor'), after: scene('toys-box'), reaction: 'Os brinquedos estão na caixa.' },
-      { id: 'curtain', label: 'Fechar a cortina', area: { x: 10, y: 9, w: 26, h: 38 }, before: scene('curtain-open-night'), after: scene('curtain-closed'), reaction: 'A cortina está fechada.' },
-      { id: 'bed', label: 'Deitar na cama', area: { x: 42, y: 36, w: 14, h: 46 }, before: scene('noa-standing'), after: scene('noa-in-bed'), reaction: 'Deitei. A cama está quentinha.' },
-      { id: 'lamp', label: 'Apagar o abajur', area: { x: 84, y: 31, w: 14, h: 28 }, before: scene('lamp-on'), after: [scene('lamp-off'), scene('night-dark')], reaction: 'Boa noite!', needs: ['toys', 'curtain', 'bed'], wait: 'O abajur fica aceso até o quarto estar pronto.' },
+      { id: 'toys', label: 'Guardar os brinquedos', reaction: 'Os brinquedos estão na caixa.' },
+      { id: 'curtain', label: 'Fechar a cortina', reaction: 'A cortina está fechada.' },
+      { id: 'bed', label: 'Deitar na cama', reaction: 'Deitei. A cama está quentinha.' },
+      { id: 'lamp', label: 'Apagar o abajur', reaction: 'Boa noite!', needs: ['toys', 'curtain', 'bed'], wait: 'O abajur fica aceso até o quarto estar pronto.' },
     ],
     success: 'O quarto está pronto. Noa pode dormir. Amanhã começa um novo dia.',
   },

@@ -9,13 +9,13 @@
  *   convite gentil para pensar de novo ("unlikely").
  * - Nada exige contato visual ou expressão facial da criança.
  *
- * Tipos de atividade (a lógica está em js/games/emotions.js e js/games/emotions/):
+ * Tipos de atividade (viram missões no mapa: js/games/world/quest/adapters/emotions.js):
  *   recognize    character: { name } (de quem é o rosto); options: ids de emoção;
  *                answer: id esperado; hint: pista visual
  *   investigate  liga a lupa, toca nos elementos da cena para achar pistas e,
  *                no desafio final, coloca um rosto no balão do personagem e
  *                mostra qual pista ajudou
- *                character: { name, clue }; clues: [{ label, area, text, hint }]
+ *                character: { name }; clues: [{ label, area, text, hint }]
  *                question; options: [{ emotion, fit: 'likely'|'possible'|'unlikely', message }]
  *   express      quem pergunta conta o que está acontecendo com ele, em primeira pessoa
  *                (no mapa, o colega Téo, na escola); options: ids de `expressions` (todas válidas)
@@ -66,30 +66,6 @@ const expressions = Object.freeze({
 
 const EXPRESSION_OPTIONS = Object.freeze(['talk', 'help', 'quiet', 'pause']);
 
-
-const parts = Object.freeze([
-  {
-    id: 'recognize',
-    title: 'Reconhecendo expressões',
-    description: 'Olhe rostos e monte rostos peça por peça.',
-  },
-  {
-    id: 'situation',
-    title: 'Detetive das emoções',
-    description: 'Investigue cenas com a lupa e ajude cada amigo a mostrar o que sente.',
-  },
-  {
-    id: 'express',
-    title: 'Como posso me expressar?',
-    description: 'Escolha formas de mostrar o que você sente na escola.',
-  },
-  {
-    id: 'calm',
-    title: 'O cantinho da calma',
-    description: 'Arrume um cantinho com objetos que ajudam a ficar calmo.',
-  },
-]);
-
 const activities = Object.freeze([
   // ---------- Parte 1: Reconhecendo expressões ----------
   {
@@ -127,7 +103,6 @@ const activities = Object.freeze([
   // area: retângulo do elemento investigável, em % da cena (x, y = canto superior esquerdo).
   // As cenas são pixel art de 48×40 (tools/art/draw_investigate48.py, que mostra as áreas em %);
   // no mapa, cada área fica coberta por uma tampa até o Noa achar a lupa daquela pista.
-  // character.clue: índice da pista que é o personagem (aparece no desafio final).
   {
     id: 'emotions-investigate-lost-toy',
     type: 'investigate',
@@ -138,7 +113,7 @@ const activities = Object.freeze([
       src: `${SCENES}/lost-toy.png`,
       alt: 'Marina está em pé perto de uma caixa de brinquedos aberta e vazia. Acima da caixa, o contorno de um ursinho e um ponto de interrogação.',
     },
-    character: { name: 'Marina', clue: 0 },
+    character: { name: 'Marina' },
     clues: [
       {
         label: 'Marina',
@@ -176,7 +151,7 @@ const activities = Object.freeze([
       src: `${SCENES}/loud-noise.png`,
       alt: 'À noite, Tom está sentado na cama, encolhido. Pela janela aparece a lua. Perto da porta aparecem ondas de som e a palavra BUM.',
     },
-    character: { name: 'Tom', clue: 2 },
+    character: { name: 'Tom' },
     clues: [
       {
         label: 'A janela',
@@ -214,7 +189,7 @@ const activities = Object.freeze([
       src: `${SCENES}/surprise-party.png`,
       alt: 'Uma sala com bandeirinhas e balões. Nina está com a boca aberta e as mãos abertas. Dois amigos sorriem ao lado dela.',
     },
-    character: { name: 'Nina', clue: 2 },
+    character: { name: 'Nina' },
     clues: [
       {
         label: 'Os enfeites',
@@ -252,7 +227,7 @@ const activities = Object.freeze([
       src: `${SCENES}/calm-music.png`,
       alt: 'Pedro está deitado no sofá, de olhos fechados e com fones de ouvido. No alto, notas musicais.',
     },
-    character: { name: 'Pedro', clue: 0 },
+    character: { name: 'Pedro' },
     clues: [
       {
         label: 'Pedro',
@@ -325,107 +300,21 @@ const activities = Object.freeze([
   calmCornerMission,
 ]);
 
-
+/** Textos usados pelo tradutor de missões (js/games/world/quest/adapters/emotions.js). */
 const messages = Object.freeze({
-  choicesLabel: 'Escolha uma resposta',
-  progress: 'Você fez {completed} de {total} atividades.',
-  intro: {
-    title: 'Vamos conhecer as emoções',
-    text: 'Você vai olhar e montar rostos, procurar pistas em cenas e pensar em formas de mostrar o que sente. Também vai cumprir missões, levando peças para o lugar certo. São três partes, com uma atividade de cada vez.',
-    note: 'Cada pessoa sente do seu jeito. Você pode voltar, avançar e tentar de novo quando quiser.',
-    start: 'Começar',
-    resume: 'Continuar de onde parei',
-    restart: 'Começar do início',
-  },
   recognize: {
     success: 'Isso! Este rosto pode estar mostrando {emotion}.',
-    retry: 'Vamos olhar com calma mais uma vez.',
-  },
-  investigate: {
-    toolOn: 'Usar a lupa',
-    toolOff: 'Guardar a lupa',
-    toolStart: 'Toque em "Usar a lupa" para começar a investigar.',
-    modeOn: 'A lupa está ligada. Toque em uma pessoa ou objeto com borda tracejada.',
-    modeOff: 'A lupa está guardada.',
-    sceneLabel: 'Cena para investigar',
-    hintButton: 'Preciso de uma dica',
-    hintTag: 'Olhe aqui',
-    allHintsUsed: 'Você já encontrou todas as pistas.',
-    count: 'Pistas encontradas: {found} de {total}',
-    investigate: 'Investigar: {label}',
-    found: '{label}: pista encontrada',
-    panelEmpty: 'As pistas que você encontrar vão aparecer aqui, aumentadas pela lupa.',
-    panelNumber: 'Pista {number} de {total}',
-    discovered: 'Pista encontrada: {label}. {text}',
-    discoveredShort: 'Você encontrou: {label}.',
-    notebookTitle: 'Caderno de pistas',
-    notebookHidden: 'Pista {number}: ainda escondida',
-    reopen: 'Ver de novo: {label}',
-    allFound: 'Você encontrou todas as pistas! Agora faça o desafio do detetive.',
-    challengeTitle: 'Desafio do detetive',
-    challengeFeel: 'Passo 1: escolha um rosto para o balão de pensamento de {name}.',
-    challengeWhy: 'Passo 2: qual pista ajudou você a pensar isso?',
-    bubbleEmpty: 'Balão de pensamento de {name}, ainda vazio',
-    bubbleFull: 'Balão de pensamento de {name}: {emotion}',
-    faceChoices: 'Rostos para o balão',
-    clueChoices: 'Pistas encontradas',
-    feelNext: 'Agora faça o passo 2.',
-    whyTitle: 'Ótima investigação!',
-    whyMessage: 'A pista "{clue}" ajuda a entender o que aconteceu com {name}.',
-  },
-  missions: {
-    hintButton: 'Preciso de uma dica',
-    faces: 'Rostos',
-    objects: 'Objetos',
-    says: '{name} diz:',
-    stepPick: 'Segure um rosto',
-    stepPlace: 'Arraste até o balão de um amigo',
-    matchBoard: {
-      tray: 'Rostos',
-      dropHere: 'Solte aqui',
-      emptySlot: 'Balão de {target}, vazio',
-      placeHere: 'Colocar {piece} no balão de {target}',
-      pieceInSlot: '{piece}, no balão de {target}',
-      chosen: '{piece} escolhido. Agora escolha o balão de um amigo.',
-      chooseFirst: 'Primeiro, escolha um rosto.',
-      tapHint: 'Segure o rosto e arraste até o balão de um amigo.',
-      placed: '{piece} encaixou no balão de {target}.',
-      rejected: '{piece} voltou para a caixa. Veja o que {target} respondeu.',
-      outside: '{piece} voltou para a caixa. Solte o rosto dentro de um balão.',
-    },
-    ask: 'Qual rosto combina com {name}?',
-    friendsCount: 'Amigos ajudados: {done} de {total}',
-    hintDone: 'Está tudo pronto. Você pode olhar e trocar o que quiser.',
-    successTitle: 'Missão cumprida!',
-  },
-  situation: {
-    likely: 'Faz sentido!',
-    possible: 'Pode ser, sim!',
-    unlikely: 'Vamos pensar juntos.',
-  },
-  express: {
-    success: 'Essa é uma boa forma de se expressar.',
   },
   notes: {
     faces: 'O rosto dá pistas, mas só a própria pessoa sabe o que sente. Algumas pessoas sentem muito e mostram pouco no rosto.',
-    feelings: 'Cada pessoa pode sentir de um jeito diferente.',
-    expression: 'Não existe um único jeito certo. Você pode escolher o que funciona melhor para você.',
-  },
-  completion: {
-    title: 'Você chegou ao fim do Mundo das Emoções!',
-    text: 'Você conheceu seis emoções, montou rostos, investigou pistas e pensou em formas de mostrar o que sente.',
-    pending: 'Algumas atividades ainda podem ser feitas, quando você quiser.',
-    doPending: 'Fazer as que faltam',
-    again: 'Fazer tudo de novo',
   },
 });
 
 export const emotionsData = Object.freeze({
   moduleId: 'emotions',
-  version: 9,
+  version: 10,
   emotions,
   expressions,
-  parts,
   activities,
   messages,
 });

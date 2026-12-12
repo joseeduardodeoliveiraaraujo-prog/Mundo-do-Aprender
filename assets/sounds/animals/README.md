@@ -39,5 +39,5 @@ Use somente gravações próprias ou com licença que permita uso educativo e re
 1. Ponha as gravações originais (WAV) numa pasta, cada uma com o nome do animal (`cow.wav`…), e rode
    `python tools/audio/prepare_animals.py <pasta>`: os arquivos prontos aparecem nesta pasta.
 2. Ouça cada um. Em `js/data/animals/catalog.js`, no animal correspondente, troque `file: null` por
-   `file: 'assets/sounds/animals/<nome>.wav'` (o caminho já está em `expectedFile`).
+   `file: 'assets/sounds/animals/<nome>.wav'`.
 3. Teste com os sons ligados e desligados.

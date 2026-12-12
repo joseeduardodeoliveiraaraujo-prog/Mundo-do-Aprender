@@ -1,6 +1,6 @@
 /**
- * Catálogo do módulo "Eu Me Comunico" (somente dados): personagens, cenários,
- * cartões de comunicação e partes. Caminhos relativos ao index.html.
+ * Catálogo do módulo "Eu Me Comunico" (somente dados): personagens, cartões
+ * de comunicação e imagens das situações. Caminhos relativos ao index.html.
  *
  * Reaproveita imagens de outros módulos (rostos, pictogramas e poses de Noa).
  */
@@ -15,7 +15,6 @@ const face = (name) => `assets/images/emotions/faces/${name}.png`; // rostos em 
 const person = (id) => ({ neutral: `${IMG}/people/${id}-neutral.svg`, happy: `${IMG}/people/${id}-happy.svg` });
 /** Pessoas que só existem no jogo: o rosto em pixel art (assets/images/world/faces/). */
 const worldPerson = (art) => ({ neutral: `assets/images/world/faces/${art}.png`, happy: `assets/images/world/faces/${art}.png` });
-export const layer = (name) => `${IMG}/layers/${name}.svg`;
 
 /**
  * Noa é a mesma personagem de Minha Rotina. As outras pessoas respondem a Noa.
@@ -41,14 +40,6 @@ export const people = Object.freeze({
   ana: { name: 'Ana', poses: worldPerson('personTeacher') },
 });
 
-const scene = (name, alt) => ({ src: `${IMG}/scenes/${name}.svg`, alt, width: 480, height: 300 });
-
-export const scenes = Object.freeze({
-  kitchen: scene('kitchen', 'Cozinha com uma mesa no meio.'),
-  livingRoom: scene('living-room', 'Sala com um sofá.'),
-  classroom: scene('classroom', 'Sala de aula com lousa e uma mesa.'),
-  playground: scene('playground', 'Parquinho com balanço e grama.'),
-});
 
 /** Cartões de comunicação. Há cartões de fala e de gesto: todos valem. */
 export const cards = Object.freeze({
@@ -111,11 +102,3 @@ export const situationImages = Object.freeze({
   hurt: pic('hurt'),
   notNow: routinePic('rest'),
 });
-
-/** Terminar todas as atividades de uma parte dá a figurinha. */
-export const parts = Object.freeze([
-  { id: 'home', title: 'Em casa', description: 'Pedir o que precisa e fazer escolhas.', sticker: { label: 'Sei pedir', image: pic('water') } },
-  { id: 'school', title: 'Na escola', description: 'Cumprimentar e chamar a professora.', sticker: { label: 'Sei levantar a mão', image: pic('raise-hand') } },
-  { id: 'play', title: 'Brincando', description: 'Entrar na brincadeira e combinar.', sticker: { label: 'Sei brincar junto', image: pic('ball') } },
-  { id: 'feelings', title: 'O que eu sinto', description: 'Contar o que sente e dizer "não".', sticker: { label: 'Sei contar o que sinto', image: pic('hug') } },
-]);

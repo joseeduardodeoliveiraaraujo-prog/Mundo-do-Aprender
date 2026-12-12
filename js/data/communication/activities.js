@@ -1,5 +1,6 @@
 /**
- * Atividades do módulo "Eu Me Comunico" (somente dados). Lógica em js/games/communication/.
+ * Atividades do módulo "Eu Me Comunico" (somente dados). Viram missões
+ * no mapa pelo tradutor js/games/world/quest/adapters/communication.js.
  *
  * Cuidados pedagógicos refletidos no conteúdo:
  * - Fala, cartões, gestos e imagens são formas igualmente válidas de se comunicar.
@@ -8,14 +9,13 @@
  *   com a situação, com uma explicação calma.
  * - Noa é uma personagem de gênero neutro: evite "cansado/a", "obrigado/a".
  *
- * Campos comuns: id, type, part, title, instruction, greeting, success, prize (id do
- * cartão ganho na prancha). Com cena: scene, listener, mood.
+ * Campos comuns: id, type, part, title, instruction, greeting, success; listener
+ * (quem escuta), quando houver.
  *
  * Tipos de atividade:
- *   talkCard  arrastar um cartão até o balão de Noa; a cena responde.
- *             before / after: camadas da cena antes e depois.
+ *   talkCard  levar um cartão até quem escuta; a pessoa responde.
  *             options: [{ card, fit: likely|possible|unlikely, reply | message }]
- *   sentence  montar uma frase com peças e tocar em "Mostrar a frase".
+ *   sentence  montar uma frase com peças.
  *             lines: [[{ text } | { slot, label }]],
  *             pieces: [{ card, group (= slot), reply? }], reply: modelo com {slot}
  *   dialogue  conversa em turnos; cada cartão escolhido muda a resposta.

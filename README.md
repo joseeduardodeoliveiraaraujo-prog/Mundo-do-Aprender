@@ -110,10 +110,10 @@ Mundo do Aprender/
 └── assets/
     ├── icons/              # logo.svg
     ├── images/emotions/    # Rostos em pixel art (faces/), cenas (scenes/) e objetos (objects/)
-    ├── images/routine/     # Minha Rotina: Noa (noa/) e cenas em camadas (scenes/)
+    ├── images/routine/     # Poses do Noa (noa/), usadas na conversa das missões
     ├── images/cards/       # Cartões em pixel art (cenas 48×40) da rotina e da comunicação (tools/art/build_cards48.py)
     ├── images/animals/     # Animais, habitats e alimentos (originais; ver CREDITS.md)
-    ├── images/communication/ # Pessoas, cenários e camadas de Eu Me Comunico
+    ├── images/communication/ # Pessoas de Eu Me Comunico (people/)
     ├── images/world/       # Atlas de pixel art do Bairro do Noa (Sprout Lands, Ninja Adventure, Kenney e peças próprias; ver CREDITS.md), rostos (faces/) e cenas de perto (closeup/)
     └── sounds/
         ├── effects/        # Efeitos do jogo (tools/audio/make_effects.py)
@@ -134,82 +134,73 @@ Ajustes em relação à estrutura sugerida:
 - **Visual do jogo:** botões, painéis e janelas do jogo e da tela inicial são em pixel art, de cantos retos (`css/pixel-ui.css`); o cabeçalho do app e as janelas de Ajuda e Configurações seguem o estilo arredondado.
 - **Responsivo:** de 320px a 1920px; o mapa cabe na altura da janela.
 
-> As seções abaixo descrevem o conteúdo de cada módulo. No jogo, cada atividade vira uma missão no mapa (`js/games/world/quest/adapters/`) ou uma cena de perto (`js/data/world/closeups/`). A coluna "Como funciona" ainda descreve parte das telas antigas dos módulos e precisa de revisão.
+> As seções abaixo descrevem o conteúdo de cada módulo e como cada atividade acontece no jogo: como missão no mapa (tradutores em `js/games/world/quest/adapters/`) ou como cena de perto (`js/data/world/closeups/`). Em todas, a criança anda com o Noa até as pessoas e as coisas, ou usa os botões do painel de objetivo.
 
-## Mundo das Emoções (Etapa 3, gameplay revisado)
+## Mundo das Emoções
 
-Três partes, com ilustração, alternativas e "Repetir instrução":
+Quatro partes, 11 atividades:
 
-| Parte | Atividades | Como funciona |
+| Parte | Atividades | No jogo |
 | --- | --- | --- |
-| Reconhecendo expressões | 2 de olhar (felicidade, tristeza) + 2 de **montar o rosto** (surpresa, raiva) | Olhar: uma resposta esperada, com pista gentil. Montar: a criança escolhe sobrancelhas, olhos e boca, vê o rosto mudar e aperta "Conferir o rosto". Mais de uma peça pode combinar; a pista fala só da peça a trocar. Desfazer/Recomeçar. |
-| Detetive das emoções (no mapa, com o Davi) | 4 cenas em pixel art (48×40) | As 3 lupas ficam em lugares diferentes do bairro (praça, escola, casa da Lia…; cada história tem os seus, em `questBindings` de `js/data/world/world.js`). O painel mostra a foto da história com uma tampa numerada por pista; o cartão de cada lupa diz o lugar e leva o Noa até lá, em qualquer ordem. Achada a lupa, o Noa conta a pista e mostra de perto o pedaço da foto que estava embaixo da tampa; a tampa some devagar, uma vez. Com as 3, o Noa volta até o Davi, que pergunta como a pessoa pode estar se sentindo (mais de uma resposta aceita). |
-| Detetive das emoções (cont.) | Missão **Cada um com seu sentimento** | Escolher o rosto que combina com cada amigo (Marina, Davi e Pedro). Mais de uma emoção pode ser aceita: Pedro aceita calma ou felicidade. |
-| Como posso me expressar? | Missão **O cantinho da calma** + 3 | Cantinho: cena maior (480×300) com 4 lugares. Cada objeto responde ao ser colocado; o tambor convida a trocar por algo mais silencioso. Pronto quando os 4 lugares têm objetos que acalmam. Depois, 3 situações em que todas as formas de se expressar são válidas. |
-
-- Uma atividade conta como feita quando recebe uma resposta válida.
-- O desafio começa pela primeira atividade que ainda falta.
-- O jogo não tem voz lendo os textos: as falas e instruções são escritas. Com **Sons ligados**, tocam só os efeitos do jogo e os sons gravados dos animais.
+| Reconhecendo expressões | O rosto de Malu · O rosto de Leo | A pessoa mostra a foto de alguém; a criança escolhe que emoção o rosto mostra, com uma pista gentil. |
+| Detetive das emoções (com o Davi) | 4 histórias · Cada um com seu sentimento | As 3 lupas de cada história ficam em lugares diferentes do bairro (`questBindings` em `js/data/world/world.js`). O painel mostra a foto da história com uma tampa numerada por pista; achada a lupa, o Noa conta a pista e mostra de perto o pedaço da foto. Com as 3, o Davi pergunta como a pessoa pode estar se sentindo (mais de uma resposta aceita). Em "Cada um com seu sentimento", o Noa conversa com Marina, Davi e Pedro; Pedro aceita calma ou felicidade. |
+| Como posso me expressar? | 3 situações | O colega Téo conta o que está acontecendo; todas as formas de se expressar são válidas. |
+| O cantinho da calma | 1 missão | Levar objetos que acalmam até o banco. Cada objeto responde; o tambor convida a trocar por algo mais silencioso. |
 
 ## Minha Rotina
 
-Um dia inteiro ao lado de **Noa**, que reage a cada ação em um balão de fala. São seis momentos; a criança pode ir a qualquer um, a qualquer hora.
+Um dia inteiro do **Noa**, em seis momentos e 12 atividades:
 
-| Momento | Atividades | Como funciona |
+| Momento | Atividades | No jogo |
 | --- | --- | --- |
-| Acordar | Bom dia, Noa! · Minha manhã | Tocar na cena (despertador, cortina, levantar) · arrastar cartões até os números |
-| Higiene | Lavar as mãos | Arrastar cada passo, na ordem; a pia mostra água, espuma e mãos limpas |
-| Alimentação | Hora do lanche | Arrastar até Noa o que pode ajudar |
-| Escola | Aula de desenho · Educação física · E agora? | Arrastar objetos até os bolsos da mochila · ajudar Noa |
-| Lazer | Depois da escola · Tarde · Sábado | Ajudar Noa · arrastar cartões (no sábado, qualquer ordem) |
-| Hora de dormir | Minha noite · Boa noite, Noa! | Arrastar cartões · tocar na cena para preparar o quarto |
+| Acordar | Bom dia, Noa! · Minha manhã | Cena de perto do quarto (despertador, cortina, levantar) · quadro da rotina |
+| Higiene | Lavar as mãos | Cena de perto da pia: cada passo com as mãos, na ordem |
+| Alimentação | Hora do lanche | Conversa: o que pode ajudar o Noa? |
+| Escola | Aula de desenho · Educação física · E agora? | Cena de perto da mochila aberta · conversa |
+| Lazer | Depois da escola · Tarde · Sábado | Conversa · quadro da rotina (no sábado, qualquer ordem) |
+| Hora de dormir | Minha noite · Boa noite, Noa! | Quadro da rotina · cena de perto do quarto à noite |
 
-- **Sem "Conferir":** Noa responde quando a criança termina. As regras continuam flexíveis (só o que tem ordem de verdade, como lavar as mãos, tem ordem fixa).
-- **Recompensas:** cada atividade feita soma uma estrela no jogo; quando o momento inteiro está feito, o balão do lugar vira estrela. Nada fica bloqueado.
-- **Formas de jogar:** arrastar com mouse ou dedo, tocar no cartão e depois no lugar, ou usar o teclado (Enter). Todas as atividades têm **Desfazer** e **Recomeçar**.
+- **Regras flexíveis:** nas sequências, só contam as regras de `rules` (primeiro, último, antes de); só o que tem ordem de verdade, como lavar as mãos, tem ordem fixa.
+- **Cenas de perto:** toda ação tem um botão equivalente ("escolher e pôr": primeiro a peça, depois o lugar).
 - **Para criar outra atividade:** acrescente um objeto em `js/data/routine/activities.js` com um dos tipos descritos no início do arquivo.
 
 ## Explorando os Animais
 
-A criança visita cinco lugares e descobre 12 animais. Pode ir a qualquer lugar, a qualquer hora.
+Cinco lugares, 12 animais e 15 atividades. Os animais já estão no mapa.
 
-| Lugar | Atividades | Como funciona |
+| Lugar | Atividades | No jogo |
 | --- | --- | --- |
-| Fazenda | Passeio · 2 sons | Tocar nos animais e ver as fichas · ouvir ou ler o som e achar o animal no cenário |
-| Savana | Passeio · Procurar · 3 refeições | Achar o animal pela pista · arrastar até o animal a comida que ele come |
-| Rio e floresta | Passeio · 2 procuras | Tocar nos animais · achar pela pista |
-| Em casa | Visita · 1 som | Tocar nos animais · achar pelo som |
-| Cada um no seu lugar | 2 (fazenda/savana; água/casa/floresta) | Arrastar cada animal até onde vive. A tartaruga aceita água ou terra. |
+| Fazenda | Passeio · 2 sons | Ir até cada animal e conhecê-lo · ouvir ou ler o som e achar o animal |
+| Savana | Passeio · Procurar · 3 refeições | Achar o animal pela pista · levar até o animal a comida que ele come; depois, curiosidades |
+| Rio e floresta | Passeio · 2 procuras | Ir até os animais · achar pela pista |
+| Em casa | Visita · 1 som | Ir até os animais · achar pelo som |
+| Cada um no seu lugar | 2 (fazenda/savana; água/casa/floresta) | Conversa: onde cada animal vive? A tartaruga aceita água ou terra. |
 
 - **Ficha do animal:** nome, onde vive, o que come, curiosidade e som.
-- **Movimento:** os animais chegam à cena e dão um pulinho ao serem tocados, sempre uma vez só (o projeto não permite animação em repetição).
-- **Recompensas:** cada atividade feita soma uma estrela no jogo; os animais também aparecem pelo bairro.
-- **Som:** botão "Sons" em cada atividade (a mesma opção de Configurações). Nada toca sozinho e tudo funciona sem som.
-- **Para criar outra atividade ou região:** edite `js/data/animals/activities.js` e `js/data/animals/catalog.js`.
+- **Para criar outra atividade:** edite `js/data/animals/activities.js` e `js/data/animals/catalog.js`.
 
-**Sons:** gravações de cachorro, gato, vaca, cavalo, galinha e pato (CC0, ver `assets/sounds/animals/CREDITS.md`).
-Animal sem gravação mostra só o som escrito (ex.: "Roarr!").
-Para incluir gravações reais, siga `assets/sounds/animals/README.md` (nomes, volume, duração, licença).
-Nada toca sozinho, e todas as atividades funcionam sem áudio.
+**Sons:** gravações de cachorro, gato, vaca, cavalo, galinha, pato, leão, elefante e macaco (ver `assets/sounds/animals/CREDITS.md`). Com **Sons ligados**, a gravação toca junto com a fala do animal. Animal sem gravação mostra só o som escrito. Para incluir gravações, siga `assets/sounds/animals/README.md` (nomes, volume, duração, licença). Tudo funciona sem som.
 
 ## Eu Me Comunico
 
-A criança ajuda **Noa** a se comunicar em quatro lugares. Pode ir a qualquer um, a qualquer hora.
+O **Noa** se comunica em quatro lugares, em 14 conversas com as pessoas do bairro:
 
-| Lugar | Atividades | Como funciona |
+| Lugar | Atividades | No jogo |
 | --- | --- | --- |
-| Em casa | Sede · Pote · Lanche · Conversa | Arrastar um cartão até o balão de Noa · montar a frase · conversar em turnos |
-| Na escola | Oi, Téo · Lápis · Barulho · Gestos | Conversar · arrastar cartão · levar cada gesto até a situação |
-| Brincando | Jogar junto · Escolher · Carrinho | Arrastar cartão · montar a frase · conversar |
-| O que eu sinto | Hoje eu sinto · Dizer não · Situações | Montar as frases · conversar · levar cada cartão até a situação |
+| Em casa | Sede · Pote · Lanche · Conversa | O Noa mostra um cartão e a pessoa responde · montar a frase · conversar em turnos |
+| Na escola | Oi, Téo · Lápis · Barulho · Gestos | Conversar · mostrar um cartão · em que situação cada gesto ajuda? |
+| Brincando | Jogar junto · Escolher · Carrinho | Mostrar um cartão · montar a frase · conversar |
+| O que eu sinto | Hoje eu sinto · Dizer não · Situações | Montar a frase · conversar · em que situação cada cartão ajuda? |
 
 - **Todos os jeitos valem:** fala, cartões, gestos e imagens. Dizer "não" ou "agora não" é sempre aceito e respeitado pela outra pessoa.
-- **Sem resposta certa nas escolhas pessoais.** Só volta o cartão que não combina com a situação, e Noa explica com calma.
-- **A cena responde:** a água aparece, o pote abre, o barulho para; cada resposta muda o que a outra pessoa diz.
-- **Recompensas:** cada atividade feita soma uma estrela no jogo; quando a parte inteira está feita, o balão do lugar vira estrela.
-- **Som:** botão "Sons" em cada atividade (a mesma opção de Configurações). Tudo funciona sem som; nada toca sozinho.
-- **Formas de jogar:** arrastar com mouse ou dedo, tocar no cartão e depois no lugar, ou teclado (Enter). Todas têm **Desfazer** e **Recomeçar**.
+- **Sem resposta certa nas escolhas pessoais.** Só não serve o cartão que não combina com a situação, e o Noa explica com calma.
 - **Para criar outra atividade:** siga os tipos descritos em `js/data/communication/activities.js`.
+
+## Em todos os módulos
+
+- Cada atividade feita soma uma estrela no jogo. Nada fica bloqueado: a criança pode ir a qualquer lugar, a qualquer hora.
+- O desafio de um lugar começa pela primeira atividade que ainda falta.
+- O jogo não tem voz lendo os textos: as falas e instruções são escritas. Com **Sons ligados**, tocam só os efeitos do jogo e os sons gravados dos animais. Nada toca sozinho.
 
 ## Acessibilidade (já disponível)
 

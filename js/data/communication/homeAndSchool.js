@@ -1,6 +1,6 @@
 /** Atividades das partes "Em casa" e "Na escola". Tipos descritos em activities.js. */
 
-import { layer, situationImages } from './catalog.js';
+import { situationImages } from './catalog.js';
 
 const DRAG = 'Arraste um cartão até o balão de Noa.';
 const TAP = 'Toque em um cartão para Noa responder.';
@@ -12,14 +12,10 @@ export const homeAndSchool = [
     id: 'communication-home-thirst',
     type: 'talkCard',
     part: 'home',
-    prize: 'water',
     title: 'Noa está com sede',
     instruction: DRAG,
     greeting: 'Estou com sede. Como eu mostro isso para Gabi?',
-    mood: 'worried',
-    scene: 'kitchen',
     listener: 'gabi',
-    after: [layer('glass')],
     options: [
       { card: 'water', fit: 'likely', reply: 'Você quer água. Aqui está o copo.' },
       { card: 'pointBottle', fit: 'possible', reply: 'Você apontou para a garrafa. Entendi! Aqui está a água.' },
@@ -31,15 +27,10 @@ export const homeAndSchool = [
     id: 'communication-home-jar',
     type: 'talkCard',
     part: 'home',
-    prize: 'help',
     title: 'O pote não abre',
     instruction: DRAG,
     greeting: 'Não consigo abrir este pote. Como eu peço ajuda para Gabi?',
-    mood: 'worried',
-    scene: 'kitchen',
     listener: 'gabi',
-    before: [layer('jar-closed')],
-    after: [layer('jar-open')],
     options: [
       { card: 'help', fit: 'likely', reply: 'Claro, eu ajudo. Pronto, abri o pote.' },
       { card: 'showJar', fit: 'possible', reply: 'Você me mostrou o pote. Entendi! Pronto, abri.' },
@@ -51,11 +42,9 @@ export const homeAndSchool = [
     id: 'communication-home-snack',
     type: 'sentence',
     part: 'home',
-    prize: 'iWant',
     title: 'Hora do lanche',
     instruction: BUILD,
     greeting: 'Gabi perguntou o que eu quero comer. Você me ajuda a responder?',
-    scene: 'kitchen',
     listener: 'gabi',
     lines: [[{ slot: 'start', label: 'Começo da frase' }, { slot: 'food', label: 'Comida' }]],
     pieces: [
@@ -71,11 +60,9 @@ export const homeAndSchool = [
     id: 'communication-home-day',
     type: 'dialogue',
     part: 'home',
-    prize: 'later',
     title: 'Conversa depois da escola',
     instruction: TAP,
     greeting: 'Gabi quer conversar comigo. O que eu respondo?',
-    scene: 'livingRoom',
     listener: 'gabi',
     turns: [
       {
@@ -103,11 +90,9 @@ export const homeAndSchool = [
     id: 'communication-school-hello',
     type: 'dialogue',
     part: 'school',
-    prize: 'hello',
     title: 'Encontrei o Téo',
     instruction: TAP,
     greeting: 'Téo chegou na escola. O que eu faço?',
-    scene: 'classroom',
     listener: 'teo',
     turns: [
       {
@@ -140,15 +125,10 @@ export const homeAndSchool = [
     id: 'communication-school-pencil',
     type: 'talkCard',
     part: 'school',
-    prize: 'raiseHand',
     title: 'O lápis quebrou',
     instruction: DRAG,
     greeting: 'A ponta do meu lápis quebrou. Como eu mostro isso para a professora Ana?',
-    mood: 'worried',
-    scene: 'classroom',
     listener: 'ana',
-    before: [layer('pencil-broken')],
-    after: [layer('pencil-new')],
     options: [
       { card: 'needPencil', fit: 'likely', reply: 'Aqui está outro lápis.' },
       { card: 'raiseHand', fit: 'likely', reply: 'Vi sua mão levantada. O lápis quebrou? Aqui está outro.' },
@@ -160,15 +140,10 @@ export const homeAndSchool = [
     id: 'communication-school-noise',
     type: 'talkCard',
     part: 'school',
-    prize: 'needBreak',
     title: 'Muito barulho',
     instruction: DRAG,
     greeting: 'Tem muito barulho na sala. Está difícil para mim. O que eu mostro para a professora Ana?',
-    mood: 'worried',
-    scene: 'classroom',
     listener: 'ana',
-    before: [layer('noise')],
-    after: [layer('headphones')],
     options: [
       { card: 'needBreak', fit: 'likely', reply: 'Claro. Pode usar os fones e descansar um pouco.' },
       { card: 'coverEars', fit: 'likely', reply: 'Vi você cobrir os ouvidos. O barulho incomoda. Aqui estão os fones.' },
@@ -180,7 +155,6 @@ export const homeAndSchool = [
     id: 'communication-school-gestures',
     type: 'match',
     part: 'school',
-    prize: 'point',
     title: 'Para que serve cada gesto?',
     instruction: 'Leve cada cartão até a situação em que ele ajuda.',
     greeting: 'Um gesto também comunica. Qual gesto ajuda em cada situação?',

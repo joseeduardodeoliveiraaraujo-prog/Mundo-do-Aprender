@@ -2,6 +2,7 @@
 
 Nada aqui é carregado pelo app. São scripts para servir, desenhar e testar o jogo.
 Execute sempre **na pasta do projeto**.
+No Windows, se `python` disser "Python não foi encontrado", troque `python` por `py` nos comandos abaixo (ver o README principal).
 
 | Ferramenta | Para que serve | Como usar |
 | --- | --- | --- |

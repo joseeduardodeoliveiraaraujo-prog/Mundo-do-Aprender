@@ -57,6 +57,8 @@ python tools/serve.py
 ```
 Depois acesse <http://localhost:8123>. Esse servidor manda o navegador sempre buscar a versão nova dos arquivos, então uma mudança no código aparece ao recarregar a página. (`python -m http.server 8000` também funciona, mas o navegador pode mostrar arquivos antigos do cache; nesse caso, use Ctrl+F5.)
 
+> **Windows:** se aparecer "Python não foi encontrado" mesmo com o Python instalado, o comando `python` está abrindo o atalho da Microsoft Store. Use `py` no lugar de `python` (ex.: `py tools/serve.py`; vale para todas as ferramentas de `tools/`). Para `python` voltar a funcionar, desligue os atalhos `python.exe` e `python3.exe` em Configurações → Aplicativos → Configurações avançadas do aplicativo → Aliases de execução do aplicativo e abra o terminal de novo.
+
 **Opção 3: Node.js** (se estiver instalado)
 ```bash
 npx serve .

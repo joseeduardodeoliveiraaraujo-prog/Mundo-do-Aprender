@@ -13,5 +13,6 @@ Baixadas em MP3 e preparadas com `tools/audio/decode_to_wav.mjs` e `tools/audio/
 | `cat.wav` | Gato | BigSoundBank — https://bigsoundbank.com/meow-cat-2-s1890.html | CC0 1.0 | 2026-12-03 |
 | `chicken.wav` | Galinha | BigSoundBank — https://bigsoundbank.com/hens-lays-s0978.html | CC0 1.0 | 2026-12-03 |
 | `duck.wav` | Pato | BigSoundBank — https://bigsoundbank.com/ducks-s0276.html | CC0 1.0 | 2026-12-03 |
-
-Leão, elefante e macaco: sem gravação com licença livre encontrada; o jogo usa a imitação pela voz.
+| `lion.wav` | Leão | **A informar** (arquivo `sond_leao.mp3`) — trecho de 5,4 a 7,4 s, rugido mais brando | **A informar** | 2026-12-12 |
+| `elephant.wav` | Elefante | **A informar** (arquivo `soud_elefante.mp3`) | **A informar** | 2026-12-12 |
+| `monkey.wav` | Macaco | **A informar** (arquivo `soud_macaco.mp3`) | **A informar** | 2026-12-12 |

@@ -2,7 +2,7 @@
  * Catálogo de "Explorando os Animais" (somente dados): animais, habitats,
  * cenários e regiões da exploração. Caminhos relativos ao index.html.
  *
- * SONS: gravações de cachorro, gato, vaca, cavalo, galinha e pato (assets/sounds/animals/, ver README.md).
+ * SONS: gravações de cachorro, gato, vaca, cavalo, galinha, pato, leão, elefante e macaco (assets/sounds/animals/, ver README.md).
  * Onde `sound.file` for null (leão, elefante, macaco…), aparece só a forma escrita (`sound.text`).
  * Para usar uma gravação, prepare-a com tools/audio/prepare_animals.py e preencha `file`
  * (o caminho já está em `expectedFile`). No mapa e nas missões, ela toca junto com a fala do animal.
@@ -71,21 +71,21 @@ export const animals = Object.freeze({
     fact: 'O leão vive em grupos chamados bandos.',
     home: { text: 'Na savana', image: habitatImage('savanna') },
     food: { text: 'Carne', image: foodImage('meat') },
-    sound: { text: 'Roarr!', file: null, expectedFile: `${SND}/lion.wav` },
+    sound: { text: 'Roarr!', file: `${SND}/lion.wav`, expectedFile: `${SND}/lion.wav` },
   },
   elephant: {
     name: 'Elefante', image: animalImage('elephant'),
     fact: 'O elefante tem uma tromba comprida e orelhas bem grandes.',
     home: { text: 'Na savana', image: habitatImage('savanna') },
     food: { text: 'Capim, folhas e frutas', image: foodImage('grass') },
-    sound: { text: 'Fuuu!', file: null, expectedFile: `${SND}/elephant.wav` },
+    sound: { text: 'Fuuu!', file: `${SND}/elephant.wav`, expectedFile: `${SND}/elephant.wav` },
   },
   monkey: {
     name: 'Macaco', image: animalImage('monkey'),
     fact: 'O macaco usa as mãos e os pés para segurar os galhos das árvores.',
     home: { text: 'Na floresta', image: habitatImage('forest') },
     food: { text: 'Frutas', image: foodImage('banana') },
-    sound: { text: 'Uh, uh, ah, ah!', file: null, expectedFile: `${SND}/monkey.wav` },
+    sound: { text: 'Uh, uh, ah, ah!', file: `${SND}/monkey.wav`, expectedFile: `${SND}/monkey.wav` },
   },
   giraffe: {
     name: 'Girafa', image: animalImage('giraffe'),

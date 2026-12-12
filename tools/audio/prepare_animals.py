@@ -32,6 +32,7 @@ CUTS = {
     'cow': (11.2, 1.9),   # o último mugido, inteiro
     'cat': (3.3, 1.2),    # um miado inteiro (o segundo da gravação)
     'horse': (2.7, 2.1),  # um relincho inteiro (o segundo da gravação)
+    'lion': (5.4, 2.0),   # um rugido mais brando (o mais forte, perto de 10 s, é intenso demais)
 }
 
 

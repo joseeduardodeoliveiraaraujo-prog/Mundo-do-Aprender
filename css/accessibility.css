@@ -103,6 +103,15 @@ h2[tabindex="-1"]:focus {
   --color-info-soft: #ffffff;
 
   --color-pixel-highlight: #ffffff;
+  --color-pixel-wood: #ffffff;
+  --color-pixel-wood-dark: #000000;
+  --shadow-pixel: none;
+  --color-place-home: #ffffff;
+  --color-place-school: #ffffff;
+  --color-place-hood: #ffffff;
+  --color-place-farm: #ffffff;
+  --color-place-zoo: #ffffff;
+  --color-place-river: #ffffff;
   --color-emotions-soft: #ffffff;
   --color-emotions-accent: #000000;
   --color-emotions-strong: #000000;
@@ -157,6 +166,14 @@ h2[tabindex="-1"]:focus {
 
 :root[data-contrast="high"] a {
   text-decoration-thickness: 2px;
+}
+
+/* Álbum de figurinhas: bordas pretas no lugar das cores de cada lugar. */
+:root[data-contrast="high"] .album__tab,
+:root[data-contrast="high"] .album__book,
+:root[data-contrast="high"] .album__group-title,
+:root[data-contrast="high"] .album__sticker {
+  border-color: var(--color-text);
 }
 
 /* Fundos claros somem no alto contraste; separa as áreas com borda. */

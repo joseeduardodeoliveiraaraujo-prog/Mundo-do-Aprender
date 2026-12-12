@@ -39,14 +39,22 @@ export function hasSticker(spot, met = metAnimals()) {
 }
 
 /**
- * @returns {Array<{ title: string, stickers: Array<{ spot: Object, earned: boolean }> }>}
- *   as páginas do álbum, com cada figurinha e se já foi ganha
+ * @typedef {{ spot: Object, earned: boolean, number: number }} Sticker
+ * @returns {Array<{ title: string, stickers: Sticker[],
+ *   groups: Array<{ title: string, place: string, stickers: Sticker[] }> }>}
+ *   as páginas do álbum, com os grupos por lugar, cada figurinha, o número dela (na ordem
+ *   do álbum, a partir de 1) e se já foi ganha; `stickers` da página junta os grupos
  */
 export function albumPages(data) {
   const met = metAnimals();
-  return data.album.map((page) => ({
-    title: page.title,
-    stickers: page.stickers.map((id) => findSpot(data, id)?.spot).filter(Boolean)
-      .map((spot) => ({ spot, earned: hasSticker(spot, met) })),
-  }));
+  let number = 0;
+  return data.album.map((page) => {
+    const groups = page.groups.map((group) => ({
+      title: group.title,
+      place: group.place,
+      stickers: group.stickers.map((id) => findSpot(data, id)?.spot).filter(Boolean)
+        .map((spot) => ({ spot, earned: hasSticker(spot, met), number: ++number })),
+    }));
+    return { title: page.title, groups, stickers: groups.flatMap((group) => group.stickers) };
+  });
 }

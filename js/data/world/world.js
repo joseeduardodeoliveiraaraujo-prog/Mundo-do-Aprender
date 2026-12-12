@@ -62,14 +62,30 @@ export const worldData = Object.freeze({
     Object.freeze({ title: 'Noite em casa', steps: Object.freeze(['house-sofa', 'house-bed']) }),
   ]),
   /**
-   * "Álbum de figurinhas" (js/games/world/stickerAlbum.js): páginas com ids de lugares do mapa.
+   * "Álbum de figurinhas" (js/games/world/stickerAlbum.js): um livro aberto com uma aba por
+   * página. Cada página tem grupos por lugar (`place` dá a cor: home, school, hood, farm, zoo,
+   * river); a primeira metade dos grupos fica na folha da esquerda, o resto na da direita.
+   * `stickers` são ids de lugares do mapa; o número da figurinha segue a ordem do álbum.
    * A figurinha é ganha com um desafio feito no lugar ou, se for um animal, ao encontrá-lo
    * no mapa (js/games/world/albumState.js). A imagem é a do próprio lugar (`art`).
    */
   album: Object.freeze([
-    Object.freeze({ title: 'Amigos', stickers: Object.freeze(['house-gabi', 'school-teacher', 'school-classmate', 'hood-play', 'hood-friend', 'hood-detective', 'hood-neighbor', 'hood-farmer', 'hood-zoo']) }),
-    Object.freeze({ title: 'Coisas do dia', stickers: Object.freeze(['house-alarm', 'house-sink', 'house-table', 'house-backpack', 'house-sofa', 'house-bed', 'hood-bench', 'hood-farm-sign', 'hood-river']) }),
-    Object.freeze({ title: 'Animais', stickers: Object.freeze(['house-dog', 'house-cat', 'hood-animal-cow', 'hood-animal-horse', 'hood-animal-chicken', 'hood-animal-duck', 'hood-animal-lion', 'hood-animal-elephant', 'hood-animal-giraffe', 'hood-animal-fish', 'hood-animal-turtle', 'hood-animal-monkey']) }),
+    Object.freeze({ title: 'Amigos', groups: Object.freeze([
+      Object.freeze({ title: 'Em casa', place: 'home', stickers: Object.freeze(['house-gabi']) }),
+      Object.freeze({ title: 'Na escola', place: 'school', stickers: Object.freeze(['school-teacher', 'school-classmate']) }),
+      Object.freeze({ title: 'No bairro', place: 'hood', stickers: Object.freeze(['hood-play', 'hood-friend', 'hood-detective', 'hood-neighbor']) }),
+      Object.freeze({ title: 'Nos passeios', place: 'farm', stickers: Object.freeze(['hood-farmer', 'hood-zoo']) }),
+    ]) }),
+    Object.freeze({ title: 'Coisas do dia', groups: Object.freeze([
+      Object.freeze({ title: 'Em casa', place: 'home', stickers: Object.freeze(['house-alarm', 'house-sink', 'house-table', 'house-backpack', 'house-sofa', 'house-bed']) }),
+      Object.freeze({ title: 'No bairro', place: 'hood', stickers: Object.freeze(['hood-bench', 'hood-farm-sign', 'hood-river']) }),
+    ]) }),
+    Object.freeze({ title: 'Animais', groups: Object.freeze([
+      Object.freeze({ title: 'Em casa', place: 'home', stickers: Object.freeze(['house-dog', 'house-cat']) }),
+      Object.freeze({ title: 'Na fazendinha', place: 'farm', stickers: Object.freeze(['hood-animal-cow', 'hood-animal-horse', 'hood-animal-chicken', 'hood-animal-duck']) }),
+      Object.freeze({ title: 'No zoológico', place: 'zoo', stickers: Object.freeze(['hood-animal-lion', 'hood-animal-elephant', 'hood-animal-giraffe', 'hood-animal-monkey']) }),
+      Object.freeze({ title: 'No rio', place: 'river', stickers: Object.freeze(['hood-animal-fish', 'hood-animal-turtle']) }),
+    ]) }),
   ]),
   /** Tarefas das atividades de cena da Rotina → lugares do mapa da casa. */
   questBindings: Object.freeze({
@@ -129,10 +145,15 @@ export const worldData = Object.freeze({
     album: {
       summary: 'Figurinhas: {completed} de {total}',
       intro: 'Cada desafio feito e cada animal encontrado no mapa vira uma figurinha.',
+      pagesLabel: 'Páginas do álbum',
       page: '{title} ({completed} de {total})',
+      tabCount: '{completed}/{total}',
+      group: '{completed} de {total}',
+      earned: 'Colada',
       hintChallenge: 'Faça um desafio',
       hintAnimal: 'Encontre no mapa',
-      emptyLabel: '{label} — ainda vazia: {hint}',
+      earnedLabel: 'Figurinha {number}: {label} — colada',
+      emptyLabel: 'Figurinha {number}: {label} — ainda vazia: {hint}',
       newSticker: 'Nova figurinha no álbum: {label}!',
     },
     title: {

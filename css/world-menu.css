@@ -75,6 +75,10 @@
   width: min(44rem, calc(100% - 2 * var(--page-gutter)));
 }
 
+.game-panel--wide {
+  width: min(64rem, calc(100% - 2 * var(--page-gutter)));
+}
+
 .game-panel__content {
   display: grid;
   gap: var(--space-3);

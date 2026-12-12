@@ -27,7 +27,7 @@ export function createWorldMenu({ data, world, texts }) {
     id, art, content, className, label: tiles[id].label, title: tiles[id].title, closeLabel: tiles.close,
   });
   const agendaPanel = panel('agenda', 'wallClock', agenda.element);
-  const albumPanel = panel('album', 'markDone', album.element);
+  const albumPanel = panel('album', 'markDone', album.element, 'game-panel--wide');
   // `world__places`: a janela da lista de lugares (os testes em tools/test/ a abrem por essa classe).
   const placesPanel = panel('places', 'sign', places.element, 'world__places');
   const panels = [agendaPanel, albumPanel, placesPanel];

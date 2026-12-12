@@ -13,6 +13,17 @@
   --color-pixel-panel: #fffaf0; /* fundo das molduras em pixel art (frame-panel.png) */
   --color-pixel-highlight: #f6ce74; /* destaque dourado do jogo (ex.: item na mão do Noa) */
   --color-pixel-outline: #6b4b5b; /* contorno da pixel art (assets/images/world/PALETTE.md) */
+  --color-pixel-wood: #c49a6c; /* capa de madeira do álbum de figurinhas */
+  --color-pixel-wood-dark: #90625d;
+  --shadow-pixel: 3px 3px 0 rgba(107, 75, 91, 0.25); /* sombra reta da pixel art (figurinha colada) */
+
+  /* Cor de cada lugar no álbum de figurinhas (fundos claros) */
+  --color-place-home: #f3e5c2;
+  --color-place-school: #ece4f8;
+  --color-place-hood: #f8e4dc;
+  --color-place-farm: #cee6c6;
+  --color-place-zoo: #f6e7bd;
+  --color-place-river: #def0f6;
   --color-text: #24263a;
   --color-text-muted: #51546b;
   --color-border: #e1dbcf;

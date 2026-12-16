@@ -565,6 +565,7 @@
   gap: var(--space-1);
 }
 
+.quest-hud__stop[hidden],
 .quest-hud__buttons[hidden] {
   display: none;
 }

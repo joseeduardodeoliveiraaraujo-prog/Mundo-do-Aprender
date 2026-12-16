@@ -7,6 +7,8 @@
  *      cada item aparece uma vez só. Nas pistas, a foto da história vem antes dos
  *      cartões, com uma tampa numerada por pista que ainda falta;
  *   3. a faixa "Agora", com uma instrução e, se for o caso, um botão.
+ * Durante as falas e perguntas da missão, o painel continua na coluna, só com o objetivo
+ * e a faixa "Agora" (questRunner.js), para a coluna nunca ficar vazia.
  * As cenas de perto usam o mesmo painel com a lista do que foi feito, o que acabou
  * de acontecer e botões de ação (`items`, `note`, `actions`).
  */
@@ -65,13 +67,9 @@ export function createQuestHud({ texts, onStop }) {
     el('span', { className: 'quest-hud__now-tag', text: texts.now }),
     nowText,
   ]);
+  const stop = createButton({ label: texts.stop, variant: 'ghost', icon: 'pause', className: 'quest-hud__stop', onClick: onStop });
   const element = el('section', { className: 'quest-hud', attrs: { hidden: true, 'aria-label': texts.goal, 'aria-live': 'polite' } }, [
-    el('div', { className: 'quest-hud__top' }, [
-      createIcon('flag'),
-      goal,
-      counter,
-      createButton({ label: texts.stop, variant: 'ghost', icon: 'pause', className: 'quest-hud__stop', onClick: onStop }),
-    ]),
+    el('div', { className: 'quest-hud__top' }, [createIcon('flag'), goal, counter, stop]),
     photo, cards, list, note, buttons, now,
   ]);
 
@@ -89,11 +87,13 @@ export function createQuestHud({ texts, onStop }) {
      * @param {Array<{ label: string, done: boolean }>} [state.items]  cenas de perto: lista do que foi feito
      * @param {string} [state.note]  cenas de perto: o que acabou de acontecer
      * @param {Array<{ label: string, onClick: () => void }>} [state.actions]  cenas de perto: botões
+     * @param {boolean} [state.talking]  a caixa de conversa está aberta e já tem "Parar o desafio"
      */
-    show({ goal: text, counter: count, photo: photoState, cards: cardList = [], now: nowState, items = [], note: noteText, actions = [] }) {
+    show({ goal: text, counter: count, photo: photoState, cards: cardList = [], now: nowState, items = [], note: noteText, actions = [], talking = false }) {
       // O teclado continua no mesmo cartão (ou no botão da faixa) depois de redesenhar.
       const focused = element.contains(document.activeElement) && !document.activeElement.closest('.quest-hud__stop');
       element.hidden = false;
+      stop.hidden = talking;
       goal.textContent = text;
       counter.hidden = !count;
       counter.textContent = count ?? '';

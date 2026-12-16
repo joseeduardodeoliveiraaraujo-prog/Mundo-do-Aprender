@@ -194,6 +194,8 @@ export const worldData = Object.freeze({
       now: 'Agora',
       nowPick: 'Toque em um item para o Noa pegar.',
       nowFind: 'Toque em um cartão para o Noa ir até lá.',
+      nowTalk: 'Leia a conversa e toque em "Continuar".',
+      nowAnswer: 'Leia a pergunta e toque em uma resposta.',
       pickShort: 'Pegar',
       inHand: 'Na mão',
       deliveredShort: 'Já levei',

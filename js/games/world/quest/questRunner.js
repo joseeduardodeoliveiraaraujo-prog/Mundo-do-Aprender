@@ -43,16 +43,19 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     if (value === null || !active || active.stopped) throw STOPPED;
     return value;
   };
-  // A conversa e o painel de objetivo ocupam o mesmo lugar: enquanto alguém fala, o painel sai
-  // (procurar e levar mostram o painel de novo depois da fala).
+  // Durante a missão, o painel de objetivo fica sempre na coluna ao lado do mapa (world.css
+  // esconde o resto da coluna). Enquanto alguém fala, ele mostra só o objetivo e o que fazer
+  // na conversa; procurar e levar mostram os cartões de novo depois da fala.
+  const showTalk = (now) => hud.show({ goal: active?.goal ?? texts.goal, now: { text: now }, talking: true });
   const say = async (speaker, text, image, sound) => {
-    hud.hide();
+    showTalk(texts.nowTalk);
     return check(await dialog.say({ speaker, text: textOf(text), image, sound }));
   };
   const waitArrive = () => new Promise((resolve) => { active.waiter = resolve; }).then(check);
 
   async function choose(step) {
     for (;;) {
+      showTalk(texts.nowAnswer);
       const option = step.options[check(await dialog.choose({ ...step, text: textOf(step.text) }))];
       if (option.reply) await say(option.speaker ?? step.speaker, option.reply, option.replyImage, option.replySound);
       if (option.ok) {
@@ -66,6 +69,7 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
     const chosen = [];
     const remaining = [...step.cards];
     while (remaining.length) {
+      showTalk(texts.nowAnswer);
       const index = check(await dialog.choose({
         speaker: step.speaker, text: fillTemplate(step.text, { n: chosen.length + 1 }), picked: chosen, options: remaining,
       }));
@@ -264,7 +268,10 @@ export function createQuestRunner({ world, dialog, hud, closeup, texts, onEnd })
      *   onComplete?: () => void }} quest  sem `activity` (caminho fechado), não registra progresso
      */
     async start(quest) {
-      active = { stopped: false, waiter: null };
+      // Objetivo mostrado no painel durante as conversas: o título da atividade ou, nos
+      // caminhos fechados, o objetivo do quebra-cabeça.
+      const goal = quest.activity?.title ?? quest.steps.find((step) => step.goal)?.goal;
+      active = { stopped: false, waiter: null, goal };
       world.lockDoors(true);
       let completed = false;
       try {

@@ -130,7 +130,7 @@ Cada atividade vira uma **missão no mapa** por um tradutor em `js/games/world/q
 ## 6. Diretrizes de design para TEA (obrigatórias)
 
 **Previsibilidade**
-- Layout consistente: cabeçalho do app, fala do Noa, mapa e botões sempre no mesmo lugar; no desafio, "Voltar a explorar" sempre no topo.
+- Layout consistente: cabeçalho do app, fala do Noa, mapa e botões sempre no mesmo lugar; no desafio, "Parar o desafio" sempre à mão (é o mesmo nome na Ajuda).
 - Antes de cada atividade, mostrar o que vai acontecer e quantos passos tem.
 - Nada muda na tela sem ação da criança (sem trocas automáticas, carrosséis ou pop-ups inesperados).
 
